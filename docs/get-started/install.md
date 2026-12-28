@@ -14,7 +14,7 @@ Theoros runs in one Docker container with its own PostgreSQL database. One line 
 curl -fsSL https://github.com/AraneaDev/theoros/releases/latest/download/install.sh | sh
 ```
 
-It puts everything in `~/theoros`, makes the secrets, starts the container and prints the address and the password of your account. Open the address and log in. You are asked to set up two-factor authentication the first time.
+It makes a folder `theoros` where you run it and puts everything in there. It also makes the secrets, starts the container and prints the address and the password of your account. Open the address and log in. You are asked to set up two-factor authentication the first time.
 
 ![The login page of the dashboard](../images/dashboard/login.png)
 
@@ -32,7 +32,7 @@ curl -fsSL https://github.com/AraneaDev/theoros/releases/latest/download/install
 | `--url` | `http://localhost:9000` | The address you open the dashboard on. With `https://`, the port only listens on the machine itself, for the web server in front of it. |
 | `--email` | `admin@example.com` | Login of the first account |
 | `--port` | `9000` | Port on this machine |
-| `--dir` | `~/theoros` | Folder for the settings, the data and the backups |
+| `--dir` | `theoros`, in the folder you are in | Where to install, such as `/srv/theoros` |
 | `--dry-run` | | Says what would happen and changes nothing |
 
 With a public address, [put HTTPS in front of it](../operate/server.md#https) next.
@@ -59,7 +59,7 @@ sh install.sh
 
 ## Update
 
-Run the same line again, with the same `--dir` if you used one. Your settings, data and an edited `compose.yaml` stay as they are.
+Run the same line again in the same place, or inside the folder of Theoros. From anywhere else, add `--dir` with that folder. Your settings, data and an edited `compose.yaml` stay as they are.
 
 ## Next
 

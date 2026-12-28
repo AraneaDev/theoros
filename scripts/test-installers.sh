@@ -30,7 +30,7 @@ sed -i 's/^    restart: unless-stopped/    pull_policy: never\n&/' "$work/releas
 python3 -I -m http.server 8977 --bind 127.0.0.1 --directory "$work/release" >/dev/null 2>&1 & web=$!
 until curl -fso /dev/null "$THEOROS_RELEASES/install.sh"; do sleep 0.2; done
 
-install_server() { curl -fsSL "$THEOROS_RELEASES/install.sh" | sh -s -- --dir "$work/server" --port 9077 "$@" >> "$work/server.log" 2>&1 || { cat "$work/server.log" >&2; return 1; }; }
+install_server() { curl -fsSL "$THEOROS_RELEASES/install.sh" | sh -s -- --port 9077 "$@" >> "$work/server.log" 2>&1 || { cat "$work/server.log" >&2; return 1; }; }
 log_in() {
   password=$(sed -n 's/^ADMIN_PASSWORD=//p' "$work/server/.env")
   curl -fsS -o /dev/null -H 'content-type: application/json' -H 'origin: http://localhost:9077' \
@@ -39,11 +39,18 @@ log_in() {
 test_server() {
   # Whatever is in the shell of the person who installs must not end up in the server
   export ADMIN_PASSWORD=from-the-shell POSTGRES_PASSWORD=from-the-shell THEOROS_LISTEN=1 COMPOSE_PROJECT_NAME=other
-  install_server --email me@example.com
+  mkdir "$work/place" && cd "$work/place"
+  install_server --email me@example.com --dir ../server
   log_in
   test "$(stat -c %a "$work/server/.env")" = 600
   cp "$work/server/.env" "$work/env"
   echo '# changed by hand' >> "$work/server/compose.yaml"
+  # From another folder it has to refuse, and not start an empty server
+  if curl -fsSL "$THEOROS_RELEASES/install.sh" | sh > "$work/refused" 2>&1; then return 1; fi
+  grep -q "already installed in $work/server" "$work/refused"
+  test ! -e "$work/place/theoros"
+  # Inside the folder it updates
+  cd "$work/server"
   install_server
   log_in
   cmp "$work/server/.env" "$work/env"
