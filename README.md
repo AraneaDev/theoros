@@ -27,7 +27,7 @@ On Linux, macOS or WSL, with [Docker](https://docs.docker.com/engine/install/):
 curl -fsSL https://github.com/AraneaDev/theoros/releases/latest/download/install.sh | sh
 ```
 
-It puts everything in `~/theoros`, makes the secrets, starts the container and prints the address and your password. Run the same line to update. You can [read the script first](docs/get-started/install.md#read-the-script-first) or pass [options](docs/get-started/install.md#options), such as the public address.
+It makes a folder `theoros` where you run it and puts everything in there; `--dir` chooses another place. It also makes the secrets, starts the container and prints the address and your password. Run the same line in the same place to update. You can [read the script first](docs/get-started/install.md#read-the-script-first) or pass [options](docs/get-started/install.md#options), such as the public address.
 
 ## Track a website
 
