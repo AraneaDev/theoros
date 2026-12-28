@@ -335,7 +335,6 @@ export default async function visitorsRoutes(fastify: FastifyInstance) {
         if (dateValidation.end) {
           dateClause += ` AND e.created_at < $${paramIdx}`;
           params.push(dateValidation.end.toISOString());
-          paramIdx++;
         }
 
         // Determine cohort label expression

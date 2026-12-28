@@ -370,8 +370,7 @@ const tableData = computed<FlowRow[]>(() => {
 const sortedTableData = computed(() => {
     const data = [...tableData.value];
     data.sort((a, b) => {
-        let cmp = 0;
-        cmp = sortField.value === 'value' ? a.value - b.value : formatPath(a[sortField.value]).localeCompare(formatPath(b[sortField.value]));
+        const cmp = sortField.value === 'value' ? a.value - b.value : formatPath(a[sortField.value]).localeCompare(formatPath(b[sortField.value]));
         return sortAsc.value ? cmp : -cmp;
     });
     return data;

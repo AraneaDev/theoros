@@ -88,7 +88,7 @@ function handleTabShortcut(e: KeyboardEvent) {
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) return;
 
     const key = e.key;
-    let idx = -1;
+    let idx: number;
     if (key >= '1' && key <= '9') idx = Number.parseInt(key) - 1;
     else if (key === '0') idx = 9;
     else return;
