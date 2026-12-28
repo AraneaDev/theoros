@@ -69,7 +69,7 @@ describe('TOTP Utilities', () => {
 
       // Generate a valid code using OTPAuth directly
       const totp = new OTPAuth.TOTP({
-        issuer: 'UsageTracker',
+        issuer: 'Theoros',
         label: email,
         algorithm: 'SHA1',
         digits: 6,
@@ -96,7 +96,7 @@ describe('TOTP Utilities', () => {
 
       expect(uri).toMatch(/^otpauth:\/\/totp\//);
       expect(uri).toContain('secret=');
-      expect(uri).toContain('issuer=UsageTracker');
+      expect(uri).toContain('issuer=Theoros');
     });
   });
 
@@ -331,7 +331,7 @@ describe('Two-Factor Routes', () => {
 
       // Generate a valid TOTP code
       const totp = new OTPAuth.TOTP({
-        issuer: 'UsageTracker',
+        issuer: 'Theoros',
         label: 'test@test.com',
         algorithm: 'SHA1',
         digits: 6,
@@ -420,7 +420,7 @@ describe('Two-Factor Routes', () => {
 
       // Generate a valid TOTP code
       const totp = new OTPAuth.TOTP({
-        issuer: 'UsageTracker',
+        issuer: 'Theoros',
         label: 'test@test.com',
         algorithm: 'SHA1',
         digits: 6,

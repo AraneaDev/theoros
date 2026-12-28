@@ -36,7 +36,7 @@ async function switchToLightTheme(page: Page) {
     await page.waitForTimeout(500);
   } else {
     await page.evaluate(() => {
-      localStorage.setItem('usage-tracker-theme', 'light');
+      localStorage.setItem('theoros-theme', 'light');
       document.documentElement.classList.add('light');
       document.documentElement.style.colorScheme = 'light';
     });
@@ -51,7 +51,7 @@ async function switchToDarkTheme(page: Page) {
     await page.waitForTimeout(500);
   } else {
     await page.evaluate(() => {
-      localStorage.setItem('usage-tracker-theme', 'dark');
+      localStorage.setItem('theoros-theme', 'dark');
       document.documentElement.classList.remove('light');
       document.documentElement.style.colorScheme = 'dark';
     });
@@ -509,13 +509,13 @@ test.describe.serial('Demo screenshots', () => {
 
       if (theme.name === 'light') {
         await page.evaluate(() => {
-          localStorage.setItem('usage-tracker-theme', 'light');
+          localStorage.setItem('theoros-theme', 'light');
           document.documentElement.classList.add('light');
           document.documentElement.style.colorScheme = 'light';
         });
       } else {
         await page.evaluate(() => {
-          localStorage.setItem('usage-tracker-theme', 'dark');
+          localStorage.setItem('theoros-theme', 'dark');
           document.documentElement.classList.remove('light');
           document.documentElement.style.colorScheme = 'dark';
         });
@@ -526,7 +526,7 @@ test.describe.serial('Demo screenshots', () => {
 
     // Re-login so any tests added after this still work
     await page.evaluate(() => {
-      localStorage.setItem('usage-tracker-theme', 'dark');
+      localStorage.setItem('theoros-theme', 'dark');
       document.documentElement.classList.remove('light');
       document.documentElement.style.colorScheme = 'dark';
     });

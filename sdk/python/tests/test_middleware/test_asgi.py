@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from usage_tracker.middleware.asgi import UsageTrackerASGIMiddleware
+from theoros.middleware.asgi import TheorosASGIMiddleware
 
 
 # ---------------------------------------------------------------------------
@@ -50,7 +50,7 @@ class TestASGIMiddleware:
         async def inner_app(scope, receive, send):
             pass
 
-        middleware = UsageTrackerASGIMiddleware(inner_app, mock_tracker)
+        middleware = TheorosASGIMiddleware(inner_app, mock_tracker)
         _run(middleware(_make_scope(), MagicMock(), MagicMock()))
         mock_tracker.capture_exception.assert_not_called()
 
@@ -61,7 +61,7 @@ class TestASGIMiddleware:
         async def failing_app(scope, receive, send):
             raise error
 
-        middleware = UsageTrackerASGIMiddleware(failing_app, mock_tracker)
+        middleware = TheorosASGIMiddleware(failing_app, mock_tracker)
 
         with pytest.raises(RuntimeError, match="asgi boom"):
             _run(
@@ -89,7 +89,7 @@ class TestASGIMiddleware:
             nonlocal called
             called = True
 
-        middleware = UsageTrackerASGIMiddleware(inner_app, mock_tracker)
+        middleware = TheorosASGIMiddleware(inner_app, mock_tracker)
         _run(middleware(_make_scope("lifespan"), MagicMock(), MagicMock()))
 
         assert called
@@ -100,7 +100,7 @@ class TestASGIMiddleware:
         async def failing_app(scope, receive, send):
             raise ValueError("ws error")
 
-        middleware = UsageTrackerASGIMiddleware(failing_app, mock_tracker)
+        middleware = TheorosASGIMiddleware(failing_app, mock_tracker)
 
         with pytest.raises(ValueError, match="ws error"):
             _run(
@@ -115,11 +115,11 @@ class TestASGIMiddleware:
 
     def test_endpoint_extraction(self):
         assert (
-            UsageTrackerASGIMiddleware._extract_endpoint(
+            TheorosASGIMiddleware._extract_endpoint(
                 {"method": "PUT", "path": "/api/items/42"}
             )
             == "PUT /api/items/42"
         )
 
     def test_endpoint_extraction_defaults(self):
-        assert UsageTrackerASGIMiddleware._extract_endpoint({}) == "GET /"
+        assert TheorosASGIMiddleware._extract_endpoint({}) == "GET /"

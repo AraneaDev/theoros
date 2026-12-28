@@ -1,12 +1,12 @@
 /**
  * @module
- * Usage Tracker Browser SDK
+ * Theoros Browser SDK
  *
  * Privacy-focused, self-hosted web analytics tracker.
  *
  * @example Basic usage
  * ```typescript
- * import { Tracker } from "@usage-tracker/browser";
+ * import { Tracker } from "@araneadev/theoros";
  *
  * const tracker = new Tracker({
  *   apiKey: "your-api-key",
@@ -19,7 +19,7 @@
  *
  * @example Consent mode
  * ```typescript
- * import { Tracker } from "@usage-tracker/browser";
+ * import { Tracker } from "@araneadev/theoros";
  *
  * const tracker = new Tracker({
  *   apiKey: "your-api-key",
@@ -33,8 +33,8 @@
  *
  * @example Custom plugins with TrackerCore
  * ```typescript
- * import { TrackerCore } from "@usage-tracker/browser";
- * import type { TrackerPlugin } from "@usage-tracker/browser";
+ * import { TrackerCore } from "@araneadev/theoros";
+ * import type { TrackerPlugin } from "@araneadev/theoros";
  *
  * const core = new TrackerCore({
  *   apiKey: "your-api-key",

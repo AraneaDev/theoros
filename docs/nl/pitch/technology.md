@@ -1,11 +1,11 @@
 ---
 title: Gebouwd om te Blijven
-description: Technologiestack, prestatie-architectuur en beveiligingsfuncties van Usage Tracker
+description: Technologiestack, prestatie-architectuur en beveiligingsfuncties van Theoros
 ---
 
 # Gebouwd om te Blijven
 
-Of u nu uw volgende webapplicatie bouwt met AI-ondersteuning of een portfolio van bestaande producten beheert, Usage Tracker is gebouwd met bewezen, moderne technologieen. Het resultaat: een platform dat betrouwbaar is, snel presteert en eenvoudig te onderhouden valt.
+Of u nu uw volgende webapplicatie bouwt met AI-ondersteuning of een portfolio van bestaande producten beheert, Theoros is gebouwd met bewezen, moderne technologieen. Het resultaat: een platform dat betrouwbaar is, snel presteert en eenvoudig te onderhouden valt.
 
 <FeatureGrid>
 <FeatureCard title="Browser SDK (~10 KB gzipped)" icon="code">

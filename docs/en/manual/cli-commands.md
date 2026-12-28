@@ -1,11 +1,11 @@
 ---
 title: CLI commands
-description: Reference for all CLI commands available through npm scripts and the unified manage.sh script for managing Usage Tracker environments.
+description: Reference for all CLI commands available through npm scripts and the unified manage.sh script for managing Theoros environments.
 ---
 
 # CLI commands
 
-Usage Tracker provides both npm scripts and a unified CLI (`manage.sh`) for common administrative and development tasks. Run these commands from the project root directory.
+Theoros provides both npm scripts and a unified CLI (`manage.sh`) for common administrative and development tasks. Run these commands from the project root directory.
 
 ## Unified CLI (manage.sh)
 

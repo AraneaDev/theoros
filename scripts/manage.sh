@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# manage.sh — Unified CLI for usage-tracker operations
+# manage.sh — Unified CLI for theoros operations
 # Replaces per-environment npm scripts with a single entry point.
 #
 # Usage:

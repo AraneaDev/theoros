@@ -5,13 +5,13 @@ description: Vang backend-fouten op vanuit PHP, Node.js, Python en .NET applicat
 
 # Server SDK's
 
-Usage Tracker biedt officiele server-SDK's voor het opvangen van backend-fouten en het versturen ervan naar hetzelfde dashboard waar je client-side analytics staan. Wanneer er een fout optreedt, zie je die in context — de getroffen gebruikerssessie, de pagina's die ze bezochten en wat ze aan het doen waren. Geen gebruikers meer vragen om problemen te reproduceren of logs uit meerdere systemen bij elkaar zoeken.
+Theoros biedt officiele server-SDK's voor het opvangen van backend-fouten en het versturen ervan naar hetzelfde dashboard waar je client-side analytics staan. Wanneer er een fout optreedt, zie je die in context — de getroffen gebruikerssessie, de pagina's die ze bezochten en wat ze aan het doen waren. Geen gebruikers meer vragen om problemen te reproduceren of logs uit meerdere systemen bij elkaar zoeken.
 
 ## Hoe ze werken
 
 Alle vier de SDK's volgen hetzelfde ontwerp:
 
-1. **Initialiseer** met je project-API-key en Usage Tracker-endpoint.
+1. **Initialiseer** met je project-API-key en Theoros-endpoint.
 2. **Registreer globale error handlers** om automatisch uncaught exceptions op te vangen.
 3. **Gebruik framework-middleware** (Express, Fastify, Flask, Django, FastAPI, ASP.NET Core) voor automatische foutopvang met HTTP-context.
 4. **Roep `captureException()` handmatig aan** wanneer je fouten zelf opvangt en afhandelt.

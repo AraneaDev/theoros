@@ -1,17 +1,17 @@
 ---
 title: Deployment handleiding
-description: Draai Usage Tracker in één Docker-container, zet er HTTPS voor, maak back-ups en werk bij.
+description: Draai Theoros in één Docker-container, zet er HTTPS voor, maak back-ups en werk bij.
 ---
 
 # Deployment handleiding
 
-Usage Tracker draait in één Docker-container en luistert op één poort. In die container zitten de API, het dashboard, het trackingscript, deze documentatie en PostgreSQL.
+Theoros draait in één Docker-container en luistert op één poort. In die container zitten de API, het dashboard, het trackingscript, deze documentatie en PostgreSQL.
 
 ```mermaid
 graph LR
     Browser["Browser"] -->|HTTPS| Proxy["Je reverse proxy"]
     Proxy -->|"poort 9000"| Server
-    subgraph Container["Usage Tracker-container"]
+    subgraph Container["Theoros-container"]
         Server["Node-server"] --> Postgres["PostgreSQL"]
     end
 ```
@@ -25,8 +25,8 @@ graph LR
 ## Installeren
 
 ```bash
-git clone https://github.com/AraneaDev/usage-tracker.git
-cd usage-tracker
+git clone https://github.com/AraneaDev/theoros.git
+cd theoros
 cp .env.example deploy/prod/.env
 ```
 

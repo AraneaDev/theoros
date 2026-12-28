@@ -5,7 +5,7 @@ description: Complete analytics ecosystem with 13+ integrated modules replacing 
 
 # What You Get
 
-Usage Tracker delivers a complete analytics ecosystem with 13+ integrated modules. In the age of AI, where new web applications can go from idea to production in days, having a single tool that covers analytics, error tracking, performance monitoring, funnels, attribution, and more is not a luxury — it is a necessity. That includes privacy-safe GeoIP country tracking, outbound link analysis, and returning visitor recognition, all replacing functionality that would normally require 7 separate tools.
+Theoros delivers a complete analytics ecosystem with 13+ integrated modules. In the age of AI, where new web applications can go from idea to production in days, having a single tool that covers analytics, error tracking, performance monitoring, funnels, attribution, and more is not a luxury — it is a necessity. That includes privacy-safe GeoIP country tracking, outbound link analysis, and returning visitor recognition, all replacing functionality that would normally require 7 separate tools.
 
 ### Real-time Dashboard & Statistics
 
@@ -93,7 +93,7 @@ Define multi-step conversion funnels with a visual builder and see exactly where
 
 ### Click Pattern Analysis
 
-Usage Tracker automatically detects **rage clicks** (frustrated rapid repeated clicks), **dead clicks** (clicks on non-interactive elements), and **quick clicks**. These patterns surface UX issues before they start hurting your conversion rates.
+Theoros automatically detects **rage clicks** (frustrated rapid repeated clicks), **dead clicks** (clicks on non-interactive elements), and **quick clicks**. These patterns surface UX issues before they start hurting your conversion rates.
 
 ### Trend Analysis
 
@@ -125,7 +125,7 @@ Distinguish new from returning visitors via a random UUID stored in `localStorag
 
 ### Full GDPR/AVG Compliance
 
-Usage Tracker is fully GDPR/AVG compliant out of the box:
+Theoros is fully GDPR/AVG compliant out of the box:
 
 - **No cookie banner needed.** The default configuration uses session-only analytics with no persistent storage. No consent banner required.
 - **DNT & Global Privacy Control.** Browser-level privacy signals are respected by default. Tracking is automatically disabled when DNT or GPC is active.

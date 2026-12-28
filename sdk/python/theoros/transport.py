@@ -1,6 +1,6 @@
 """Thread-safe event transport using only the Python standard library.
 
-Events are queued in memory and flushed to the Usage Tracker API either when
+Events are queued in memory and flushed to the Theoros API either when
 the batch size is reached or when the periodic timer fires.  HTTP calls are
 performed on a background thread so ``enqueue`` and ``flush`` never block the
 caller.
@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 
 from .config import Config
 
-logger = logging.getLogger("usage_tracker")
+logger = logging.getLogger("theoros")
 
 # Retry delays in seconds for attempts 1, 2, 3, ...
 _RETRY_DELAYS = [1.0, 2.0, 4.0]
@@ -125,7 +125,7 @@ class Transport:
                 if status in (429, 503) and attempt < max_attempts - 1:
                     delay = _RETRY_DELAYS[min(attempt, len(_RETRY_DELAYS) - 1)]
                     logger.warning(
-                        "Usage Tracker API returned %d, retrying in %.1fs (attempt %d/%d)",
+                        "Theoros API returned %d, retrying in %.1fs (attempt %d/%d)",
                         status,
                         delay,
                         attempt + 1,
@@ -135,13 +135,13 @@ class Transport:
                     continue
                 # 4xx (other than 429): do not retry
                 logger.error(
-                    "Usage Tracker API error %d: %s",
+                    "Theoros API error %d: %s",
                     status,
                     exc.read().decode("utf-8", errors="replace")[:500],
                 )
                 return
             except (URLError, OSError) as exc:
-                logger.error("Usage Tracker API request failed: %s", exc)
+                logger.error("Theoros API request failed: %s", exc)
                 return
             except Exception:  # pragma: no cover — safety net
                 logger.exception("Unexpected error sending events")

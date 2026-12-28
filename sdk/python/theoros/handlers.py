@@ -8,10 +8,10 @@ from typing import TYPE_CHECKING, Any, Optional
 
 if TYPE_CHECKING:
     from types import TracebackType
-    from . import UsageTracker
+    from . import Theoros
 
 
-def setup_excepthook(tracker: "UsageTracker") -> None:
+def setup_excepthook(tracker: "Theoros") -> None:
     """Replace ``sys.excepthook`` so unhandled exceptions are captured.
 
     The original hook is chained so normal traceback printing still occurs.

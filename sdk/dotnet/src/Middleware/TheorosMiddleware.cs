@@ -3,23 +3,23 @@ using System;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 
-namespace UsageTrackerSdk.Middleware
+namespace TheorosSdk.Middleware
 {
     /// <summary>
     /// ASP.NET Core middleware that captures unhandled exceptions and sends
-    /// them to Usage Tracker with HTTP context (method, path, status code, request ID).
+    /// them to Theoros with HTTP context (method, path, status code, request ID).
     ///
     /// Usage:
     /// <code>
-    /// app.UseMiddleware&lt;UsageTrackerMiddleware&gt;(tracker);
+    /// app.UseMiddleware&lt;TheorosMiddleware&gt;(tracker);
     /// </code>
     /// </summary>
-    public class UsageTrackerMiddleware
+    public class TheorosMiddleware
     {
         private readonly RequestDelegate _next;
-        private readonly UsageTracker _tracker;
+        private readonly Theoros _tracker;
 
-        public UsageTrackerMiddleware(RequestDelegate next, UsageTracker tracker)
+        public TheorosMiddleware(RequestDelegate next, Theoros tracker)
         {
             _next = next ?? throw new ArgumentNullException(nameof(next));
             _tracker = tracker ?? throw new ArgumentNullException(nameof(tracker));
@@ -65,18 +65,18 @@ namespace UsageTrackerSdk.Middleware
     }
 
     /// <summary>
-    /// Extension methods for registering UsageTrackerMiddleware.
+    /// Extension methods for registering TheorosMiddleware.
     /// </summary>
-    public static class UsageTrackerMiddlewareExtensions
+    public static class TheorosMiddlewareExtensions
     {
         /// <summary>
-        /// Adds Usage Tracker error capture middleware to the ASP.NET Core pipeline.
+        /// Adds Theoros error capture middleware to the ASP.NET Core pipeline.
         /// </summary>
-        public static Microsoft.AspNetCore.Builder.IApplicationBuilder UseUsageTracker(
+        public static Microsoft.AspNetCore.Builder.IApplicationBuilder UseTheoros(
             this Microsoft.AspNetCore.Builder.IApplicationBuilder builder,
-            UsageTracker tracker)
+            Theoros tracker)
         {
-            return builder.UseMiddleware<UsageTrackerMiddleware>(tracker);
+            return builder.UseMiddleware<TheorosMiddleware>(tracker);
         }
     }
 }

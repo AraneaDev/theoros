@@ -2,11 +2,11 @@
 layout: page
 customLayout: one-pager
 title: "Executive Summary"
-description: "Usage Tracker - Self-hosted web analytics platform executive summary"
+description: "Theoros - Self-hosted web analytics platform executive summary"
 headerLabel: "Executive Summary"
 tagline: "The self-hosted analytics swiss army knife for the age of AI. Analytics, error tracking, performance monitoring, funnels, and journey maps in a single tool."
-whatTitle: "What is Usage Tracker?"
-whatText: "<p>Usage Tracker is a self-hosted web analytics platform that combines Google&nbsp;Analytics and Sentry into one application. Full data ownership, no external dependencies. GDPR/AVG compliant out of the box: automatic PII filtering, DNT/GPC support, opt-in tracking, data subject rights API, no cookie banner needed. Privacy-first: no session replay. The lightweight SDK (~10&nbsp;KB gzipped) integrates with a single line of code.</p>"
+whatTitle: "What is Theoros?"
+whatText: "<p>Theoros is a self-hosted web analytics platform that combines Google&nbsp;Analytics and Sentry into one application. Full data ownership, no external dependencies. GDPR/AVG compliant out of the box: automatic PII filtering, DNT/GPC support, opt-in tracking, data subject rights API, no cookie banner needed. Privacy-first: no session replay. The lightweight SDK (~10&nbsp;KB gzipped) integrates with a single line of code.</p>"
 featuresTitle: "Core Functionality (16+ modules)"
 features:
   - "Real-time dashboard"
@@ -75,6 +75,6 @@ quickstartSteps:
   - "<code>git clone</code> + configure <code>.env</code>"
   - "<code>npm run dev</code>"
   - "Add the snippet to your site"
-footerText: "Usage Tracker - Self-hosted web analytics"
+footerText: "Theoros - Self-hosted web analytics"
 footerVersion: "Version 1.0.0"
 ---

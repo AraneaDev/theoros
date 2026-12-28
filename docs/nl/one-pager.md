@@ -2,11 +2,11 @@
 layout: page
 customLayout: one-pager
 title: "Managementsamenvatting"
-description: "Usage Tracker - Self-hosted webanalytics platform managementsamenvatting"
+description: "Theoros - Self-hosted webanalytics platform managementsamenvatting"
 headerLabel: "Managementsamenvatting"
 tagline: "Het self-hosted analytics Zwitsers zakmes voor het AI-tijdperk. Analytics, error tracking, performance monitoring, funnels en journey maps in een enkele tool."
-whatTitle: "Wat is Usage Tracker?"
-whatText: "<p>Usage Tracker is een self-hosted webanalytics platform dat Google&nbsp;Analytics en Sentry samenbrengt in &eacute;&eacute;n applicatie. Volledige controle over je data, zonder externe afhankelijkheden. AVG/GDPR-compliant out of the box: automatische PII-filtering, DNT/GPC-ondersteuning, opt-in tracking, rechten van betrokkenen-API, geen cookiebanner nodig. Privacy-first: geen session replay. De lichtgewicht SDK (~10&nbsp;KB gzipped) integreert met &eacute;&eacute;n regel code.</p>"
+whatTitle: "Wat is Theoros?"
+whatText: "<p>Theoros is een self-hosted webanalytics platform dat Google&nbsp;Analytics en Sentry samenbrengt in &eacute;&eacute;n applicatie. Volledige controle over je data, zonder externe afhankelijkheden. AVG/GDPR-compliant out of the box: automatische PII-filtering, DNT/GPC-ondersteuning, opt-in tracking, rechten van betrokkenen-API, geen cookiebanner nodig. Privacy-first: geen session replay. De lichtgewicht SDK (~10&nbsp;KB gzipped) integreert met &eacute;&eacute;n regel code.</p>"
 featuresTitle: "Kernfunctionaliteit (16+ modules)"
 features:
   - "Real-time dashboard"
@@ -75,6 +75,6 @@ quickstartSteps:
   - "<code>git clone</code> + configureer <code>.env</code>"
   - "<code>npm run dev</code>"
   - "Snippet toevoegen aan uw site"
-footerText: "Usage Tracker - Self-hosted webanalytics"
+footerText: "Theoros - Self-hosted webanalytics"
 footerVersion: "Versie 1.0.0"
 ---

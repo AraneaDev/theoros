@@ -6,25 +6,25 @@ description: Capture backend errors from .NET applications with ASP.NET Core mid
 # .NET SDK
 
 ::: tip Download
-[Download usage-tracker-dotnet.zip](/downloads/usage-tracker-dotnet.zip)
+[Download theoros-dotnet.zip](/downloads/theoros-dotnet.zip)
 :::
 
-The .NET SDK captures errors from .NET applications and sends them to Usage Tracker. It targets `netstandard2.0` for broad compatibility (.NET Core 2+, .NET 5+, .NET Framework 4.6.1+) and has zero external dependencies.
+The .NET SDK captures errors from .NET applications and sends them to Theoros. It targets `netstandard2.0` for broad compatibility (.NET Core 2+, .NET 5+, .NET Framework 4.6.1+) and has zero external dependencies.
 
 ## Installation
 
-Copy the `sdk/dotnet/` directory from the Usage Tracker repository into your project and add a project reference, or install via NuGet if you host a private package:
+Copy the `sdk/dotnet/` directory from the Theoros repository into your project and add a project reference, or install via NuGet if you host a private package:
 
 ```bash
-dotnet add package UsageTrackerSdk
+dotnet add package TheorosSdk
 ```
 
 ## Quick start
 
 ```csharp
-using UsageTrackerSdk;
+using TheorosSdk;
 
-var tracker = new UsageTracker(new UsageTrackerConfig
+var tracker = new Theoros(new TheorosConfig
 {
     ApiKey = "YOUR-PROJECT-API-KEY",
     Endpoint = "https://your-domain.com",
@@ -43,20 +43,20 @@ AppDomain.CurrentDomain.ProcessExit += async (s, e) =>
 ## ASP.NET Core middleware
 
 ```csharp
-using UsageTrackerSdk;
-using UsageTrackerSdk.Middleware;
+using TheorosSdk;
+using TheorosSdk.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-var tracker = new UsageTracker(new UsageTrackerConfig
+var tracker = new Theoros(new TheorosConfig
 {
     ApiKey = "YOUR-API-KEY",
     Endpoint = "https://your-domain.com",
 });
 
 // Add early in the pipeline to catch all errors
-app.UseUsageTracker(tracker);
+app.UseTheoros(tracker);
 
 app.MapGet("/", () => "Hello World");
 app.Run();
@@ -105,7 +105,7 @@ This installs handlers for:
 ## Configuration
 
 ```csharp
-var tracker = new UsageTracker(new UsageTrackerConfig
+var tracker = new Theoros(new TheorosConfig
 {
     ApiKey = "YOUR-API-KEY",             // Required
     Endpoint = "https://...",             // Required

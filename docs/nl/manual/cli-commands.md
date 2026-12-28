@@ -1,11 +1,11 @@
 ---
 title: CLI-commando's
-description: Overzicht van alle beschikbare npm-scripts en het manage.sh CLI-script voor het beheren van Usage Tracker.
+description: Overzicht van alle beschikbare npm-scripts en het manage.sh CLI-script voor het beheren van Theoros.
 ---
 
 # CLI-commando's
 
-Usage Tracker heeft npm-scripts en een uniform CLI-script (`manage.sh`) voor veelvoorkomende beheer- en ontwikkeltaken. Voer deze commando's uit vanuit de projectroot.
+Theoros heeft npm-scripts en een uniform CLI-script (`manage.sh`) voor veelvoorkomende beheer- en ontwikkeltaken. Voer deze commando's uit vanuit de projectroot.
 
 ## Unified CLI (manage.sh)
 

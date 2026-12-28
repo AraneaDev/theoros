@@ -1,6 +1,6 @@
 ---
 title: Architecture & Technology
-description: System architecture, data flow, and technology stack of the Usage Tracker platform
+description: System architecture, data flow, and technology stack of the Theoros platform
 ---
 
 # Architecture & Technology

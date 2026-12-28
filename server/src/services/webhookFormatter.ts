@@ -72,7 +72,7 @@ const EVENT_TITLES: Record<string, string> = {
 };
 
 function getTitle(event: string): string {
-  return EVENT_TITLES[event] ?? 'Usage Tracker Alert';
+  return EVENT_TITLES[event] ?? 'Theoros Alert';
 }
 
 // ── Slack (Block Kit) ─────────────────────────────────────────
@@ -110,7 +110,7 @@ function formatSlack(payload: WebhookPayload): FormattedPayload {
       {
         type: 'context',
         elements: [
-          { type: 'mrkdwn', text: `Usage Tracker • ${payload.timestamp}` },
+          { type: 'mrkdwn', text: `Theoros • ${payload.timestamp}` },
         ],
       },
     ],
@@ -136,14 +136,14 @@ function formatDiscord(payload: WebhookPayload): FormattedPayload {
   }
 
   const body = {
-    username: 'Usage Tracker',
+    username: 'Theoros',
     embeds: [
       {
         title,
         description: payload.message,
         color: colors.discord,
         fields,
-        footer: { text: 'Usage Tracker' },
+        footer: { text: 'Theoros' },
         timestamp: payload.timestamp,
       },
     ],

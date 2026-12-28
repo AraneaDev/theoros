@@ -1,4 +1,4 @@
-"""Tests for the main UsageTracker class: payload construction,
+"""Tests for the main Theoros class: payload construction,
 capture_exception, capture_message, and the init class method.
 """
 
@@ -9,7 +9,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from usage_tracker import UsageTracker
+from theoros import Theoros
 
 
 # ---------------------------------------------------------------------------
@@ -19,18 +19,18 @@ from usage_tracker import UsageTracker
 @pytest.fixture(autouse=True)
 def _reset_default_instance():
     """Ensure each test starts without a lingering default instance."""
-    UsageTracker._default_instance = None
+    Theoros._default_instance = None
     yield
-    UsageTracker._default_instance = None
+    Theoros._default_instance = None
 
 
 @pytest.fixture()
 def tracker():
     """Return a tracker with a mocked transport so nothing hits the network."""
-    with patch("usage_tracker.Transport") as MockTransport:
+    with patch("theoros.Transport") as MockTransport:
         mock_transport = MagicMock()
         MockTransport.return_value = mock_transport
-        t = UsageTracker(
+        t = Theoros(
             api_key="test-key",
             endpoint="http://localhost/api/v1/events",
         )
@@ -44,7 +44,7 @@ def tracker():
 # ---------------------------------------------------------------------------
 
 class TestPayloadConstruction:
-    def test_build_payload_has_required_fields(self, tracker: UsageTracker):
+    def test_build_payload_has_required_fields(self, tracker: Theoros):
         payload = tracker._build_payload(
             message="something went wrong",
             stack="Traceback ...",
@@ -71,7 +71,7 @@ class TestPayloadConstruction:
         assert payload["url"] == "POST /api/users"
         assert payload["runtime"].startswith("python-")
 
-    def test_message_truncation(self, tracker: UsageTracker):
+    def test_message_truncation(self, tracker: Theoros):
         long_msg = "x" * 1000
         payload = tracker._build_payload(
             message=long_msg,
@@ -83,7 +83,7 @@ class TestPayloadConstruction:
         )
         assert len(payload["message"]) == 500
 
-    def test_stack_truncation(self, tracker: UsageTracker):
+    def test_stack_truncation(self, tracker: Theoros):
         long_stack = "s" * 5000
         payload = tracker._build_payload(
             message="err",
@@ -95,12 +95,12 @@ class TestPayloadConstruction:
         )
         assert len(payload["stack"]) == 2048
 
-    def test_runtime_detection(self, tracker: UsageTracker):
+    def test_runtime_detection(self, tracker: Theoros):
         v = sys.version_info
         expected = f"python-{v.major}.{v.minor}.{v.micro}"
         assert tracker._runtime == expected
 
-    def test_invalid_severity_defaults_to_error(self, tracker: UsageTracker):
+    def test_invalid_severity_defaults_to_error(self, tracker: Theoros):
         payload = tracker._build_payload(
             message="m",
             stack=None,
@@ -111,7 +111,7 @@ class TestPayloadConstruction:
         )
         assert payload["severity"] == "error"
 
-    def test_valid_severities(self, tracker: UsageTracker):
+    def test_valid_severities(self, tracker: Theoros):
         for sev in ("fatal", "error", "warning"):
             payload = tracker._build_payload(
                 message="m",
@@ -124,8 +124,8 @@ class TestPayloadConstruction:
             assert payload["severity"] == sev
 
     def test_environment_and_release_attached(self):
-        with patch("usage_tracker.Transport"):
-            t = UsageTracker(
+        with patch("theoros.Transport"):
+            t = Theoros(
                 api_key="k",
                 endpoint="http://localhost/api/v1/events",
                 environment="staging",
@@ -142,7 +142,7 @@ class TestPayloadConstruction:
             assert payload["environment"] == "staging"
             assert payload["release"] == "2.0.0"
 
-    def test_url_falls_back_to_endpoint(self, tracker: UsageTracker):
+    def test_url_falls_back_to_endpoint(self, tracker: Theoros):
         payload = tracker._build_payload(
             message="m",
             stack=None,
@@ -155,7 +155,7 @@ class TestPayloadConstruction:
         )
         assert payload["url"] == "GET /health"
 
-    def test_null_stack_when_none(self, tracker: UsageTracker):
+    def test_null_stack_when_none(self, tracker: Theoros):
         payload = tracker._build_payload(
             message="m",
             stack=None,
@@ -172,7 +172,7 @@ class TestPayloadConstruction:
 # ---------------------------------------------------------------------------
 
 class TestCaptureException:
-    def test_capture_exception_enqueues_event(self, tracker: UsageTracker):
+    def test_capture_exception_enqueues_event(self, tracker: Theoros):
         try:
             raise ValueError("test error")
         except ValueError as exc:
@@ -189,7 +189,7 @@ class TestCaptureException:
         assert event["payload"]["lineno"] > 0
         assert event["payload"]["stack"] is not None
 
-    def test_capture_exception_without_context(self, tracker: UsageTracker):
+    def test_capture_exception_without_context(self, tracker: Theoros):
         try:
             raise RuntimeError("boom")
         except RuntimeError as exc:
@@ -200,7 +200,7 @@ class TestCaptureException:
         assert event["payload"]["severity"] == "error"
         assert event["payload"]["endpoint"] == ""
 
-    def test_capture_exception_never_raises(self, tracker: UsageTracker):
+    def test_capture_exception_never_raises(self, tracker: Theoros):
         """capture_exception must swallow internal errors."""
         tracker._transport.enqueue.side_effect = RuntimeError("internal failure")
         try:
@@ -215,7 +215,7 @@ class TestCaptureException:
 # ---------------------------------------------------------------------------
 
 class TestCaptureMessage:
-    def test_capture_message_enqueues_event(self, tracker: UsageTracker):
+    def test_capture_message_enqueues_event(self, tracker: Theoros):
         tracker.capture_message("disk full", severity="warning")
 
         tracker._transport.enqueue.assert_called_once()
@@ -225,7 +225,7 @@ class TestCaptureMessage:
         assert event["payload"]["severity"] == "warning"
         assert event["payload"]["error_class"] == "Message"
 
-    def test_capture_message_with_context(self, tracker: UsageTracker):
+    def test_capture_message_with_context(self, tracker: Theoros):
         tracker.capture_message(
             "timeout",
             context={
@@ -240,7 +240,7 @@ class TestCaptureMessage:
         assert event["payload"]["http_status"] == 504
         assert event["payload"]["request_id"] == "req-abc"
 
-    def test_capture_message_never_raises(self, tracker: UsageTracker):
+    def test_capture_message_never_raises(self, tracker: Theoros):
         tracker._transport.enqueue.side_effect = RuntimeError("boom")
         # Should not raise
         tracker.capture_message("test")
@@ -252,25 +252,25 @@ class TestCaptureMessage:
 
 class TestInitClassMethod:
     def test_init_stores_default_instance(self):
-        with patch("usage_tracker.Transport"):
-            t = UsageTracker.init(
+        with patch("theoros.Transport"):
+            t = Theoros.init(
                 api_key="k",
                 endpoint="http://localhost/api/v1/events",
             )
-            assert UsageTracker.get_instance() is t
+            assert Theoros.get_instance() is t
 
     def test_init_overwrites_previous(self):
-        with patch("usage_tracker.Transport"):
-            t1 = UsageTracker.init(
+        with patch("theoros.Transport"):
+            t1 = Theoros.init(
                 api_key="k1",
                 endpoint="http://localhost/api/v1/events",
             )
-            t2 = UsageTracker.init(
+            t2 = Theoros.init(
                 api_key="k2",
                 endpoint="http://localhost/api/v1/events",
             )
-            assert UsageTracker.get_instance() is t2
-            assert UsageTracker.get_instance() is not t1
+            assert Theoros.get_instance() is t2
+            assert Theoros.get_instance() is not t1
 
     def test_get_instance_returns_none_before_init(self):
-        assert UsageTracker.get_instance() is None
+        assert Theoros.get_instance() is None

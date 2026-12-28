@@ -6,7 +6,7 @@ description: Privacy-by-design architecture with automatic PII filtering, GDPR c
 # Privacy & Compliance
 
 <HighlightBox type="privacy" title="Privacy-by-Design - Built in, not bolted on">
-Usage Tracker is designed from the ground up with privacy as a core principle. The system automatically filters all personally identifiable information (PII) <strong>before</strong> data leaves the user's browser. No configuration is needed - protection is active by default.
+Theoros is designed from the ground up with privacy as a core principle. The system automatically filters all personally identifiable information (PII) <strong>before</strong> data leaves the user's browser. No configuration is needed - protection is active by default.
 </HighlightBox>
 
 ### Automatic PII Filtering
@@ -77,12 +77,12 @@ The SDK automatically recognizes and blocks sensitive data based on field names,
 - **Outbound link tracking** - Records which external links visitors click: destination URL, link text, and source page. No PII involved
 
 <HighlightBox type="security" title="Self-hosted = Full Data Control">
-Because Usage Tracker is fully self-hosted, not a single byte of analytics data leaves your own infrastructure. There are no external API calls, no cloud dependencies, and no risk of data breaches at third parties. This automatically ensures compliance with data locality requirements.
+Because Theoros is fully self-hosted, not a single byte of analytics data leaves your own infrastructure. There are no external API calls, no cloud dependencies, and no risk of data breaches at third parties. This automatically ensures compliance with data locality requirements.
 </HighlightBox>
 
 ## GDPR / AVG Compliance
 
-Usage Tracker is designed to operate within the European General Data Protection Regulation (GDPR) and the Dutch Algemene Verordening Gegevensbescherming (AVG).
+Theoros is designed to operate within the European General Data Protection Regulation (GDPR) and the Dutch Algemene Verordening Gegevensbescherming (AVG).
 
 ### Legal Basis
 
@@ -102,7 +102,7 @@ These signals take priority over stored consent. You can override this behavior 
 
 ### Data Subject Rights
 
-Usage Tracker provides API endpoints for exercising GDPR data subject rights:
+Theoros provides API endpoints for exercising GDPR data subject rights:
 
 - **Right of access (Art. 15)** - `GET /api/v1/data-subject/:projectId/access?identifier=...&type=session_id|visitor_id` returns all events associated with a given identifier.
 - **Right to erasure (Art. 17)** - `DELETE /api/v1/data-subject/:projectId/erase?identifier=...&type=session_id|visitor_id` deletes all events for the given identifier and returns the count of deleted records. Requires editor role. All erasure requests are audit-logged.
@@ -128,18 +128,18 @@ Usage Tracker provides API endpoints for exercising GDPR data subject rights:
 
 ### Controller / Processor Roles
 
-When you self-host Usage Tracker, **you are the data controller**. Usage Tracker is the software tool (processor infrastructure) you operate. No data is sent to third-party analytics services or any external party. You maintain full control over data storage, retention, and deletion.
+When you self-host Theoros, **you are the data controller**. Theoros is the software tool (processor infrastructure) you operate. No data is sent to third-party analytics services or any external party. You maintain full control over data storage, retention, and deletion.
 
 ## Configuration Profiles
 
-Usage Tracker ships with privacy-safe defaults that work for public-facing websites without a consent banner. Depending on your use case and legal basis, you can adjust the configuration to collect more or less data.
+Theoros ships with privacy-safe defaults that work for public-facing websites without a consent banner. Depending on your use case and legal basis, you can adjust the configuration to collect more or less data.
 
 ### Default - Public Website (no consent required)
 
 The out-of-the-box configuration uses session-only analytics, PII filtering, and DNT/GPC respect. No persistent identifiers, no consent banner needed. Legal basis: legitimate interest (Art. 6(1)(f)).
 
 ```js
-UsageTracker.init({
+Theoros.init({
   apiKey: 'your-api-key'
   // All defaults apply — no further configuration needed
 })
@@ -147,7 +147,7 @@ UsageTracker.init({
 
 ### Internal Tool - IT Security & Performance Monitoring
 
-**When to use:** You are deploying Usage Tracker on an internal application (intranet, admin portal, internal tooling) where all users are employees or contractors. The purpose is IT security monitoring, performance optimization, or internal UX improvement, not tracking external visitors.
+**When to use:** You are deploying Theoros on an internal application (intranet, admin portal, internal tooling) where all users are employees or contractors. The purpose is IT security monitoring, performance optimization, or internal UX improvement, not tracking external visitors.
 
 **Legal basis:** Legitimate interest (Art. 6(1)(f)). The processing is necessary for IT security and operational performance of internal infrastructure. Because users are employees accessing company-provided tools, and the data is used for system monitoring rather than individual profiling, this qualifies as a legitimate interest without requiring individual consent.
 
@@ -160,7 +160,7 @@ UsageTracker.init({
 - A documented **retention period** with justification (e.g., 12 months for security log analysis)
 
 ```js
-UsageTracker.init({
+Theoros.init({
   apiKey: 'your-api-key',
   respectDnt: false,        // Internal tool — DNT signals do not apply
   visitorTracking: true,    // Persistent visitor ID for cross-session security analysis
@@ -172,7 +172,7 @@ UsageTracker.init({
 ```
 
 **Key points:**
-- **No cookies** - Usage Tracker never sets cookies, so the ePrivacy Directive / Telecommunicatiewet cookie consent requirement does not apply
+- **No cookies** - Theoros never sets cookies, so the ePrivacy Directive / Telecommunicatiewet cookie consent requirement does not apply
 - **`localStorage` only** - The persistent visitor ID is stored in `localStorage`, which is first-party storage on your own internal domain
 - **`piiFilter: true`** - Keep PII filtering enabled even internally. There is no operational benefit to capturing passwords or credit card numbers from form fields
 - **`respectDnt: false`** - Browser DNT/GPC signals are designed for cross-site tracking opt-out. For an internal monitoring tool under legitimate interest, these signals are not relevant
@@ -183,7 +183,7 @@ UsageTracker.init({
 When you need persistent visitor tracking on a public-facing website, use consent mode. The tracker starts disabled and only begins collecting data after the user grants explicit consent. Legal basis: consent (Art. 6(1)(a)).
 
 ```js
-const tracker = UsageTracker.init({
+const tracker = Theoros.init({
   apiKey: 'your-api-key',
   enabled: false,           // Start disabled until consent
   visitorTracking: true,    // Persistent visitor ID (requires consent)

@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "Usage Tracker API and ingest server",
+  "description": "Theoros API and ingest server",
   "main": "dist/index.js",
   "scripts": {
     "dev": "npx tsx src/index.ts",

@@ -102,7 +102,7 @@ const hasNoData = computed(() => {
     return total === 0;
 });
 
-const DISMISSED_KEY_PREFIX = 'usage-tracker-empty-dismissed:';
+const DISMISSED_KEY_PREFIX = 'theoros-empty-dismissed:';
 const emptyDismissed = ref(false);
 
 // Check localStorage on mount / project change

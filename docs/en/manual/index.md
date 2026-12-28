@@ -1,15 +1,15 @@
 ---
 title: User Manual
-description: Complete user guide for the Usage Tracker platform.
+description: Complete user guide for the Theoros platform.
 ---
 
 # User Manual
 
-Everything you need to know about using the Usage Tracker platform.
+Everything you need to know about using the Theoros platform.
 
 ## Getting Started
 
-- [Getting Started](/en/manual/getting-started) - First steps with Usage Tracker
+- [Getting Started](/en/manual/getting-started) - First steps with Theoros
 - [Login & Security](/en/manual/login-security) - Authentication and two-factor setup
 - [Managing Projects](/en/manual/managing-projects) - Create and configure projects
 - [SDK Integration](/en/manual/sdk-integration) - Add tracking to your website

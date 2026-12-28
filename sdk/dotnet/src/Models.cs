@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace UsageTrackerSdk
+namespace TheorosSdk
 {
     /// <summary>
     /// Shape of a single error event payload sent to the API.

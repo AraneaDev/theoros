@@ -6,25 +6,25 @@ description: Capture backend errors from Python applications with WSGI/ASGI midd
 # Python SDK
 
 ::: tip Download
-[Download usage-tracker-python.zip](/downloads/usage-tracker-python.zip)
+[Download theoros-python.zip](/downloads/theoros-python.zip)
 :::
 
-The Python SDK captures errors from Python 3.8+ applications and sends them to Usage Tracker. It has zero external dependencies and comes with WSGI and ASGI middleware for Flask, Django, FastAPI, and Starlette.
+The Python SDK captures errors from Python 3.8+ applications and sends them to Theoros. It has zero external dependencies and comes with WSGI and ASGI middleware for Flask, Django, FastAPI, and Starlette.
 
 ## Installation
 
-Copy the `sdk/python/` directory from the Usage Tracker repository into your project, or install via pip if you host a private package:
+Copy the `sdk/python/` directory from the Theoros repository into your project, or install via pip if you host a private package:
 
 ```bash
-pip install usage-tracker-python
+pip install theoros-python
 ```
 
 ## Quick start
 
 ```python
-from usage_tracker import UsageTracker
+from theoros import Theoros
 
-tracker = UsageTracker.init(
+tracker = Theoros.init(
     api_key='YOUR-PROJECT-API-KEY',
     endpoint='https://your-domain.com',
 )
@@ -39,27 +39,27 @@ tracker.setup_excepthook()
 
 ```python
 from flask import Flask
-from usage_tracker.middleware.wsgi import UsageTrackerWSGIMiddleware
+from theoros.middleware.wsgi import TheorosWSGIMiddleware
 
 app = Flask(__name__)
-app.wsgi_app = UsageTrackerWSGIMiddleware(app.wsgi_app, tracker)
+app.wsgi_app = TheorosWSGIMiddleware(app.wsgi_app, tracker)
 ```
 
 For Django, wrap the WSGI application in `wsgi.py`:
 
 ```python
-from usage_tracker.middleware.wsgi import UsageTrackerWSGIMiddleware
-application = UsageTrackerWSGIMiddleware(application, tracker)
+from theoros.middleware.wsgi import TheorosWSGIMiddleware
+application = TheorosWSGIMiddleware(application, tracker)
 ```
 
 ## ASGI middleware (FastAPI / Starlette)
 
 ```python
 from fastapi import FastAPI
-from usage_tracker.middleware.asgi import UsageTrackerASGIMiddleware
+from theoros.middleware.asgi import TheorosASGIMiddleware
 
 app = FastAPI()
-app.add_middleware(UsageTrackerASGIMiddleware, tracker=tracker)
+app.add_middleware(TheorosASGIMiddleware, tracker=tracker)
 ```
 
 ## Manual capture
@@ -87,7 +87,7 @@ tracker.flush()
 ## Configuration
 
 ```python
-tracker = UsageTracker.init(
+tracker = Theoros.init(
     api_key='YOUR-API-KEY',           # Required
     endpoint='https://...',            # Required
     batch_size=50,                     # Flush after N events (default: 50)

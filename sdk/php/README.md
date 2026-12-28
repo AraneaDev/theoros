@@ -1,6 +1,6 @@
-# Usage Tracker PHP SDK
+# Theoros PHP SDK
 
-Server-side error tracking SDK for PHP applications. Captures exceptions, errors, and manual messages and sends them to your Usage Tracker API.
+Server-side error tracking SDK for PHP applications. Captures exceptions, errors, and manual messages and sends them to your Theoros API.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Server-side error tracking SDK for PHP applications. Captures exceptions, errors
 Copy this directory into your project and require the autoloader, or use Composer if you host a private package:
 
 ```bash
-composer require usage-tracker/sdk-php
+composer require araneadev/theoros
 ```
 
 ## Quick Start
@@ -21,11 +21,11 @@ composer require usage-tracker/sdk-php
 ```php
 <?php
 
-use UsageTracker\UsageTracker;
-use UsageTracker\ErrorHandler;
+use Theoros\Theoros;
+use Theoros\ErrorHandler;
 
 // Initialize the SDK (once, early in your bootstrap)
-UsageTracker::init([
+Theoros::init([
     'apiKey'   => 'your-project-api-key',
     'endpoint' => 'https://analytics.example.com',
 ]);
@@ -49,7 +49,7 @@ This will automatically capture:
 try {
     $db->query('SELECT ...');
 } catch (\PDOException $e) {
-    UsageTracker::captureException($e, [
+    Theoros::captureException($e, [
         'endpoint'   => 'POST /api/users',
         'http_status' => 500,
         'severity'   => 'error',
@@ -62,7 +62,7 @@ try {
 ### Capture Messages
 
 ```php
-UsageTracker::captureMessage('Cache server unreachable', 'warning', [
+Theoros::captureMessage('Cache server unreachable', 'warning', [
     'endpoint'   => 'GET /api/products',
     'http_status' => 200, // request may have succeeded with a fallback
     'request_id' => $requestId,
@@ -74,7 +74,7 @@ UsageTracker::captureMessage('Cache server unreachable', 'warning', [
 Events are batched and sent automatically. To force an immediate send:
 
 ```php
-UsageTracker::flush();
+Theoros::flush();
 ```
 
 ## Error Handler Setup
@@ -82,7 +82,7 @@ UsageTracker::flush();
 `ErrorHandler::register()` is a convenience method that registers all three handlers at once. You can also register them individually:
 
 ```php
-use UsageTracker\ErrorHandler;
+use Theoros\ErrorHandler;
 
 // Register only the exception handler
 ErrorHandler::registerExceptionHandler();
@@ -103,12 +103,12 @@ All handlers chain with previously registered handlers, so they will not break e
 In your `bootstrap/app.php` or a service provider:
 
 ```php
-use UsageTracker\UsageTracker;
-use UsageTracker\ErrorHandler;
+use Theoros\Theoros;
+use Theoros\ErrorHandler;
 
-UsageTracker::init([
-    'apiKey'      => config('services.usage_tracker.key'),
-    'endpoint'    => config('services.usage_tracker.endpoint'),
+Theoros::init([
+    'apiKey'      => config('services.theoros.key'),
+    'endpoint'    => config('services.theoros.endpoint'),
     'environment' => app()->environment(),
     'release'     => config('app.version'),
 ]);
@@ -121,9 +121,9 @@ ErrorHandler::register();
 In your kernel boot or a compiler pass:
 
 ```php
-UsageTracker::init([
-    'apiKey'      => $_ENV['USAGE_TRACKER_API_KEY'],
-    'endpoint'    => $_ENV['USAGE_TRACKER_ENDPOINT'],
+Theoros::init([
+    'apiKey'      => $_ENV['THEOROS_API_KEY'],
+    'endpoint'    => $_ENV['THEOROS_ENDPOINT'],
     'environment' => $_ENV['APP_ENV'],
 ]);
 
@@ -135,7 +135,7 @@ ErrorHandler::register();
 ```php
 require_once __DIR__ . '/vendor/autoload.php';
 
-UsageTracker::init([
+Theoros::init([
     'apiKey'   => 'your-api-key',
     'endpoint' => 'https://analytics.example.com',
 ]);
@@ -150,7 +150,7 @@ ErrorHandler::register();
 | Option          | Type        | Default | Description                                      |
 |-----------------|-------------|---------|--------------------------------------------------|
 | `apiKey`        | `string`    | —       | **Required.** Your project API key.              |
-| `endpoint`      | `string`    | —       | **Required.** Usage Tracker API base URL.        |
+| `endpoint`      | `string`    | —       | **Required.** Theoros API base URL.        |
 | `batchSize`     | `int`       | `50`    | Number of events before auto-flush.              |
 | `flushInterval` | `int`       | `30`    | Seconds between interval-based flushes.          |
 | `maxRetries`    | `int`       | `3`     | Max retry attempts on 429/503 responses.         |

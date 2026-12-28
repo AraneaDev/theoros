@@ -1,5 +1,5 @@
 /**
- * Usage Tracker SDK — Type Declarations
+ * Theoros SDK — Type Declarations
  *
  * Privacy-focused, self-hosted web analytics tracker.
  *
@@ -10,7 +10,7 @@
  *
  * @example Manual initialization
  * ```typescript
- * const tracker = window.UsageTracker.init({
+ * const tracker = window.Theoros.init({
  *   apiKey: 'your-api-key',
  *   enabled: false, // Start disabled until consent
  * });
@@ -190,20 +190,22 @@ export declare class Tracker {
 declare global {
   interface Window {
     /**
-     * Global entry point for the Usage Tracker SDK.
+     * Global entry point for the Theoros SDK.
      *
      * Available after the SDK script loads. Use `init()` to create a
      * tracker instance with custom configuration.
      *
      * @example
      * ```typescript
-     * const tracker = window.UsageTracker.init({ apiKey: 'your-key' });
+     * const tracker = window.Theoros.init({ apiKey: 'your-key' });
      * ```
      */
-    UsageTracker: {
+    Theoros: {
       /** Create and initialise a new tracker instance. */
       init(config: TrackerConfig): Tracker;
     };
+    /** @deprecated Renamed to `Theoros`. Removed in 2.0. */
+    UsageTracker: Window['Theoros'];
   }
 }
 

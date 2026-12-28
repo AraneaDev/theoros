@@ -1,13 +1,13 @@
 ---
 title: How We Compare
-description: Feature comparison of Usage Tracker against Google Analytics, Plausible, and Sentry
+description: Feature comparison of Theoros against Google Analytics, Plausible, and Sentry
 ---
 
 # How We Compare
 
-In a world where AI accelerates web development to unprecedented speed, the last thing you need is to stitch together 7 different analytics tools for every new application. Usage Tracker is the only platform that brings **funnel analysis, attribution tracking, journey maps, error tracking, performance monitoring, and form analysis** together in one self-hosted solution.
+In a world where AI accelerates web development to unprecedented speed, the last thing you need is to stitch together 7 different analytics tools for every new application. Theoros is the only platform that brings **funnel analysis, attribution tracking, journey maps, error tracking, performance monitoring, and form analysis** together in one self-hosted solution.
 
-| Feature | Usage Tracker | Google Analytics | Plausible | Sentry |
+| Feature | Theoros | Google Analytics | Plausible | Sentry |
 |---|---|---|---|---|
 | Self-hosted | Yes | No | Partial | Partial |
 | No cookies required | Yes | No | Yes | Yes |
@@ -35,5 +35,5 @@ In a world where AI accelerates web development to unprecedented speed, the last
 | TypeScript SDK | Yes (fully typed) | Limited | No | Yes |
 
 <HighlightBox type="warning" title="A unique combination">
-To match what Usage Tracker delivers, you would need at minimum: Google Analytics (analytics, funnels) + a form analytics tool + Sentry (error tracking) + a performance monitor + an attribution tool. Usage Tracker brings all of this together, including funnel analysis, click pattern detection, trend analysis, GeoIP country tracking, outbound link analysis, and returning visitor recognition, in one integrated platform on your own servers. No data leaves your infrastructure. Usage Tracker is privacy-first by design — no session replay, no screen recording, and no sensitive consent flows.
+To match what Theoros delivers, you would need at minimum: Google Analytics (analytics, funnels) + a form analytics tool + Sentry (error tracking) + a performance monitor + an attribution tool. Theoros brings all of this together, including funnel analysis, click pattern detection, trend analysis, GeoIP country tracking, outbound link analysis, and returning visitor recognition, in one integrated platform on your own servers. No data leaves your infrastructure. Theoros is privacy-first by design — no session replay, no screen recording, and no sensitive consent flows.
 </HighlightBox>

@@ -7,7 +7,7 @@ services:
       args:
         MAXMIND_LICENSE_KEY: ${MAXMIND_LICENSE_KEY:-}
         VITE_TRACKER_PROJECT_KEY: ${VITE_TRACKER_PROJECT_KEY:-}
-    image: usage-tracker
+    image: theoros
     restart: unless-stopped
     mem_limit: 2g
     shm_size: 256m

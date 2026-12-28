@@ -2,10 +2,10 @@
 layout: page
 customLayout: pitch-deck
 title: "Pitch Deck"
-description: "Usage Tracker - Self-hosted webanalytics platform pitch deck"
+description: "Theoros - Self-hosted webanalytics platform pitch deck"
 slides:
   - type: title
-    title: "Usage Tracker"
+    title: "Theoros"
     subtitle: "Self-hosted webanalytics platform"
     badges: ["Self-hosted", "Privacy-first", "Real-time", "All-in-one"]
 
@@ -181,7 +181,7 @@ slides:
   - type: comparison
     title: "Concurrentievoordeel"
     subtitle: "Eén platform dat uw volledige analytics-stack vervangt."
-    headers: ["", "Usage Tracker", "Google Analytics", "Plausible", "Sentry"]
+    headers: ["", "Theoros", "Google Analytics", "Plausible", "Sentry"]
     rows:
       - feature: "Self-hosted"
         values: ["check", "cross", "check", "Optioneel"]
@@ -229,6 +229,6 @@ slides:
         code: '&lt;script src=&quot;...t.js&quot;&gt;&lt;/script&gt;'
 
   - type: closing
-    title: "Usage Tracker"
+    title: "Theoros"
     subtitle: "Het Zwitsers zakmes voor webanalytics in het AI-tijdperk. Uw data. Uw infrastructuur. Zonder compromissen."
 ---

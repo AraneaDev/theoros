@@ -4,7 +4,7 @@
     <div class="header">
       <div class="header-left">
         <div class="logo">UT</div>
-        <h1>Usage Tracker</h1>
+        <h1>Theoros</h1>
       </div>
       <div class="header-right">
         <div class="label">{{ fm.headerLabel || 'Executive Summary' }}</div>
@@ -18,7 +18,7 @@
       <div>
         <!-- What is it -->
         <div class="section">
-          <div class="section-title">{{ fm.whatTitle || 'What is Usage Tracker?' }}</div>
+          <div class="section-title">{{ fm.whatTitle || 'What is Theoros?' }}</div>
           <div class="body-text" v-html="fm.whatText" />
         </div>
 

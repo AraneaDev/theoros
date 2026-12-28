@@ -1,7 +1,7 @@
 /** Severity levels for error events. */
 export type Severity = 'fatal' | 'error' | 'warning';
 
-/** Configuration for the Usage Tracker Node.js SDK. */
+/** Configuration for the Theoros Node.js SDK. */
 export interface Config {
   /** Project API key (required). */
   apiKey: string;

@@ -7,11 +7,11 @@ description: Leer hoe je inlogt, tweefactorauthenticatie instelt, je wachtwoord 
 
 ## Inloggen
 
-Ga naar de startpagina van je Usage Tracker-installatie en voer je e-mailadres en wachtwoord in. Na succesvolle verificatie word je doorgestuurd naar het dashboard.
+Ga naar de startpagina van je Theoros-installatie en voer je e-mailadres en wachtwoord in. Na succesvolle verificatie word je doorgestuurd naar het dashboard.
 
 ## Tweefactorauthenticatie (2FA)
 
-Usage Tracker ondersteunt tweefactorauthenticatie via het TOTP-protocol. Dit werkt met gangbare authenticator-apps zoals Google Authenticator, Authy, 1Password en Bitwarden.
+Theoros ondersteunt tweefactorauthenticatie via het TOTP-protocol. Dit werkt met gangbare authenticator-apps zoals Google Authenticator, Authy, 1Password en Bitwarden.
 
 Na je eerste inlogpoging wordt het 2FA-setupscherm automatisch getoond. De stappen zijn als volgt:
 

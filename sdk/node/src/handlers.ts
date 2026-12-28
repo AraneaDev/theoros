@@ -1,4 +1,4 @@
-import type { UsageTracker } from './index.js';
+import type { Theoros } from './index.js';
 
 /**
  * Install a process-level handler for uncaught exceptions.
@@ -7,7 +7,7 @@ import type { UsageTracker } from './index.js';
  * Node.js behaviour (printing to stderr / exiting) is preserved. If an
  * existing listener was already registered it is invoked first.
  */
-export function setupUncaughtExceptionHandler(tracker: UsageTracker): void {
+export function setupUncaughtExceptionHandler(tracker: Theoros): void {
   const existingListeners = process.listeners('uncaughtException').slice();
 
   process.removeAllListeners('uncaughtException');
@@ -36,7 +36,7 @@ export function setupUncaughtExceptionHandler(tracker: UsageTracker): void {
  * Captures the rejection reason via the tracker. If the reason is not an
  * Error instance, it is wrapped in one. Existing listeners are chained.
  */
-export function setupUnhandledRejectionHandler(tracker: UsageTracker): void {
+export function setupUnhandledRejectionHandler(tracker: Theoros): void {
   const existingListeners = process.listeners('unhandledRejection').slice();
 
   process.removeAllListeners('unhandledRejection');

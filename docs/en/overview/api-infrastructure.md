@@ -106,7 +106,7 @@ Key capabilities across the stats endpoints:
 
 ## Deployment & Docker
 
-Usage Tracker ships as one Docker container with PostgreSQL inside, on one port. You can have it running with a single command.
+Theoros ships as one Docker container with PostgreSQL inside, on one port. You can have it running with a single command.
 
 For full deployment instructions, environment variables and reverse proxy examples, see the [Deployment Guide](/en/manual/deployment). For available CLI commands, see [CLI Commands](/en/manual/cli-commands).
 

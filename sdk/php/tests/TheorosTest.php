@@ -2,50 +2,50 @@
 
 declare(strict_types=1);
 
-namespace UsageTracker\Tests;
+namespace Theoros\Tests;
 
 use PHPUnit\Framework\TestCase;
-use UsageTracker\Config;
-use UsageTracker\UsageTracker;
+use Theoros\Config;
+use Theoros\Theoros;
 
 /**
- * @covers \UsageTracker\UsageTracker
- * @covers \UsageTracker\Config
- * @covers \UsageTracker\Transport
+ * @covers \Theoros\Theoros
+ * @covers \Theoros\Config
+ * @covers \Theoros\Transport
  */
-final class UsageTrackerTest extends TestCase
+final class TheorosTest extends TestCase
 {
     protected function setUp(): void
     {
-        UsageTracker::resetInstance();
+        Theoros::resetInstance();
     }
 
     protected function tearDown(): void
     {
-        UsageTracker::resetInstance();
+        Theoros::resetInstance();
     }
 
     public function testInitCreatesInstance(): void
     {
-        $tracker = UsageTracker::init([
+        $tracker = Theoros::init([
             'apiKey' => 'test-key-123',
             'endpoint' => 'https://analytics.example.com',
         ]);
 
-        $this->assertInstanceOf(UsageTracker::class, $tracker);
-        $this->assertSame($tracker, UsageTracker::getInstance());
+        $this->assertInstanceOf(Theoros::class, $tracker);
+        $this->assertSame($tracker, Theoros::getInstance());
     }
 
     public function testGetInstanceThrowsBeforeInit(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('UsageTracker has not been initialized');
-        UsageTracker::getInstance();
+        $this->expectExceptionMessage('Theoros has not been initialized');
+        Theoros::getInstance();
     }
 
     public function testRuntimeDetection(): void
     {
-        $tracker = UsageTracker::init([
+        $tracker = Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
@@ -56,14 +56,14 @@ final class UsageTrackerTest extends TestCase
 
     public function testCaptureExceptionBuildsCorrectPayload(): void
     {
-        $tracker = UsageTracker::init([
+        $tracker = Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
         $exception = new \RuntimeException('Test error message');
 
-        UsageTracker::captureException($exception, [
+        Theoros::captureException($exception, [
             'severity' => 'error',
             'http_status' => 500,
             'request_id' => 'req-abc-123',
@@ -90,21 +90,21 @@ final class UsageTrackerTest extends TestCase
 
     public function testCaptureExceptionUsesShortClassName(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
         $exception = new \InvalidArgumentException('bad argument');
-        UsageTracker::captureException($exception);
+        Theoros::captureException($exception);
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertSame('InvalidArgumentException', $queue[0]['error_class']);
     }
 
     public function testCaptureExceptionExtractsFileAndLine(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
@@ -113,21 +113,21 @@ final class UsageTrackerTest extends TestCase
         $expectedFile = $exception->getFile();
         $expectedLine = $exception->getLine();
 
-        UsageTracker::captureException($exception);
+        Theoros::captureException($exception);
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertSame($expectedFile, $queue[0]['filename']);
         $this->assertSame($expectedLine, $queue[0]['lineno']);
     }
 
     public function testCaptureMessageBuildsCorrectPayload(): void
     {
-        $tracker = UsageTracker::init([
+        $tracker = Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
-        UsageTracker::captureMessage('Something went wrong', 'warning', [
+        Theoros::captureMessage('Something went wrong', 'warning', [
             'endpoint' => 'GET /api/health',
             'http_status' => 503,
             'request_id' => 'req-xyz',
@@ -149,45 +149,45 @@ final class UsageTrackerTest extends TestCase
 
     public function testCaptureMessageWithCustomErrorClass(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
-        UsageTracker::captureMessage('DB timeout', 'error', [
+        Theoros::captureMessage('DB timeout', 'error', [
             'error_class' => 'DatabaseTimeout',
         ]);
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertSame('DatabaseTimeout', $queue[0]['error_class']);
     }
 
     public function testMessageTruncation(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
         $longMessage = str_repeat('A', 1000);
-        UsageTracker::captureMessage($longMessage);
+        Theoros::captureMessage($longMessage);
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertSame(500, mb_strlen($queue[0]['message']));
     }
 
     public function testStackTruncation(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
         // Create an exception with a very long stack trace
         $exception = new \RuntimeException('test');
-        UsageTracker::captureException($exception);
+        Theoros::captureException($exception);
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $stack = $queue[0]['stack'];
         if ($stack !== null) {
             $this->assertLessThanOrEqual(2048, mb_strlen($stack));
@@ -196,20 +196,20 @@ final class UsageTrackerTest extends TestCase
 
     public function testSeverityNormalization(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
         // Valid severities
-        UsageTracker::captureMessage('fatal', 'fatal');
-        UsageTracker::captureMessage('error', 'error');
-        UsageTracker::captureMessage('warning', 'warning');
+        Theoros::captureMessage('fatal', 'fatal');
+        Theoros::captureMessage('error', 'error');
+        Theoros::captureMessage('warning', 'warning');
 
         // Invalid severity defaults to 'error'
-        UsageTracker::captureMessage('invalid severity', 'critical');
+        Theoros::captureMessage('invalid severity', 'critical');
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertSame('fatal', $queue[0]['severity']);
         $this->assertSame('error', $queue[1]['severity']);
         $this->assertSame('warning', $queue[2]['severity']);
@@ -218,64 +218,64 @@ final class UsageTrackerTest extends TestCase
 
     public function testEnvironmentAndReleaseInPayload(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
             'environment' => 'production',
             'release' => 'v1.2.3',
         ]);
 
-        UsageTracker::captureMessage('test');
+        Theoros::captureMessage('test');
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertSame('production', $queue[0]['environment']);
         $this->assertSame('v1.2.3', $queue[0]['release']);
     }
 
     public function testEnvironmentAndReleaseAbsentWhenNull(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
-        UsageTracker::captureMessage('test');
+        Theoros::captureMessage('test');
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertArrayNotHasKey('environment', $queue[0]);
         $this->assertArrayNotHasKey('release', $queue[0]);
     }
 
     public function testFlushDoesNotThrow(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
         // Flush with empty queue - should not throw
-        UsageTracker::flush();
+        Theoros::flush();
         $this->assertTrue(true); // If we get here, no exception was thrown
     }
 
     public function testFlushBeforeInitDoesNotThrow(): void
     {
         // flush() before init() should silently do nothing
-        UsageTracker::flush();
+        Theoros::flush();
         $this->assertTrue(true);
     }
 
     public function testCaptureExceptionBeforeInitDoesNotThrow(): void
     {
         // captureException() before init() should silently do nothing
-        UsageTracker::captureException(new \RuntimeException('test'));
+        Theoros::captureException(new \RuntimeException('test'));
         $this->assertTrue(true);
     }
 
     public function testCaptureMessageBeforeInitDoesNotThrow(): void
     {
         // captureMessage() before init() should silently do nothing
-        UsageTracker::captureMessage('test');
+        Theoros::captureMessage('test');
         $this->assertTrue(true);
     }
 
@@ -329,18 +329,18 @@ final class UsageTrackerTest extends TestCase
 
     public function testPayloadHasAllRequiredFields(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
         $exception = new \DomainException('domain error');
-        UsageTracker::captureException($exception, [
+        Theoros::captureException($exception, [
             'endpoint' => 'DELETE /api/resource/42',
             'http_status' => 404,
         ]);
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $payload = $queue[0];
 
         // Verify all required payload fields exist
@@ -357,16 +357,16 @@ final class UsageTrackerTest extends TestCase
 
     public function testUrlMatchesEndpoint(): void
     {
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
 
-        UsageTracker::captureMessage('test', 'error', [
+        Theoros::captureMessage('test', 'error', [
             'endpoint' => 'PUT /api/items/5',
         ]);
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertSame($queue[0]['endpoint'], $queue[0]['url']);
     }
 }

@@ -1,6 +1,6 @@
 ---
 title: The Pitch
-description: "Usage Tracker - One platform for all your web analytics. Self-hosted, privacy-first, and a fraction of the cost."
+description: "Theoros - One platform for all your web analytics. Self-hosted, privacy-first, and a fraction of the cost."
 ---
 
 # The Pitch
@@ -30,9 +30,9 @@ A typical web analytics stack (Google Analytics + Sentry + SpeedCurve + Formisim
 
 ## The Solution
 
-In an era where AI lets teams build and ship web applications faster than ever, **Usage Tracker** is the swiss army knife that gives you instant insight into every one of them. It replaces your entire analytics tool stack with one integrated, self-hosted platform. Page views, funnel analysis, attribution tracking, user journeys, error tracking, and more, all in one dashboard, on your own servers, under your full control.
+In an era where AI lets teams build and ship web applications faster than ever, **Theoros** is the swiss army knife that gives you instant insight into every one of them. It replaces your entire analytics tool stack with one integrated, self-hosted platform. Page views, funnel analysis, attribution tracking, user journeys, error tracking, and more, all in one dashboard, on your own servers, under your full control.
 
-<ScreenshotPair dark="/screenshots/overview.png" light="/screenshots/overview-light.png" caption="The Usage Tracker dashboard: real-time statistics, activity trends, and multidimensional analysis. Available in dark and light themes." />
+<ScreenshotPair dark="/screenshots/overview.png" light="/screenshots/overview-light.png" caption="The Theoros dashboard: real-time statistics, activity trends, and multidimensional analysis. Available in dark and light themes." />
 
 <FeatureGrid>
 <FeatureCard title="100% Self-hosted" icon="home">

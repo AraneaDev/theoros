@@ -1,7 +1,7 @@
 {
-  "name": "@usage-tracker/node",
+  "name": "@araneadev/theoros-node",
   "version": "1.0.0",
-  "description": "Node.js server-side error tracking SDK for Usage Tracker",
+  "description": "Node.js server-side error tracking SDK for Theoros",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -36,7 +36,7 @@
     "error-tracking",
     "analytics",
     "server-side",
-    "usage-tracker",
+    "theoros",
     "monitoring"
   ],
   "license": "MIT",

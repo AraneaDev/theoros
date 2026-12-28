@@ -2,7 +2,7 @@
 import { defineConfig, Plugin } from 'vite';
 
 const banner = `/**
- * Usage Tracker SDK - Privacy-Focused Web Analytics
+ * Theoros SDK - Privacy-Focused Web Analytics
  *
  * WHAT THIS SCRIPT DOES:
  * - Tracks page views (URL, referrer, screen size)
@@ -52,7 +52,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: 'src/main.ts',
-      name: 'UsageTracker',
+      name: 'Theoros',
       fileName: () => `t.js`,
       formats: ['iife'],
     },

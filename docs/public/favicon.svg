@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect x="0.5" y="0.5" width="31" height="31" rx="5.5" fill="#10151b" stroke="#33424b"/>
-  <path d="M6 23 12.5 14.5 19 18.5 26 8.5" stroke="#3bff9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="12.5" cy="14.5" r="2.5" fill="#10151b" stroke="#3bff9e" stroke-width="2"/>
-  <circle cx="19" cy="18.5" r="2.5" fill="#10151b" stroke="#3bff9e" stroke-width="2"/>
-  <circle cx="26" cy="8.5" r="2.5" fill="#3bff9e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Theoros · 観</title>
+  <rect width="64" height="64" rx="8" fill="#08090b"/>
+  <path d="M12 5L5 15M10 10H31M13 16L4 29M10 23V59M10 24H31M20 24V56M10 34.5H30M10 45H30M10 56H32M38 14H57V41H38ZM38 23H57M38 32H57M43 41V46Q43 53 34 58M51 41V53Q51 57 55 57H60V49" fill="none" stroke="#3bff9e" stroke-width="4" stroke-linejoin="miter"/>
+  <circle cx="57" cy="6" r="3" fill="#957aff"/>
 </svg>

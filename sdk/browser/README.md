@@ -1,6 +1,6 @@
-# Usage Tracker SDK
+# Theoros SDK
 
-Lightweight (~15KB), privacy-first browser analytics tracker. Collects anonymous usage data and sends it to your self-hosted Usage Tracker server.
+Lightweight (~15KB), privacy-first browser analytics tracker. Collects anonymous usage data and sends it to your self-hosted Theoros server.
 
 ## Installation
 
@@ -15,11 +15,11 @@ Auto-initializes when `data-key` is present. The endpoint is auto-detected from 
 ### npm / ESM
 
 ```bash
-npm install @araneadev/usage-tracker-sdk
+npm install @araneadev/theoros
 ```
 
 ```js
-import { Tracker } from '@araneadev/usage-tracker-sdk';
+import { Tracker } from '@araneadev/theoros';
 
 const tracker = new Tracker({
   apiKey: 'YOUR_API_KEY',
@@ -30,11 +30,11 @@ const tracker = new Tracker({
 ### JSR (Deno / modern runtimes)
 
 ```bash
-npx jsr add @usage-tracker/browser
+npx jsr add @araneadev/theoros
 ```
 
 ```ts
-import { Tracker } from "@usage-tracker/browser";
+import { Tracker } from "@araneadev/theoros";
 
 const tracker = new Tracker({
   apiKey: "YOUR_API_KEY",
@@ -47,7 +47,7 @@ const tracker = new Tracker({
 ```html
 <script src="https://your-server.com/t.js"></script>
 <script>
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'YOUR_API_KEY',
   });
 </script>

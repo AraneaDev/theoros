@@ -9,9 +9,9 @@ description: Kostenvergelijking met SaaS-alternatieven en AVG/GDPR-compliance de
 
 Self-hosted betekent voorspelbare kosten. Geen verrassingen bij groei en geen per-seat licentiekosten die uit de hand lopen bij teamuitbreiding.
 
-### Maandelijkse kosten: SaaS-stack vs. Usage Tracker
+### Maandelijkse kosten: SaaS-stack vs. Theoros
 
-| Component | SaaS-alternatief | Kosten/mnd | Usage Tracker |
+| Component | SaaS-alternatief | Kosten/mnd | Theoros |
 |---|---|---|---|
 | Webanalytics | Google Analytics 360 / Plausible | &euro;9 - &euro;12.500 | **Inbegrepen** |
 | Error tracking | Sentry | &euro;26 - &euro;80 | **Inbegrepen** |
@@ -37,12 +37,12 @@ Data-eigenaarschap
 </FeatureGrid>
 
 <HighlightBox type="privacy" title="Schaalvoordeel">
-SaaS-tools rekenen op basis van paginaweergaven, sessies of events. Bij groei stijgen de kosten exponentieel. Usage Tracker draait op uw eigen server - de kosten stijgen lineair met serverresources en zijn een fractie van SaaS-equivalenten.
+SaaS-tools rekenen op basis van paginaweergaven, sessies of events. Bij groei stijgen de kosten exponentieel. Theoros draait op uw eigen server - de kosten stijgen lineair met serverresources en zijn een fractie van SaaS-equivalenten.
 </HighlightBox>
 
 ## Privacy & AVG/GDPR-compliance
 
-Privacy is geen bijzaak, het is het fundament van de architectuur. Usage Tracker is ontworpen om AVG/GDPR-compliant te zijn zonder concessies aan functionaliteit.
+Privacy is geen bijzaak, het is het fundament van de architectuur. Theoros is ontworpen om AVG/GDPR-compliant te zijn zonder concessies aan functionaliteit.
 
 <FeatureGrid>
 <FeatureCard title="Geen Cookies" icon="cookie">
@@ -66,5 +66,5 @@ Een willekeurige UUID in `localStorage` - niet afgeleid van persoonsgegevens. Ge
 </FeatureGrid>
 
 <HighlightBox type="privacy" title="AVG/GDPR zonder zorgen">
-Doordat Usage Tracker cookieloos werkt, automatisch PII filtert, en alle data op uw eigen servers opslaat, voldoet u standaard aan de AVG/GDPR-vereisten. Geen verwerkersovereenkomsten met derde partijen nodig, geen data-transfers buiten de EU, geen complex consent-management.
+Doordat Theoros cookieloos werkt, automatisch PII filtert, en alle data op uw eigen servers opslaat, voldoet u standaard aan de AVG/GDPR-vereisten. Geen verwerkersovereenkomsten met derde partijen nodig, geen data-transfers buiten de EU, geen complex consent-management.
 </HighlightBox>

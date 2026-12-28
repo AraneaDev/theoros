@@ -48,7 +48,7 @@ description: Authentication, two-factor security, admin panel, user management, 
 
 ### Two-Factor Authentication (2FA)
 
-Usage Tracker supports two-factor authentication (2FA) based on TOTP (Time-based One-Time Password). By default, 2FA is mandatory for all accounts (configurable by administrators via system settings), with the exception of the demo account.
+Theoros supports two-factor authentication (2FA) based on TOTP (Time-based One-Time Password). By default, 2FA is mandatory for all accounts (configurable by administrators via system settings), with the exception of the demo account.
 
 - **TOTP-based** - Compatible with any authenticator app (Google Authenticator, Authy, 1Password, etc.)
 - **Mandatory by default** - After first login, 2FA setup is enforced (configurable via admin settings, except demo account)
@@ -83,7 +83,7 @@ For full details on all admin panel features, see [Administration](/en/manual/ad
 
 ### Multi-project Support
 
-Usage Tracker supports multiple projects (websites) within a single installation. Each project has its own API key, separate data storage, and independent statistics. Administrators can see all projects, while regular users only see their own.
+Theoros supports multiple projects (websites) within a single installation. Each project has its own API key, separate data storage, and independent statistics. Administrators can see all projects, while regular users only see their own.
 
 ### Project Health & Uptime Awareness
 

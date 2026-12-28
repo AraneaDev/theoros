@@ -22,7 +22,7 @@ async function capture(page: any, name: string, waitTime = 500) {
 // Set theme directly via localStorage + DOM (works on any page, no button needed)
 async function setTheme(page: any, theme: 'dark' | 'light') {
   await page.evaluate((t: string) => {
-    localStorage.setItem('usage-tracker-theme', t);
+    localStorage.setItem('theoros-theme', t);
     if (t === 'light') {
       document.documentElement.classList.add('light');
       document.documentElement.style.colorScheme = 'light';

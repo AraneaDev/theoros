@@ -1,5 +1,5 @@
 {
-  "name": "@usage-tracker/browser",
+  "name": "@araneadev/theoros",
   "version": "1.0.0",
   "license": "MIT",
   "exports": "./src/mod.ts",

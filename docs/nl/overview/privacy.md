@@ -6,7 +6,7 @@ description: Privacy-by-design architectuur met automatische PII-filtering, AVG/
 # Privacy & Compliance
 
 <HighlightBox type="privacy" title="Privacy-by-Design - Ingebouwd, niet achteraf toegevoegd">
-Usage Tracker is vanaf de basis ontworpen met privacy als kernprincipe. Het systeem filtert automatisch alle persoonsgevoelige informatie (PII) <strong>voordat</strong> data de browser van de gebruiker verlaat. Je hoeft niks in te stellen, de bescherming staat standaard aan.
+Theoros is vanaf de basis ontworpen met privacy als kernprincipe. Het systeem filtert automatisch alle persoonsgevoelige informatie (PII) <strong>voordat</strong> data de browser van de gebruiker verlaat. Je hoeft niks in te stellen, de bescherming staat standaard aan.
 </HighlightBox>
 
 ### Automatische PII-filtering
@@ -77,12 +77,12 @@ Het SDK herkent en blokkeert automatisch gevoelige gegevens op basis van veldnam
 - **Uitgaande linktracking** - Registreert welke externe links bezoekers aanklikken: bestemmings-URL, linktekst en bronpagina. Geen PII betrokken
 
 <HighlightBox type="security" title="Self-hosted = Volledige Datacontrole">
-Doordat Usage Tracker volledig self-hosted is, verlaat er geen enkele byte aan analytics-data je eigen infrastructuur. Geen externe API-calls, geen cloud-afhankelijkheden en geen risico op datalekken bij derden. Je voldoet hiermee automatisch aan datalokaliteitsvereisten.
+Doordat Theoros volledig self-hosted is, verlaat er geen enkele byte aan analytics-data je eigen infrastructuur. Geen externe API-calls, geen cloud-afhankelijkheden en geen risico op datalekken bij derden. Je voldoet hiermee automatisch aan datalokaliteitsvereisten.
 </HighlightBox>
 
 ## GDPR / AVG Compliance
 
-Usage Tracker is ontworpen om te voldoen aan de Europese Algemene Verordening Gegevensbescherming (AVG/GDPR).
+Theoros is ontworpen om te voldoen aan de Europese Algemene Verordening Gegevensbescherming (AVG/GDPR).
 
 ### Rechtsgrondslag
 
@@ -102,7 +102,7 @@ Deze signalen hebben voorrang op opgeslagen toestemming. Dit gedrag kun je overs
 
 ### Rechten van betrokkenen
 
-Usage Tracker biedt API-endpoints waarmee betrokkenen hun AVG-rechten kunnen uitoefenen:
+Theoros biedt API-endpoints waarmee betrokkenen hun AVG-rechten kunnen uitoefenen:
 
 - **Recht op inzage (Art. 15).** `GET /api/v1/data-subject/:projectId/access?identifier=...&type=session_id|visitor_id` retourneert alle events die gekoppeld zijn aan een bepaalde identifier.
 - **Recht op verwijdering (Art. 17).** `DELETE /api/v1/data-subject/:projectId/erase?identifier=...&type=session_id|visitor_id` verwijdert alle events voor de opgegeven identifier en retourneert het aantal verwijderde records. Vereist de editor-rol. Alle verwijderingsverzoeken worden vastgelegd in het auditlog.
@@ -128,18 +128,18 @@ Usage Tracker biedt API-endpoints waarmee betrokkenen hun AVG-rechten kunnen uit
 
 ### Verwerkingsverantwoordelijke / Verwerker
 
-Als je Usage Tracker zelf host, ben **jij de verwerkingsverantwoordelijke**. Usage Tracker is de softwaretool (verwerkersinfrastructuur) die je beheert. Er worden geen gegevens verzonden naar externe analyticsdiensten of andere derde partijen. Je houdt volledige controle over dataopslag, retentie en verwijdering.
+Als je Theoros zelf host, ben **jij de verwerkingsverantwoordelijke**. Theoros is de softwaretool (verwerkersinfrastructuur) die je beheert. Er worden geen gegevens verzonden naar externe analyticsdiensten of andere derde partijen. Je houdt volledige controle over dataopslag, retentie en verwijdering.
 
 ## Configuratieprofielen
 
-Usage Tracker wordt geleverd met privacy-veilige standaardinstellingen die werken voor publieke websites zonder cookiebanner. Afhankelijk van je use-case en rechtsgrondslag kun je de configuratie aanpassen om meer of minder data te verzamelen.
+Theoros wordt geleverd met privacy-veilige standaardinstellingen die werken voor publieke websites zonder cookiebanner. Afhankelijk van je use-case en rechtsgrondslag kun je de configuratie aanpassen om meer of minder data te verzamelen.
 
 ### Standaard: Publieke Website (geen toestemming vereist)
 
 De standaardconfiguratie gebruikt sessie-only analytics, PII-filtering en DNT/GPC-respect. Geen persistente identifiers, geen cookiebanner nodig. Rechtsgrondslag: gerechtvaardigd belang (Art. 6(1)(f)).
 
 ```js
-UsageTracker.init({
+Theoros.init({
   apiKey: 'uw-api-key'
   // Alle standaardinstellingen zijn van toepassing — geen verdere configuratie nodig
 })
@@ -147,7 +147,7 @@ UsageTracker.init({
 
 ### Interne Tool: IT-beveiliging & Prestatiemonitoring
 
-**Wanneer gebruiken:** Je implementeert Usage Tracker op een interne applicatie (intranet, beheerpaneel, interne tooling) waar alle gebruikers medewerkers of contractanten zijn. Het doel is IT-beveiligingsmonitoring, prestatie-optimalisatie of interne UX-verbetering, niet het volgen van externe bezoekers.
+**Wanneer gebruiken:** Je implementeert Theoros op een interne applicatie (intranet, beheerpaneel, interne tooling) waar alle gebruikers medewerkers of contractanten zijn. Het doel is IT-beveiligingsmonitoring, prestatie-optimalisatie of interne UX-verbetering, niet het volgen van externe bezoekers.
 
 **Rechtsgrondslag:** Gerechtvaardigd belang (Art. 6(1)(f)). De verwerking is noodzakelijk voor IT-beveiliging en operationele prestaties van interne infrastructuur. Omdat gebruikers medewerkers zijn die bedrijfstools gebruiken, en de data wordt gebruikt voor systeemmonitoring in plaats van individuele profilering, kwalificeert dit als gerechtvaardigd belang zonder individuele toestemming.
 
@@ -160,7 +160,7 @@ UsageTracker.init({
 - Een gedocumenteerde **bewaartermijn** met onderbouwing (bijv. 12 maanden voor analyse van beveiligingslogs)
 
 ```js
-UsageTracker.init({
+Theoros.init({
   apiKey: 'uw-api-key',
   respectDnt: false,        // Interne tool — DNT-signalen zijn niet van toepassing
   visitorTracking: true,    // Persistent bezoeker-ID voor cross-sessie beveiligingsanalyse
@@ -172,7 +172,7 @@ UsageTracker.init({
 ```
 
 **Belangrijke punten:**
-- **Geen cookies.** Usage Tracker plaatst nooit cookies, dus het cookietoestemmingsvereiste uit de ePrivacy-richtlijn / Telecommunicatiewet is niet van toepassing
+- **Geen cookies.** Theoros plaatst nooit cookies, dus het cookietoestemmingsvereiste uit de ePrivacy-richtlijn / Telecommunicatiewet is niet van toepassing
 - **Alleen `localStorage`.** Het persistente bezoeker-ID wordt opgeslagen in `localStorage`, first-party opslag op je eigen interne domein
 - **`piiFilter: true`.** Houd PII-filtering ook intern ingeschakeld. Er is geen operationeel voordeel bij het vastleggen van wachtwoorden of creditcardnummers uit formuliervelden
 - **`respectDnt: false`.** Browser DNT/GPC-signalen zijn bedoeld voor cross-site tracking opt-out. Voor een interne monitoringtool onder gerechtvaardigd belang zijn deze signalen niet relevant
@@ -183,7 +183,7 @@ UsageTracker.init({
 Als je persistent bezoeker-tracking nodig hebt op een publieke website, gebruik dan de toestemmingsmodus. De tracker start uitgeschakeld en begint pas met verzamelen nadat de gebruiker expliciet toestemming geeft. Rechtsgrondslag: toestemming (Art. 6(1)(a)).
 
 ```js
-const tracker = UsageTracker.init({
+const tracker = Theoros.init({
   apiKey: 'uw-api-key',
   enabled: false,           // Start uitgeschakeld tot toestemming
   visitorTracking: true,    // Persistent bezoeker-ID (vereist toestemming)

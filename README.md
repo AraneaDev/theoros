@@ -1,4 +1,4 @@
-# Usage Tracker
+# Theoros
 
 Self-hosted web analytics and error tracking. One container, one port, your own database.
 
@@ -17,8 +17,8 @@ The browser script has no dependencies. There are server SDKs for Node.js, PHP, 
 You need Docker with Docker Compose.
 
 ```bash
-git clone https://github.com/AraneaDev/usage-tracker.git
-cd usage-tracker
+git clone https://github.com/AraneaDev/theoros.git
+cd theoros
 
 cat > .env <<EOF
 POSTGRES_PASSWORD=$(openssl rand -hex 24)
