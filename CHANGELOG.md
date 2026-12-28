@@ -5,22 +5,22 @@
 
 ### Fixes
 
-* **install:** install in the current folder instead of the home folder ([2749bf3](https://github.com/AraneaDev/theoros/commit/2749bf34aefd26750aadd6e7c33a6c90ce6490df))
+* **install:** install in the current folder instead of the home folder ([ad94c24](https://github.com/AraneaDev/theoros/commit/ad94c243460f60105e574a7cea0151bb8346a8a9))
 
 ## [1.1.0](https://github.com/AraneaDev/theoros/compare/v1.0.0...v1.1.0) (2026-12-28)
 
 
 ### Features
 
-* one-line installers for the server and the SDKs ([bf23bbd](https://github.com/AraneaDev/theoros/commit/bf23bbd175a821e9b1a2d0b07fbab725671e66cd))
-* PostgreSQL 18, with automatic conversion from 15 ([02201ad](https://github.com/AraneaDev/theoros/commit/02201ad2a24ce6b5ea6f971990b62d380178a7e8))
-* rename Usage Tracker to Theoros ([1114343](https://github.com/AraneaDev/theoros/commit/1114343f20b7f3f0411b38eb02ddb3db8a6433bc))
-* **sdk:** send events with Theoros.track() ([6ca7ef2](https://github.com/AraneaDev/theoros/commit/6ca7ef2579bc80be4823d345fbf22a595ffdd4b1))
+* one-line installers for the server and the SDKs ([072d5ea](https://github.com/AraneaDev/theoros/commit/072d5ea18d0c2e392cf2b04a2ef059ccef08ed2a))
+* PostgreSQL 18, with automatic conversion from 15 ([d6e8ef8](https://github.com/AraneaDev/theoros/commit/d6e8ef84460f922d5205b145e8e33ec3d1bced96))
+* rename Usage Tracker to Theoros ([bdf4ece](https://github.com/AraneaDev/theoros/commit/bdf4ecedc3a6b5b6d6f631fc2a063a4fbc2ac6c4))
+* **sdk:** send events with Theoros.track() ([b9e8d90](https://github.com/AraneaDev/theoros/commit/b9e8d90a87b84d1379e62c7f72e63be627a91c8b))
 
 
 ### Dependencies
 
-* update all packages to their newest versions ([baba6d4](https://github.com/AraneaDev/theoros/commit/baba6d4b52628a26e9e19cd5d5817bf019be4bd5))
+* update all packages to their newest versions ([fd22730](https://github.com/AraneaDev/theoros/commit/fd2273032b1f525bb190abaa1b95e0f5cdae33ae))
 
 ## 1.0.0
 
