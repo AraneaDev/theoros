@@ -34,7 +34,7 @@ from .handlers import setup_excepthook as _setup_excepthook
 from .transport import Transport
 
 __all__ = ["Theoros", "Config"]
-__version__ = "1.0.0"  # x-release-please-version
+__version__ = "1.1.0"  # x-release-please-version
 
 logger = logging.getLogger("theoros")
 
