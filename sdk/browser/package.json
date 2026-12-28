@@ -1,6 +1,6 @@
 {
   "name": "@araneadev/theoros",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Lightweight, privacy-first browser analytics tracker for self-hosted Theoros",
   "main": "dist/t.js",
   "module": "dist/esm.mjs",

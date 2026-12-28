@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/AraneaDev/theoros/compare/v1.1.0...v1.1.1) (2026-12-28)
+
+
+### Fixes
+
+* **install:** install in the current folder instead of the home folder ([2749bf3](https://github.com/AraneaDev/theoros/commit/2749bf34aefd26750aadd6e7c33a6c90ce6490df))
+
 ## [1.1.0](https://github.com/AraneaDev/theoros/compare/v1.0.0...v1.1.0) (2026-12-28)
 
 
