@@ -74,8 +74,8 @@ describe('Stats Integration', () => {
 
     for (const v of visits) {
       await testQuery(
-        `INSERT INTO events (project_id, session_id, event_type, payload) VALUES ($1, $2, $3, $4)`,
-        [projectId, v.session, 'pageview', JSON.stringify({ url: v.url })]
+        `INSERT INTO events (project_id, session_id, visitor_id, event_type, payload) VALUES ($1, $2, $3, $4, $5)`,
+        [projectId, v.session, `visitor-${v.session}`, 'pageview', JSON.stringify({ url: v.url })]
       );
     }
 

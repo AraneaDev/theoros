@@ -10,7 +10,7 @@ let pool: pg.Pool;
 
 /** Start the PostgreSQL container and run migrations. */
 export async function setupDatabase(): Promise<void> {
-  container = await new PostgreSqlContainer('postgres:15-alpine')
+  container = await new PostgreSqlContainer('postgres:18-alpine')
     .withDatabase('tracker_test')
     .withUsername('test')
     .withPassword('test')
@@ -18,25 +18,13 @@ export async function setupDatabase(): Promise<void> {
 
   const connectionString = container.getConnectionUri();
   process.env.DATABASE_URL = connectionString;
+  process.env.JWT_SECRET = 'integration-tests-only-secret-0123456789';
 
   pool = new pg.Pool({ connectionString });
 
-  // Run all migrations by importing them directly
-  const { up: up001 } = await import('../../migrations/001_initial_schema.js');
-  const { up: up003 } = await import('../../migrations/003_settings.js');
-  const { up: up004 } = await import('../../migrations/004_project_members.js');
-  const { up: up005 } = await import('../../migrations/005_user_columns.js');
-  const { up: up006 } = await import('../../migrations/006_jwt_revocation.js');
-
-  const queryFn = async (text: string, params?: unknown[]) => {
-    return pool.query(text, params);
-  };
-
-  await up001(queryFn);
-  await up003(queryFn);
-  await up004(queryFn);
-  await up005(queryFn);
-  await up006(queryFn);
+  // The real migration runner. Imported here because it reads DATABASE_URL on load.
+  const { default: runMigrations } = await import('../../migrate.js');
+  await runMigrations();
 }
 
 /** Get the test database pool. */
@@ -58,6 +46,8 @@ export async function truncateAll(): Promise<void> {
 export async function teardownDatabase(): Promise<void> {
   if (pool) {
     await pool.end();
+    const { default: appPool } = await import('../../db.js');
+    await appPool.end();
   }
   if (container) {
     await container.stop();
