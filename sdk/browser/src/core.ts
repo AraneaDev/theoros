@@ -1,5 +1,5 @@
 /**
- * Usage Tracker SDK - Core
+ * Theoros SDK - Core
  *
  * A privacy-focused, self-hosted web analytics tracker.
  *

@@ -395,16 +395,16 @@ const seedDemo = async () => {
 
     // Outbound link targets (realistic external links from the site)
     const outboundLinks = [
-        { url: 'https://github.com/usage-tracker/usage-tracker', text: 'GitHub', pages: ['/', '/features'] },
-        { url: 'https://docs.usage-tracker.io/getting-started', text: 'Documentation', pages: ['/', '/features', '/dashboard'] },
-        { url: 'https://twitter.com/usagetracker', text: '@usagetracker', pages: ['/', '/blog'] },
-        { url: 'https://status.usage-tracker.io', text: 'Status Page', pages: ['/dashboard', '/'] },
-        { url: 'https://discord.gg/usage-tracker', text: 'Join Discord', pages: ['/', '/features', '/blog'] },
+        { url: 'https://github.com/example/acme', text: 'GitHub', pages: ['/', '/features'] },
+        { url: 'https://docs.example.com/getting-started', text: 'Documentation', pages: ['/', '/features', '/dashboard'] },
+        { url: 'https://social.example.com/acme', text: '@acme', pages: ['/', '/blog'] },
+        { url: 'https://status.example.com', text: 'Status Page', pages: ['/dashboard', '/'] },
+        { url: 'https://chat.example.com/acme', text: 'Join Discord', pages: ['/', '/features', '/blog'] },
         { url: 'https://www.youtube.com/watch?v=demo123', text: 'Watch Tutorial', pages: ['/features', '/'] },
-        { url: 'https://stackoverflow.com/questions/tagged/usage-tracker', text: 'Stack Overflow', pages: ['/features', '/dashboard'] },
-        { url: 'https://dev.to/usagetracker/introducing-v2', text: 'Blog Post on Dev.to', pages: ['/blog'] },
-        { url: 'https://npmjs.com/package/usage-tracker-sdk', text: 'NPM Package', pages: ['/features'] },
-        { url: 'https://calendly.com/usage-tracker/demo', text: 'Book a Demo', pages: ['/pricing'] },
+        { url: 'https://questions.example.com/tagged/acme', text: 'Stack Overflow', pages: ['/features', '/dashboard'] },
+        { url: 'https://blog.example.com/introducing-v2', text: 'Blog Post on Dev.to', pages: ['/blog'] },
+        { url: 'https://packages.example.com/acme', text: 'NPM Package', pages: ['/features'] },
+        { url: 'https://calendar.example.com/demo', text: 'Book a Demo', pages: ['/pricing'] },
     ];
 
     // Batch insert buffer for performance
@@ -817,8 +817,8 @@ const seedDemo = async () => {
 
     // ===== Webhooks =====
     const webhookData = [
-      { url: 'https://hooks.example.com/usage-tracker/alerts', events: ['error:spike', 'uptime:silent', 'anomaly:traffic', 'anomaly:performance', 'anomaly:conversion'], secret: 'whsec_demo_secret_123' },
-      { url: 'https://hooks.example.com/usage-tracker/conversions', events: ['goal:completed'], secret: 'whsec_demo_secret_456' },
+      { url: 'https://hooks.example.com/theoros/alerts', events: ['error:spike', 'uptime:silent', 'anomaly:traffic', 'anomaly:performance', 'anomaly:conversion'], secret: 'whsec_demo_secret_123' },
+      { url: 'https://hooks.example.com/theoros/conversions', events: ['goal:completed'], secret: 'whsec_demo_secret_456' },
     ];
     for (const wh of webhookData) {
       await query(

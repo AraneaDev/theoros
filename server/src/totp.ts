@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 
 const BCRYPT_ROUNDS = 12;
-const APP_NAME = 'UsageTracker';
+const APP_NAME = 'Theoros';
 
 /** Generate a 160-bit Base32 TOTP secret. */
 export function generateSecret(): string {

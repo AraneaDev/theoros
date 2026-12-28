@@ -3,10 +3,10 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <LangVersion>8.0</LangVersion>
-    <RootNamespace>UsageTrackerSdk</RootNamespace>
-    <AssemblyName>UsageTrackerSdk</AssemblyName>
-    <Description>Usage Tracker .NET SDK — server-side error tracking with zero dependencies.</Description>
-    <PackageId>UsageTrackerSdk</PackageId>
+    <RootNamespace>TheorosSdk</RootNamespace>
+    <AssemblyName>TheorosSdk</AssemblyName>
+    <Description>Theoros .NET SDK — server-side error tracking with zero dependencies.</Description>
+    <PackageId>TheorosSdk</PackageId>
     <Version>1.0.0</Version>
   </PropertyGroup>
 

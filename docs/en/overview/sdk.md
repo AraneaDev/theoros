@@ -71,7 +71,7 @@ The SDK ships with full TypeScript type declarations (`sdk/browser/src/types.ts`
 
 ```ts
 // Fully typed -- autocomplete in any TypeScript IDE
-const tracker = window.UsageTracker.init({ apiKey: 'key' });
+const tracker = window.Theoros.init({ apiKey: 'key' });
 tracker.track('signup', { plan: 'pro' });
 tracker.enable();
 const stats = tracker.getStats();
@@ -83,7 +83,7 @@ The SDK has built-in consent management functions for privacy legislation compli
 
 ```js
 // Only start tracking after consent
-const tracker = window.UsageTracker.init({ apiKey: 'key', enabled: false });
+const tracker = window.Theoros.init({ apiKey: 'key', enabled: false });
 
 // User grants consent
 tracker.enable();

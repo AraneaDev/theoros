@@ -1,13 +1,13 @@
 ---
 title: Aan de slag
-description: Installeer Usage Tracker, configureer de omgevingsvariabelen en maak je eerste admin-account aan.
+description: Installeer Theoros, configureer de omgevingsvariabelen en maak je eerste admin-account aan.
 ---
 
 # Aan de slag
 
 ## Systeemvereisten
 
-Zorg dat je de volgende software op je server hebt staan voordat je Usage Tracker installeert:
+Zorg dat je de volgende software op je server hebt staan voordat je Theoros installeert:
 
 - **Docker** versie 20.10 of hoger
 - **Docker Compose** versie 2.0 of hoger (zit standaard bij Docker Desktop)
@@ -20,8 +20,8 @@ De applicatie draait volledig in Docker-containers. Een aparte database-installa
 Kloon de repository en maak een configuratiebestand aan:
 
 ```bash
-git clone https://github.com/AraneaDev/usage-tracker.git
-cd usage-tracker
+git clone https://github.com/AraneaDev/theoros.git
+cd theoros
 cp .env.example .env
 ```
 
@@ -41,7 +41,7 @@ De volgende omgevingsvariabelen kun je instellen in het `.env`-bestand:
 |---|---|---|
 | `POSTGRES_USER` | Gebruikersnaam voor de PostgreSQL-database | `user` |
 | `POSTGRES_PASSWORD` | Wachtwoord voor de PostgreSQL-database | - |
-| `POSTGRES_DB` | Naam van de database | `usage_tracker` |
+| `POSTGRES_DB` | Naam van de database | `theoros` |
 | `DATABASE_URL` | Volledige verbindingsstring. Docker Compose stelt deze samen uit bovenstaande waarden via variabele-interpolatie. | - |
 | `JWT_SECRET` | Geheime sleutel voor JWT-tokens, minimaal 32 tekens | - |
 | `TOTP_ENCRYPTION_KEY` | Encryptiesleutel voor TOTP-geheimen, een 64-teken hexadecimale string | - |
@@ -65,4 +65,4 @@ Maak een beheerdersaccount aan via de CLI:
 
 Je kunt hierna inloggen met deze gegevens op `http://localhost:9000`.
 
-<ScreenshotPair dark="/screenshots/login.png" light="/screenshots/login-light.png" caption="Het inlogscherm van Usage Tracker." />
+<ScreenshotPair dark="/screenshots/login.png" light="/screenshots/login-light.png" caption="Het inlogscherm van Theoros." />

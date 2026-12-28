@@ -3,16 +3,16 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace UsageTrackerSdk
+namespace TheorosSdk
 {
     /// <summary>
-    /// UsageTracker — .NET server-side error tracking SDK.
+    /// Theoros — .NET server-side error tracking SDK.
     ///
     /// Captures exceptions and error messages, batches them, and sends them
-    /// to the Usage Tracker API. Designed to be non-blocking and safe for
+    /// to the Theoros API. Designed to be non-blocking and safe for
     /// production use.
     /// </summary>
-    public class UsageTracker : IDisposable
+    public class Theoros : IDisposable
     {
         private const int MaxMessageLength = 500;
         private const int MaxStackLength = 2048;
@@ -33,12 +33,12 @@ namespace UsageTrackerSdk
         private long _lastErrorTime;
         private bool _globalHandlersInstalled;
 
-        public UsageTracker(UsageTrackerConfig config)
+        public Theoros(TheorosConfig config)
         {
             if (string.IsNullOrEmpty(config.ApiKey))
-                throw new ArgumentException("UsageTracker: ApiKey is required");
+                throw new ArgumentException("Theoros: ApiKey is required");
             if (string.IsNullOrEmpty(config.Endpoint))
-                throw new ArgumentException("UsageTracker: Endpoint is required");
+                throw new ArgumentException("Theoros: Endpoint is required");
 
             _transport = new Transport(
                 config.ApiKey,

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace UsageTracker;
+namespace Theoros;
 
 /**
- * Global error handler registration for the Usage Tracker SDK.
+ * Global error handler registration for the Theoros SDK.
  *
  * Registers PHP exception, error, and shutdown handlers that automatically
- * capture errors and send them to the Usage Tracker API. Chains with
+ * capture errors and send them to the Theoros API. Chains with
  * any previously registered handlers to avoid breaking existing error handling.
  *
  * @example
  * ```php
- * UsageTracker::init([...]);
+ * Theoros::init([...]);
  * ErrorHandler::register(); // registers all three handlers
  * ```
  */
@@ -49,10 +49,10 @@ final class ErrorHandler
         self::$previousExceptionHandler = set_exception_handler(
             static function (\Throwable $exception): void {
                 try {
-                    UsageTracker::captureException($exception, [
+                    Theoros::captureException($exception, [
                         'severity' => 'fatal',
                     ]);
-                    UsageTracker::flush();
+                    Theoros::flush();
                 } catch (\Throwable) {
                     // Non-blocking
                 }
@@ -96,7 +96,7 @@ final class ErrorHandler
 
                 try {
                     $exception = new \ErrorException($errstr, 0, $errno, $errfile, $errline);
-                    UsageTracker::captureException($exception, [
+                    Theoros::captureException($exception, [
                         'severity' => $severity,
                     ]);
                 } catch (\Throwable) {
@@ -149,7 +149,7 @@ final class ErrorHandler
                             $error['file'],
                             $error['line']
                         );
-                        UsageTracker::captureException($exception, [
+                        Theoros::captureException($exception, [
                             'severity' => 'fatal',
                         ]);
                     } catch (\Throwable) {
@@ -160,7 +160,7 @@ final class ErrorHandler
 
             // Always flush remaining events on shutdown
             try {
-                UsageTracker::flush();
+                Theoros::flush();
             } catch (\Throwable) {
                 // Non-blocking
             }

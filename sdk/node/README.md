@@ -1,6 +1,6 @@
-# @usage-tracker/node
+# @araneadev/theoros-node
 
-Node.js server-side error tracking SDK for [Usage Tracker](https://github.com/your-org/usage-tracker). Captures exceptions from your Node.js backend and sends them to the Usage Tracker API alongside your client-side analytics.
+Node.js server-side error tracking SDK for [Theoros](https://github.com/AraneaDev/theoros). Captures exceptions from your Node.js backend and sends them to the Theoros API alongside your client-side analytics.
 
 **Zero dependencies.** Uses native `fetch` (Node >= 18).
 
@@ -9,15 +9,15 @@ Node.js server-side error tracking SDK for [Usage Tracker](https://github.com/yo
 Copy this directory into your project, or install via npm if you host a private package:
 
 ```bash
-npm install @usage-tracker/node
+npm install @araneadev/theoros-node
 ```
 
 ## Quick Start
 
 ```ts
-import { UsageTracker } from '@usage-tracker/node';
+import { Theoros } from '@araneadev/theoros-node';
 
-const tracker = new UsageTracker({
+const tracker = new Theoros({
   apiKey: 'your-project-api-key',
   endpoint: 'https://analytics.example.com/api/v1/events',
 });
@@ -40,10 +40,10 @@ tracker.captureMessage('Disk usage above 90%', 'warning');
 
 ```ts
 import express from 'express';
-import { UsageTracker } from '@usage-tracker/node';
+import { Theoros } from '@araneadev/theoros-node';
 
 const app = express();
-const tracker = new UsageTracker({
+const tracker = new Theoros({
   apiKey: 'your-api-key',
   endpoint: 'https://analytics.example.com/api/v1/events',
 });
@@ -60,10 +60,10 @@ The middleware captures the error with context derived from the request (method,
 
 ```ts
 import Fastify from 'fastify';
-import { UsageTracker } from '@usage-tracker/node';
+import { Theoros } from '@araneadev/theoros-node';
 
 const fastify = Fastify();
-const tracker = new UsageTracker({
+const tracker = new Theoros({
   apiKey: 'your-api-key',
   endpoint: 'https://analytics.example.com/api/v1/events',
 });

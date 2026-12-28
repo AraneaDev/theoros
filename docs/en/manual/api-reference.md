@@ -1,11 +1,11 @@
 ---
 title: API reference
-description: Complete REST API reference for Usage Tracker, covering authentication, event ingestion, statistics, goals, webhooks, annotations, funnels, and administration endpoints.
+description: Complete REST API reference for Theoros, covering authentication, event ingestion, statistics, goals, webhooks, annotations, funnels, and administration endpoints.
 ---
 
 # API reference
 
-Usage Tracker exposes a versioned REST API under `/api/v1/`. All authenticated endpoints require a valid JWT token in the `Authorization: Bearer <token>` header unless noted otherwise. Event ingestion endpoints use API key authentication instead.
+Theoros exposes a versioned REST API under `/api/v1/`. All authenticated endpoints require a valid JWT token in the `Authorization: Bearer <token>` header unless noted otherwise. Event ingestion endpoints use API key authentication instead.
 
 ## Authentication
 

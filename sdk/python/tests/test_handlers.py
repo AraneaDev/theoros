@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from usage_tracker.handlers import setup_excepthook
+from theoros.handlers import setup_excepthook
 
 
 # ---------------------------------------------------------------------------

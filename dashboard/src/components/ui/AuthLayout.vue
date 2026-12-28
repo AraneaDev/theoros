@@ -2,7 +2,7 @@
   <div class="min-h-screen flex flex-col bg-surface">
     <header class="thread-rule h-14 flex-shrink-0 flex items-center gap-2 px-4 sm:px-6">
       <BrandMark class="w-7 h-7" />
-      <span class="font-semibold tracking-tight text-text-primary">Usage Tracker</span>
+      <span class="font-semibold tracking-tight text-text-primary">Theoros</span>
     </header>
     <main class="flex-1 flex items-center justify-center p-4">
     <div class="bg-surface-card p-6 sm:p-8 rounded-xl border border-border-default" :class="widthClass">

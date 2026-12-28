@@ -45,7 +45,7 @@ function getApiKeyFromDocker(): { key: string; name: string } | null {
   try {
     // Query the database via Docker to get the first project's API key
     const result = execSync(
-      `docker exec usage-tracker-app-1 ut psql -t -A -c "SELECT name, api_key FROM projects WHERE is_demo = TRUE LIMIT 1;"`,
+      `docker compose exec -T app ut psql -t -A -c "SELECT name, api_key FROM projects WHERE is_demo = TRUE LIMIT 1;"`,
       { encoding: 'utf-8', timeout: 5000, stdio: ['pipe', 'pipe', 'pipe'] }
     ).trim();
 

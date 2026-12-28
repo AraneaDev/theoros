@@ -5,7 +5,7 @@ description: Compleet analytics-ecosysteem met 13+ geintegreerde modules die 7 v
 
 # Wat U Krijgt
 
-Usage Tracker biedt een compleet analytics-ecosysteem met 13+ geintegreerde modules. In het AI-tijdperk, waarin nieuwe webapplicaties binnen dagen van idee naar productie gaan, is een enkele tool voor analytics, error tracking, performance monitoring, funnels, attribution en meer geen luxe — het is een noodzaak. Inclusief privacy-veilige GeoIP-landtracking, uitgaande linkanalyse en terugkerende bezoekerherkenning, ter vervanging van functionaliteit waarvoor u normaal 7 afzonderlijke tools nodig heeft.
+Theoros biedt een compleet analytics-ecosysteem met 13+ geintegreerde modules. In het AI-tijdperk, waarin nieuwe webapplicaties binnen dagen van idee naar productie gaan, is een enkele tool voor analytics, error tracking, performance monitoring, funnels, attribution en meer geen luxe — het is een noodzaak. Inclusief privacy-veilige GeoIP-landtracking, uitgaande linkanalyse en terugkerende bezoekerherkenning, ter vervanging van functionaliteit waarvoor u normaal 7 afzonderlijke tools nodig heeft.
 
 ### Real-time Dashboard & Statistieken
 
@@ -93,7 +93,7 @@ Definieer multi-stap conversiefunnels met een visuele builder en analyseer waar 
 
 ### Click Patroon Analyse
 
-Usage Tracker herkent automatisch **rage clicks** (gefrustreerde snelle herhaaldelijke clicks), **dead clicks** (clicks op niet-interactieve elementen) en **quick clicks**. Zo identificeert u UX-problemen voordat ze uw conversie raken.
+Theoros herkent automatisch **rage clicks** (gefrustreerde snelle herhaaldelijke clicks), **dead clicks** (clicks op niet-interactieve elementen) en **quick clicks**. Zo identificeert u UX-problemen voordat ze uw conversie raken.
 
 ### Trend Analyse
 
@@ -125,7 +125,7 @@ Onderscheid nieuwe van terugkerende bezoekers via een willekeurige UUID opgeslag
 
 ### Volledige AVG/GDPR-compliance
 
-Usage Tracker is volledig AVG/GDPR-compliant out of the box:
+Theoros is volledig AVG/GDPR-compliant out of the box:
 
 - **Geen cookiebanner nodig.** De standaardconfiguratie gebruikt sessie-only analytics zonder persistente opslag. Geen cookiebanner vereist.
 - **DNT & Global Privacy Control.** Browserniveau privacysignalen worden standaard gerespecteerd. Tracking wordt automatisch uitgeschakeld wanneer DNT of GPC actief is.

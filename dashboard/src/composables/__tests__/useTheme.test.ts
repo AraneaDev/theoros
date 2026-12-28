@@ -53,11 +53,11 @@ describe('useTheme', () => {
     setTheme('light');
     await nextTick();
     expect(theme.value).toBe('light');
-    expect(localStorage.getItem('usage-tracker-theme')).toBe('light');
+    expect(localStorage.getItem('theoros-theme')).toBe('light');
   });
 
   it('reads persisted theme from localStorage', async () => {
-    localStorage.setItem('usage-tracker-theme', 'light');
+    localStorage.setItem('theoros-theme', 'light');
     const { useTheme } = await import('../useTheme');
     const { theme, resolvedTheme } = useTheme();
     expect(theme.value).toBe('light');
@@ -74,7 +74,7 @@ describe('useTheme', () => {
   });
 
   it('removes .light class for dark theme', async () => {
-    localStorage.setItem('usage-tracker-theme', 'light');
+    localStorage.setItem('theoros-theme', 'light');
     const { useTheme } = await import('../useTheme');
     const { setTheme } = useTheme();
     expect(document.documentElement.classList.contains('light')).toBe(true);
@@ -85,7 +85,7 @@ describe('useTheme', () => {
   });
 
   it('toggle switches between dark and light', async () => {
-    localStorage.setItem('usage-tracker-theme', 'dark');
+    localStorage.setItem('theoros-theme', 'dark');
     const { useTheme } = await import('../useTheme');
     const { theme, toggle } = useTheme();
     expect(theme.value).toBe('dark');

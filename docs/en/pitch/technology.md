@@ -1,11 +1,11 @@
 ---
 title: Built to Last
-description: Technology stack, performance architecture, and security features of Usage Tracker
+description: Technology stack, performance architecture, and security features of Theoros
 ---
 
 # Built to Last
 
-Whether you are building your next web app with AI assistance or maintaining a portfolio of established products, Usage Tracker is built on proven, modern technologies chosen for reliability, performance, and long-term maintainability. No exotic stacks, no bleeding-edge experiments. Just solid engineering that your team can trust and extend.
+Whether you are building your next web app with AI assistance or maintaining a portfolio of established products, Theoros is built on proven, modern technologies chosen for reliability, performance, and long-term maintainability. No exotic stacks, no bleeding-edge experiments. Just solid engineering that your team can trust and extend.
 
 <FeatureGrid>
 <FeatureCard title="Browser SDK (~10 KB gzipped)" icon="code">

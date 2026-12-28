@@ -3,9 +3,9 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "usage-tracker-python"
+name = "theoros"
 version = "1.0.0"
-description = "Python server-side error tracking SDK for Usage Tracker"
+description = "Python server-side error tracking SDK for Theoros"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.8"
@@ -32,7 +32,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["usage_tracker*"]
+include = ["theoros*", "usage_tracker*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -73,7 +73,7 @@ describe('webhookFormatter', () => {
       const result = formatPayload('discord', SAMPLE_PAYLOAD);
       const body = JSON.parse(result.body);
 
-      expect(body.username).toBe('Usage Tracker');
+      expect(body.username).toBe('Theoros');
       expect(body.embeds).toBeDefined();
       expect(body.embeds).toHaveLength(1);
 
@@ -82,7 +82,7 @@ describe('webhookFormatter', () => {
       expect(embed.description).toBe(SAMPLE_PAYLOAD.message);
       expect(typeof embed.color).toBe('number');
       expect(embed.timestamp).toBe(SAMPLE_PAYLOAD.timestamp);
-      expect(embed.footer.text).toBe('Usage Tracker');
+      expect(embed.footer.text).toBe('Theoros');
 
       // Fields
       expect(embed.fields.some((f: any) => f.name === 'Project' && f.value === 'My Project')).toBe(true);

@@ -1,11 +1,11 @@
 ---
 title: Managing projects
-description: Creating, configuring, sharing, and deleting projects in Usage Tracker.
+description: Creating, configuring, sharing, and deleting projects in Theoros.
 ---
 
 # Managing projects
 
-Projects are the core organizational unit in Usage Tracker. Each project represents a website or application you want to track, and comes with its own API key, settings, and data.
+Projects are the core organizational unit in Theoros. Each project represents a website or application you want to track, and comes with its own API key, settings, and data.
 
 ## Creating a new project
 

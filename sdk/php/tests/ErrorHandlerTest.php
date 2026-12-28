@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace UsageTracker\Tests;
+namespace Theoros\Tests;
 
 use PHPUnit\Framework\TestCase;
-use UsageTracker\ErrorHandler;
-use UsageTracker\UsageTracker;
+use Theoros\ErrorHandler;
+use Theoros\Theoros;
 
 /**
- * @covers \UsageTracker\ErrorHandler
- * @covers \UsageTracker\UsageTracker
- * @covers \UsageTracker\Config
- * @covers \UsageTracker\Transport
+ * @covers \Theoros\ErrorHandler
+ * @covers \Theoros\Theoros
+ * @covers \Theoros\Config
+ * @covers \Theoros\Transport
  */
 final class ErrorHandlerTest extends TestCase
 {
     protected function setUp(): void
     {
-        UsageTracker::resetInstance();
+        Theoros::resetInstance();
         ErrorHandler::resetState();
 
-        UsageTracker::init([
+        Theoros::init([
             'apiKey' => 'test-key',
             'endpoint' => 'https://example.com',
         ]);
@@ -30,7 +30,7 @@ final class ErrorHandlerTest extends TestCase
     protected function tearDown(): void
     {
         ErrorHandler::resetState();
-        UsageTracker::resetInstance();
+        Theoros::resetInstance();
     }
 
     public function testExceptionHandlerChainsPreviousHandler(): void
@@ -62,7 +62,7 @@ final class ErrorHandlerTest extends TestCase
         $this->assertSame($testException, $previousException);
 
         // Verify our handler also captured the exception
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         // Queue may be empty because flush() was called, but the capture happened
         // We verify chaining worked, which is the main goal of this test
     }
@@ -129,7 +129,7 @@ final class ErrorHandlerTest extends TestCase
         // Invoke the handler directly
         call_user_func($handler, E_USER_WARNING, 'Test warning', __FILE__, __LINE__);
 
-        $queue = UsageTracker::getInstance()->getTransport()->getQueue();
+        $queue = Theoros::getInstance()->getTransport()->getQueue();
         $this->assertGreaterThanOrEqual(1, count($queue));
         $this->assertSame('warning', $queue[0]['severity']);
 

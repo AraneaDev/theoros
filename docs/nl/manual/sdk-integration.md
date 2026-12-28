@@ -13,7 +13,7 @@ Voeg het volgende script-fragment toe aan je website, het liefst in de `<head>`-
 <script src="https://jouw-domein.com/t.js" data-key="JOUW-API-KEY"></script>
 ```
 
-Vervang `jouw-domein.com` door het domein van je Usage Tracker-installatie en `JOUW-API-KEY` door de API-key van je project.
+Vervang `jouw-domein.com` door het domein van je Theoros-installatie en `JOUW-API-KEY` door de API-key van je project.
 
 ## Subresource Integrity (SRI) {#sri-sdk}
 
@@ -23,7 +23,7 @@ SRI is een **optionele** beveiligingslaag. De tracker werkt prima met alleen het
 <script src="https://jouw-domein.com/t.js" data-key="JOUW-API-KEY"></script>
 ```
 
-Wil je de extra beveiliging van SRI-verificatie, dan ondersteunt Usage Tracker **Subresource Integrity**. Bij elke SDK-build wordt automatisch een SHA-384 hash gegenereerd. Het dashboard-snippet bevat automatisch de `integrity`- en `crossorigin`-attributen:
+Wil je de extra beveiliging van SRI-verificatie, dan ondersteunt Theoros **Subresource Integrity**. Bij elke SDK-build wordt automatisch een SHA-384 hash gegenereerd. Het dashboard-snippet bevat automatisch de `integrity`- en `crossorigin`-attributen:
 
 ```html
 <script
@@ -71,12 +71,12 @@ De SDK houdt standaard de volgende interacties bij, zonder dat je extra code hoe
 
 ## Configuratie-opties
 
-Je kunt de SDK configureren via `window.UsageTracker.init()`. Voeg het tracking-script toe en initialiseer met je configuratie:
+Je kunt de SDK configureren via `window.Theoros.init()`. Voeg het tracking-script toe en initialiseer met je configuratie:
 
 ```html
 <script src="https://jouw-domein.com/t.js"></script>
 <script>
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'JOUW-API-KEY',        // Verplicht
     endpoint: '/ingest',             // API-endpoint (standaard automatisch afgeleid)
     flushInterval: 30000,           // Verzendinterval in ms (standaard 30000)
@@ -142,7 +142,7 @@ De standaardinstellingen van de SDK zijn ontworpen voor AVG/GDPR-compliance zond
 <script src="https://jouw-domein.com/t.js"></script>
 <script>
   // Standaardconfiguratie — sessie-only analytics, geen persistente opslag, DNT gerespecteerd
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'JOUW-API-KEY'
     // visitorTracking standaard false — geen localStorage-gebruik
     // respectDnt standaard true — DNT/GPC-signalen worden gerespecteerd
@@ -158,7 +158,7 @@ Als je terugkerende bezoekers over sessies heen wilt volgen, schakel dan `visito
 ```html
 <script src="https://jouw-domein.com/t.js"></script>
 <script>
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'JOUW-API-KEY',
     enabled: false,            // Wacht op toestemming
     visitorTracking: true,     // Persistent bezoeker-ID (vereist toestemming)
@@ -184,7 +184,7 @@ Als een van beide signalen actief is, wordt tracking uitgeschakeld, ongeacht opg
 Om dit gedrag te overschrijven (bijvoorbeeld wanneer je een andere rechtsgrondslag hebt):
 
 ```js
-const tracker = window.UsageTracker.init({
+const tracker = window.Theoros.init({
   apiKey: 'JOUW-API-KEY',
   respectDnt: false    // Negeer DNT/GPC-signalen
 });
@@ -212,7 +212,7 @@ Naast de automatisch bijgehouden interacties kun je ook eigen events versturen. 
 ```html
 <script src="https://jouw-domein.com/t.js"></script>
 <script>
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'JOUW-API-KEY'
   });
   tracker.track('signup_complete', {

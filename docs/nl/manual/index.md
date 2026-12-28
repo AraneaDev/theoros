@@ -1,15 +1,15 @@
 ---
 title: Handleiding
-description: Volledige gebruikershandleiding voor het Usage Tracker platform.
+description: Volledige gebruikershandleiding voor het Theoros platform.
 ---
 
 # Handleiding
 
-Welkom bij de gebruikershandleiding van Usage Tracker. Hier vind je alles wat je nodig hebt om aan de slag te gaan en het platform optimaal te gebruiken.
+Welkom bij de gebruikershandleiding van Theoros. Hier vind je alles wat je nodig hebt om aan de slag te gaan en het platform optimaal te gebruiken.
 
 ## Aan de slag
 
-- [Aan de slag](/nl/manual/getting-started) - Eerste stappen met Usage Tracker
+- [Aan de slag](/nl/manual/getting-started) - Eerste stappen met Theoros
 - [Inloggen & beveiliging](/nl/manual/login-security) - Authenticatie en tweefactorauthenticatie
 - [Projecten beheren](/nl/manual/managing-projects) - Projecten aanmaken en configureren
 - [SDK integratie](/nl/manual/sdk-integration) - Tracking toevoegen aan je website

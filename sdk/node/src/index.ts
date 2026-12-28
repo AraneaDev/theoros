@@ -78,17 +78,17 @@ function djb2Hash(str: string): string {
 }
 
 /**
- * UsageTracker - Node.js server-side error tracking SDK.
+ * Theoros - Node.js server-side error tracking SDK.
  *
  * Captures exceptions and error messages, batches them, and sends them
- * to the Usage Tracker API. Designed to be non-blocking and safe for
+ * to the Theoros API. Designed to be non-blocking and safe for
  * production use.
  *
  * Usage:
  * ```ts
- * import { UsageTracker } from '@usage-tracker/node';
+ * import { Theoros } from '@araneadev/theoros-node';
  *
- * const tracker = new UsageTracker({
+ * const tracker = new Theoros({
  *   apiKey: 'your-api-key',
  *   endpoint: 'https://analytics.example.com/api/v1/events',
  * });
@@ -96,7 +96,7 @@ function djb2Hash(str: string): string {
  * tracker.captureException(new Error('Something broke'));
  * ```
  */
-export class UsageTracker {
+export class Theoros {
   private readonly transport: Transport;
   private readonly runtime: string;
   private readonly environment?: string;
@@ -109,8 +109,8 @@ export class UsageTracker {
   private lastErrorTime = 0;
 
   constructor(config: Config) {
-    if (!config.apiKey) throw new Error('UsageTracker: apiKey is required');
-    if (!config.endpoint) throw new Error('UsageTracker: endpoint is required');
+    if (!config.apiKey) throw new Error('Theoros: apiKey is required');
+    if (!config.endpoint) throw new Error('Theoros: endpoint is required');
 
     this.transport = new Transport({
       apiKey: config.apiKey,
@@ -278,5 +278,18 @@ export class UsageTracker {
     process.once('SIGINT', onSignal);
     this.exitHandlers.push({ event: 'SIGTERM', handler: onSignal });
     this.exitHandlers.push({ event: 'SIGINT', handler: onSignal });
+  }
+}
+
+let warnedOldName = false;
+
+/** @deprecated Renamed to `Theoros`. Removed in 2.0. */
+export class UsageTracker extends Theoros {
+  constructor(config: Config) {
+    super(config);
+    if (!warnedOldName) {
+      warnedOldName = true;
+      console.warn('[Theoros] UsageTracker is now called Theoros. The old name stops working in 2.0.');
+    }
   }
 }

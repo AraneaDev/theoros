@@ -6,25 +6,25 @@ description: Vang backend-fouten op vanuit Node.js-applicaties met Express/Fasti
 # Node.js SDK
 
 ::: tip Download
-[Download usage-tracker-node.zip](/downloads/usage-tracker-node.zip)
+[Download theoros-node.zip](/downloads/theoros-node.zip)
 :::
 
-De Node.js SDK vangt fouten op in Node.js 18+ applicaties en stuurt ze naar Usage Tracker. De SDK heeft geen externe afhankelijkheden en wordt geleverd met middleware voor Express en Fastify.
+De Node.js SDK vangt fouten op in Node.js 18+ applicaties en stuurt ze naar Theoros. De SDK heeft geen externe afhankelijkheden en wordt geleverd met middleware voor Express en Fastify.
 
 ## Installatie
 
-Kopieer de `sdk/node/` map uit de Usage Tracker repository naar je project, of installeer via npm als je een privaat pakket host:
+Kopieer de `sdk/node/` map uit de Theoros repository naar je project, of installeer via npm als je een privaat pakket host:
 
 ```bash
-npm install @usage-tracker/node
+npm install @araneadev/theoros-node
 ```
 
 ## Snel starten
 
 ```js
-import { UsageTracker } from '@usage-tracker/node';
+import { Theoros } from '@araneadev/theoros-node';
 
-const tracker = new UsageTracker({
+const tracker = new Theoros({
   apiKey: 'JOUW-PROJECT-API-KEY',
   endpoint: 'https://jouw-domein.com',
 });
@@ -92,7 +92,7 @@ await tracker.flush();
 ## Configuratie
 
 ```js
-const tracker = new UsageTracker({
+const tracker = new Theoros({
   apiKey: 'JOUW-API-KEY',             // Verplicht
   endpoint: 'https://...',             // Verplicht
   batchSize: 50,                       // Flush na N events (standaard: 50)

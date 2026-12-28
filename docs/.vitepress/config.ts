@@ -68,7 +68,7 @@ const overviewSidebarEn = [
   {
     text: 'Overview',
     items: [
-      { text: 'What is Usage Tracker?', link: '/en/overview/' },
+      { text: 'What is Theoros?', link: '/en/overview/' },
       { text: 'Architecture', link: '/en/overview/architecture' },
       { text: 'Browser SDK', link: '/en/overview/sdk' },
       { text: 'Privacy & Compliance', link: '/en/overview/privacy' },
@@ -110,7 +110,7 @@ const overviewSidebarNl = [
   {
     text: 'Overzicht',
     items: [
-      { text: 'Wat is Usage Tracker?', link: '/nl/overview/' },
+      { text: 'Wat is Theoros?', link: '/nl/overview/' },
       { text: 'Architectuur', link: '/nl/overview/architecture' },
       { text: 'Browser SDK', link: '/nl/overview/sdk' },
       { text: 'Privacy & Compliance', link: '/nl/overview/privacy' },
@@ -212,7 +212,7 @@ const manualSidebarNl = [
 ]
 
 export default withMermaid(defineConfig({
-  title: 'Usage Tracker',
+  title: 'Theoros',
   description: 'Self-hosted web analytics platform',
   base: '/docs/',
 

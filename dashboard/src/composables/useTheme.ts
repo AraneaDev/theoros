@@ -2,7 +2,7 @@ import { ref, computed, watchEffect } from 'vue'
 
 export type ThemeMode = 'dark' | 'light'
 
-const STORAGE_KEY = 'usage-tracker-theme'
+const STORAGE_KEY = 'theoros-theme'
 
 // If no theme is stored, use system preference; fall back to dark
 function getInitialTheme(): ThemeMode {

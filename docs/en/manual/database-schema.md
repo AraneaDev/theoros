@@ -1,11 +1,11 @@
 ---
 title: Database schema
-description: Complete database schema reference for Usage Tracker, covering all tables, columns, types, and relationships.
+description: Complete database schema reference for Theoros, covering all tables, columns, types, and relationships.
 ---
 
 # Database schema
 
-Usage Tracker uses PostgreSQL with migrations that run automatically on server startup. The `events` table uses monthly range partitioning on `created_at` for efficient data retention. When it is time to clean up old data, entire partitions are dropped rather than running row-level deletes.
+Theoros uses PostgreSQL with migrations that run automatically on server startup. The `events` table uses monthly range partitioning on `created_at` for efficient data retention. When it is time to clean up old data, entire partitions are dropped rather than running row-level deletes.
 
 ## Tables
 

@@ -1,13 +1,13 @@
 ---
-title: Wat is Usage Tracker?
-description: Usage Tracker - Self-hosted webanalytics platform met real-time inzichten, privacy-by-design en volledige controle over je data
+title: Wat is Theoros?
+description: Theoros - Self-hosted webanalytics platform met real-time inzichten, privacy-by-design en volledige controle over je data
 ---
 
-# Wat is Usage Tracker?
+# Wat is Theoros?
 
 ## Overzicht
 
-**Usage Tracker** is een volledig self-hosted webanalytics platform waarmee je gebruikersgedrag op je websites en webapplicaties kunt begrijpen — zonder afhankelijkheid van externe diensten en met volledige controle over alle verzamelde gegevens.
+**Theoros** is een volledig self-hosted webanalytics platform waarmee je gebruikersgedrag op je websites en webapplicaties kunt begrijpen — zonder afhankelijkheid van externe diensten en met volledige controle over alle verzamelde gegevens.
 
 Doordat fouten samen met alle analytics-data worden vastgelegd, zie je precies waar de gebruiker was en wat ze aan het doen waren. Geen "kun je het probleem reproduceren?" meer — alle context staat al klaar.
 

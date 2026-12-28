@@ -1,4 +1,4 @@
-# Usage Tracker: everything in one container, on one port.
+# Theoros: everything in one container, on one port.
 #
 # The base image is the same postgres:15-alpine that earlier multi-container
 # setups used, so an existing data directory can be mounted unchanged.

@@ -71,7 +71,7 @@ Het SDK wordt geleverd met volledige TypeScript type-declaraties (`sdk/browser/s
 
 ```ts
 // Volledig getypeerd -- autocomplete in elke TypeScript IDE
-const tracker = window.UsageTracker.init({ apiKey: 'key' });
+const tracker = window.Theoros.init({ apiKey: 'key' });
 tracker.track('signup', { plan: 'pro' });
 tracker.enable();
 const stats = tracker.getStats();
@@ -83,7 +83,7 @@ Het SDK heeft ingebouwde functies voor toestemmingsbeheer zodat je voldoet aan p
 
 ```js
 // Tracking pas starten na toestemming
-const tracker = window.UsageTracker.init({ apiKey: 'key', enabled: false });
+const tracker = window.Theoros.init({ apiKey: 'key', enabled: false });
 
 // Gebruiker geeft toestemming
 tracker.enable();

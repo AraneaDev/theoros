@@ -1,11 +1,11 @@
 ---
 title: API-referentie
-description: Volledige REST API-referentie voor Usage Tracker, met authenticatie, event-ingestie, statistieken, doelen, webhooks, annotaties, funnels en administratie-endpoints.
+description: Volledige REST API-referentie voor Theoros, met authenticatie, event-ingestie, statistieken, doelen, webhooks, annotaties, funnels en administratie-endpoints.
 ---
 
 # API-referentie
 
-Usage Tracker biedt een versioned REST API onder `/api/v1/`. Alle beveiligde endpoints vereisen een geldig JWT-token in de `Authorization: Bearer <token>` header, tenzij anders vermeld. De event-ingestie-endpoints gebruiken API-key-authenticatie.
+Theoros biedt een versioned REST API onder `/api/v1/`. Alle beveiligde endpoints vereisen een geldig JWT-token in de `Authorization: Bearer <token>` header, tenzij anders vermeld. De event-ingestie-endpoints gebruiken API-key-authenticatie.
 
 ## Authenticatie
 

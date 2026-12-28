@@ -6,25 +6,25 @@ description: Capture backend errors from Node.js applications with Express/Fasti
 # Node.js SDK
 
 ::: tip Download
-[Download usage-tracker-node.zip](/downloads/usage-tracker-node.zip)
+[Download theoros-node.zip](/downloads/theoros-node.zip)
 :::
 
-The Node.js SDK captures errors from Node.js 18+ applications and sends them to Usage Tracker. It has zero dependencies and ships with middleware for Express and Fastify.
+The Node.js SDK captures errors from Node.js 18+ applications and sends them to Theoros. It has zero dependencies and ships with middleware for Express and Fastify.
 
 ## Installation
 
-Copy the `sdk/node/` directory from the Usage Tracker repository into your project, or install via npm if you host a private package:
+Copy the `sdk/node/` directory from the Theoros repository into your project, or install via npm if you host a private package:
 
 ```bash
-npm install @usage-tracker/node
+npm install @araneadev/theoros-node
 ```
 
 ## Quick start
 
 ```js
-import { UsageTracker } from '@usage-tracker/node';
+import { Theoros } from '@araneadev/theoros-node';
 
-const tracker = new UsageTracker({
+const tracker = new Theoros({
   apiKey: 'YOUR-PROJECT-API-KEY',
   endpoint: 'https://your-domain.com',
 });
@@ -98,7 +98,7 @@ await tracker.flush();
 ## Configuration
 
 ```js
-const tracker = new UsageTracker({
+const tracker = new Theoros({
   apiKey: 'YOUR-API-KEY',             // Required
   endpoint: 'https://...',             // Required
   batchSize: 50,                       // Flush after N events (default: 50)

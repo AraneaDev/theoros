@@ -1,4 +1,4 @@
-"""Configuration for the Usage Tracker SDK."""
+"""Configuration for the Theoros SDK."""
 
 from dataclasses import dataclass
 from typing import Optional
@@ -10,7 +10,7 @@ class Config:
 
     Attributes:
         api_key: Project API key for authentication (sent as X-API-Key header).
-        endpoint: Full URL of the Usage Tracker events endpoint
+        endpoint: Full URL of the Theoros events endpoint
                   (e.g. ``https://tracker.example.com/api/v1/events``).
         batch_size: Number of events to buffer before an automatic flush.
         flush_interval: Seconds between periodic background flushes.

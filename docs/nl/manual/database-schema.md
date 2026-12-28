@@ -1,11 +1,11 @@
 ---
 title: Databaseschema
-description: Volledige databaseschemareferentie voor Usage Tracker met alle tabellen, kolommen, typen en relaties.
+description: Volledige databaseschemareferentie voor Theoros met alle tabellen, kolommen, typen en relaties.
 ---
 
 # Databaseschema
 
-Usage Tracker gebruikt PostgreSQL met migraties die automatisch draaien bij het opstarten van de server. De `events`-tabel gebruikt maandelijkse range-partitionering op `created_at` voor efficiente dataretentie. Oude partities worden in hun geheel verwijderd in plaats van rij voor rij.
+Theoros gebruikt PostgreSQL met migraties die automatisch draaien bij het opstarten van de server. De `events`-tabel gebruikt maandelijkse range-partitionering op `created_at` voor efficiente dataretentie. Oude partities worden in hun geheel verwijderd in plaats van rij voor rij.
 
 ## Tabellen
 

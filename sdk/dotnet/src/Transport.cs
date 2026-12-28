@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace UsageTrackerSdk
+namespace TheorosSdk
 {
     /// <summary>
     /// Transport handles queuing, batching, and HTTP delivery of error events.
