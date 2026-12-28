@@ -6,7 +6,7 @@ First public release.
 
 ### Changed
 
-- Everything runs in one container on one port. nginx and Redis are no longer needed. Existing databases are used as they are, see [the deployment guide](docs/en/manual/deployment.md#from-the-setup-with-several-containers).
+- Everything runs in one container on one port. nginx and Redis are no longer needed. Existing databases are used as they are, see [the deployment guide](docs/operate/moving.md#from-the-setup-with-several-containers).
 - New look for the dashboard and docs, in dark and light.
 - `X-Forwarded-For` is only believed from loopback and private addresses.
 - The demo seeder no longer has a built-in admin password.
