@@ -1,0 +1,12 @@
+# Sourced by ut-start and ut. Derives DATABASE_URL for the bundled PostgreSQL
+# unless one is given, in which case the bundled server is not started.
+if [ -n "${DATABASE_URL:-}" ]; then
+  UT_BUNDLED_DB=false
+else
+  UT_BUNDLED_DB=true
+  : "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD (or DATABASE_URL to use an external database)}"
+  DATABASE_URL=$(node -e '
+    const e = process.env, q = encodeURIComponent;
+    console.log(`postgres://${q(e.POSTGRES_USER)}:${q(e.POSTGRES_PASSWORD)}@127.0.0.1:5432/${q(e.POSTGRES_DB)}`)')
+fi
+export DATABASE_URL UT_BUNDLED_DB

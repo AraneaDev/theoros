@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Run a maintenance script inside the container:
+#   docker compose exec app ut create-admin you@example.com "password"
+set -euo pipefail
+. ut-env
+
+case "${1:-}" in
+  demo-events) script=/app/dist/server/scripts/demo-events.js ;;
+  create-admin|reset-password|reset-2fa|seed-demo) script="/app/dist/server/src/scripts/$1.js" ;;
+  psql) shift; exec psql "$DATABASE_URL" "$@" ;;
+  backup) export PGDATABASE="$DATABASE_URL"; exec ut-backup ;;
+  *)
+    echo "Usage: ut <create-admin|reset-password|reset-2fa|seed-demo|demo-events|backup|psql> [args...]" >&2
+    exit 1 ;;
+esac
+shift
+exec node "$script" "$@"

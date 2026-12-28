@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Write a gzipped pg_dump to /backups and prune old ones.
+# Restore with: gunzip -c <file> | docker compose exec -T app sh -c 'pg_restore -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists'
+set -euo pipefail
+
+BACKUP_DIR=/backups
+file="$BACKUP_DIR/tracker_$(date +%Y%m%d_%H%M%S).sql.gz"
+
+rm -f "$BACKUP_DIR"/*.partial # left behind if the container stopped mid-dump
+
+# Dump to a temporary name so an interrupted run never looks like a good backup
+trap 'rm -f "$file.partial"' EXIT
+pg_dump -Fc "$PGDATABASE" | gzip > "$file.partial"
+mv "$file.partial" "$file"
+echo "[backup] Created $(basename "$file") ($(du -h "$file" | cut -f1))"
+
+find "$BACKUP_DIR" -name 'tracker_*.sql.gz' -mtime "+${BACKUP_RETENTION_DAYS:-7}" -print -delete | sed 's/^/[backup] Pruned /'

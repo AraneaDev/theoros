@@ -1,0 +1,16 @@
+.git
+.claude
+**/node_modules
+**/dist
+**/coverage
+**/test-results
+**/*.log
+**/.env
+**/.env.*
+backups
+data
+deploy
+e2e
+loadtest
+docs/public/downloads
+docs/.vitepress/cache

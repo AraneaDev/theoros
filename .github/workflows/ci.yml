@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { dir: server, check: npm run lint && npm run typecheck }
+          - { dir: dashboard, check: npm run lint && npx vue-tsc -b --noEmit }
+          - { dir: sdk/browser, check: npm run lint && npm run build }
+          - { dir: sdk/node, check: npm run typecheck }
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.dir }}/package-lock.json
+      - run: npm ci
+      - run: ${{ matrix.check }}
+      - run: npm test
+
+  app:
+    runs-on: ubuntu-latest
+    env:
+      ADMIN_PASSWORD: ci-Admin-Password-1
+      BASE_URL: http://localhost:9000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Start the container
+        run: |
+          {
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"
+            echo "JWT_SECRET=$(openssl rand -hex 48)"
+            echo "TOTP_ENCRYPTION_KEY=$(openssl rand -hex 32)"
+            echo "ADMIN_PASSWORD=$ADMIN_PASSWORD"
+            echo "DISABLE_RATE_LIMIT=true"
+          } > .env
+          docker compose up -d --build --wait --wait-timeout 180
+          docker compose exec -T app ut seed-demo
+      - name: End-to-end tests
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test auth a11y admin analytics errors ingestion
+      - if: failure()
+        run: docker compose logs

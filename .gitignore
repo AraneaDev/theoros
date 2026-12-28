@@ -1,0 +1,66 @@
+node_modules/
+dist/
+/data/
+backups/
+.env
+.env.*
+!.env.example
+deploy/**/.env
+nginx/.htpasswd
+.DS_Store
+*.log
+coverage/
+.nyc_output/
+.vscode/
+.claude/
+
+# Test results and reports
+test-results/
+.admin-totp-secret
+playwright-report/
+html-report/
+
+# Screenshots (e2e test artifacts)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+!docs/html/**/*.png
+!docs/public/screenshots/**/*.png
+
+# Ignore markdown files except key project docs
+*.md
+!CHANGELOG.md
+!SECURITY.md
+!README.md
+!**/README.md
+!**/docs/**/*.md
+!CONTRIBUTING.md
+!CLAUDE.md
+
+# SDK download zips (built by scripts/build-sdk-zips.sh)
+docs/public/downloads/
+
+*.tsbuildinfo
+
+# TypeScript build output in src directories
+server/src/**/*.js
+server/src/**/*.js.map
+server/src/**/*.d.ts
+server/src/**/*.d.ts.map
+server/*.js
+!server/eslint.config.js
+server/*.d.ts
+server/*.js.map
+server/*.d.ts.map
+server/scripts/*.js
+server/scripts/*.js.map
+server/scripts/*.d.ts
+server/scripts/*.d.ts.map
+
+# Git worktrees (isolated development workspaces)
+.worktrees/
+
+# MaxMind databases (licence does not allow redistribution)
+*.mmdb

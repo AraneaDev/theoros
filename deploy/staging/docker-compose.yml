@@ -1,0 +1,41 @@
+# One container, one port. PostgreSQL runs inside it; its data stays in the
+# same place as in the earlier multi-container setup.
+services:
+  app:
+    build:
+      context: ../..
+      args:
+        MAXMIND_LICENSE_KEY: ${MAXMIND_LICENSE_KEY:-}
+        VITE_TRACKER_PROJECT_KEY: ${VITE_TRACKER_PROJECT_KEY:-}
+    image: usage-tracker:staging
+    restart: always
+    mem_limit: 3g
+    shm_size: 256m
+    # Time to flush buffered events and shut PostgreSQL down cleanly
+    stop_grace_period: 60s
+    ports:
+      - "9000:3000"
+      - "127.0.0.1:5433:5432"  # direct database access for debugging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-tracker}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (openssl rand -base64 48)}
+      TOTP_ENCRYPTION_KEY: ${TOTP_ENCRYPTION_KEY:?Set TOTP_ENCRYPTION_KEY (openssl rand -hex 32)}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      NODE_ENV: ${NODE_ENV:-staging}
+      NODE_OPTIONS: --max-old-space-size=900
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DATA_RETENTION_DAYS: ${DATA_RETENTION_DAYS:-90}
+      BACKUP_ENABLED: "true"
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-7}
+    volumes:
+      - ../../data/postgres:/var/lib/postgresql/data
+      - wal_data:/data/wal
+      - geoip_data:/data/geoip
+      - ../../backups:/backups
+
+volumes:
+  wal_data:
+  geoip_data:
