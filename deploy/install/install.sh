@@ -109,5 +109,5 @@ else
   say "  Password  $(setting ADMIN_PASSWORD)"
   say ""
   say "Everything is in $dir. Keep its .env safe: it holds the keys to your data."
-  case "$url" in https://*) say "Next, point your web server at port $port: https://theoros.aranea.dev/operate/https" ;; esac
+  case "$url" in https://*) say "Next, point your web server at port $port: https://theoros.aranea.dev/operate/server#https" ;; esac
 fi
