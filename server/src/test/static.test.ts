@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { corsOptionsFor } from '../cors.js';
 import { registerStatic } from '../static.js';
 
-const ENV = ['DASHBOARD_PATH', 'SDK_PATH', 'DOCS_PATH', 'SDK_DOWNLOADS_PATH'] as const;
+const ENV = ['DASHBOARD_PATH', 'SDK_PATH'] as const;
 
 describe('single-port hosting', () => {
   let root: string;
@@ -30,14 +30,9 @@ describe('single-port hosting', () => {
     file('dashboard/favicon.svg', '<svg/>');
     file('dashboard/assets/app-abc.js', 'app()', true);
     file('sdk/t.js', 'track()', true);
-    file('docs/index.html', 'DOCS');
-    file('docs/en/manual/funnels.html', 'FUNNELS');
-    file('downloads/sdk.zip', 'zip');
     for (const key of ENV) saved[key] = process.env[key];
     process.env.DASHBOARD_PATH = path.join(root, 'dashboard');
     process.env.SDK_PATH = path.join(root, 'sdk');
-    process.env.DOCS_PATH = path.join(root, 'docs');
-    process.env.SDK_DOWNLOADS_PATH = path.join(root, 'downloads');
 
     app = Fastify();
     app.register(cors, { delegator: corsOptionsFor(['https://stats.example']) });
@@ -63,7 +58,7 @@ describe('single-port hosting', () => {
     expect(res.headers['cache-control']).toBe('no-cache');
   });
 
-  it.each(['/api/nope', '/missing.js', '/docs/nope'])('returns a JSON 404 for %s', async (url) => {
+  it.each(['/api/nope', '/missing.js'])('returns a JSON 404 for %s', async (url) => {
     const res = await get(url);
     expect(res.statusCode).toBe(404);
     expect(res.json()).toEqual({ error: 'Not found' });
@@ -81,12 +76,10 @@ describe('single-port hosting', () => {
     expect(res.body).toBe('<svg/>');
   });
 
-  it('serves docs with clean URLs and their own CSP', async () => {
-    expect((await get('/docs')).headers.location).toBe('/docs/');
-    expect((await get('/docs/')).body).toBe('DOCS');
-    const page = await get('/docs/en/manual/funnels');
-    expect(page.body).toBe('FUNNELS');
-    expect(page.headers['content-security-policy']).toContain("script-src 'self' 'unsafe-inline'");
+  it.each(['/docs', '/docs/', '/docs/en/manual/funnels'])('sends %s to the documentation site', async (url) => {
+    const res = await get(url);
+    expect(res.statusCode).toBe(302);
+    expect(res.headers.location).toBe('https://theoros.aranea.dev');
   });
 
   it('lets any website load the SDK and send events', async () => {

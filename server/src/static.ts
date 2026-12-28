@@ -1,6 +1,6 @@
 /**
- * Static hosting: dashboard SPA, browser SDK, SDK downloads and documentation,
- * all from the same port as the API.
+ * Static hosting: the dashboard SPA and the browser SDK, from the same port as
+ * the API.
  *
  * Every directory is optional. In local development the dashboard runs on Vite
  * and the directories below usually do not exist.
@@ -17,12 +17,12 @@ const YEAR = 'public, max-age=31536000, immutable';
 const HOUR = 'public, max-age=3600';
 const REVALIDATE = 'no-cache';
 
-/** VitePress inlines its theme and hash-map scripts, so docs need 'unsafe-inline'. */
-const DOCS_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-ancestors 'none'";
+/** The manual has its own site. Links to the copy this server used to carry end up there. */
+const DOCS_URL = 'https://theoros.aranea.dev';
 
-const STATIC_ROUTES = new Set(['/*', '/docs', '/docs/*', '/downloads/*', '/t.js', '/esm.mjs']);
+const STATIC_ROUTES = new Set(['/*', '/docs', '/docs/*', '/t.js', '/esm.mjs']);
 
-const API_PREFIXES = ['/api', '/ingest', '/ws', '/health', '/downloads', '/docs'];
+const API_PREFIXES = ['/api', '/ingest', '/ws', '/health'];
 
 function dir(envValue: string | undefined, fallback: string): string | null {
   const resolved = envValue ? path.resolve(envValue) : path.join(REPO_ROOT, fallback);
@@ -43,29 +43,8 @@ export function isStaticRequest(request: FastifyRequest): boolean {
 export async function registerStatic(server: FastifyInstance): Promise<void> {
   const dashboard = dir(process.env.DASHBOARD_PATH, 'dashboard/dist');
   const sdk = dir(process.env.SDK_PATH, 'sdk/browser/dist');
-  const docs = dir(process.env.DOCS_PATH, 'docs/.vitepress/dist');
-  const downloads = dir(process.env.SDK_DOWNLOADS_PATH, 'docs/public/downloads');
 
-  if (docs) {
-    server.get('/docs', (_request, reply) => reply.redirect('/docs/'));
-    await server.register(fastifyStatic, {
-      root: docs,
-      prefix: '/docs/',
-      decorateReply: false,
-      redirect: true,
-      extensions: ['html'], // clean URLs: /docs/en/manual/funnels
-      cacheControl: false,
-      preCompressed: true,
-      setHeaders: (reply, file) => {
-        reply.header('Cache-Control', file.includes('/assets/') ? YEAR : REVALIDATE);
-        reply.header('Content-Security-Policy', DOCS_CSP);
-      },
-    });
-  }
-
-  if (downloads) {
-    await server.register(fastifyStatic, { root: downloads, prefix: '/downloads/', decorateReply: false });
-  }
+  for (const url of ['/docs', '/docs/*']) server.get(url, (_request, reply) => reply.redirect(DOCS_URL));
 
   if (sdk) {
     await server.register(fastifyStatic, {

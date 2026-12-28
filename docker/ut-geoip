@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Download the MaxMind country database when there is a licence key and the
+# file is missing or older than a month. Without a key nothing happens.
+set -euo pipefail
+
+[ -n "${MAXMIND_LICENSE_KEY:-}" ] || exit 0
+[ -z "$(find "$GEOIP_DB_PATH" -mtime -30 2>/dev/null)" ] || exit 0
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+wget -q -T 30 -O "$work/db.tar.gz" "https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-Country&license_key=$MAXMIND_LICENSE_KEY&suffix=tar.gz" 2>/dev/null \
+  || { echo "MaxMind refused the download; check MAXMIND_LICENSE_KEY" >&2; exit 1; }
+tar -xzf "$work/db.tar.gz" -C "$work"
+install -o app -g app -m 644 "$work"/GeoLite2-Country_*/GeoLite2-Country.mmdb "$GEOIP_DB_PATH"
+echo "Country database downloaded"

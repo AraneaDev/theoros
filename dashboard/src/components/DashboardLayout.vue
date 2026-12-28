@@ -446,7 +446,7 @@ import { formatTimeAgo } from '../utils/formatters'
 
 const { resolvedTheme, toggle } = useTheme()
 
-const docsUrl = '/docs/'
+const docsUrl = 'https://theoros.aranea.dev'
 
 const toast = useToast()
 

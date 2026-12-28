@@ -15,18 +15,17 @@ RUN mkdir -p /opt/pg15/bin /opt/pg15/lib/postgresql /opt/pg15/share /opt/pg15/de
 
 
 FROM node:26-alpine AS build
-RUN apk add --no-cache bash zip imagemagick libwebp-tools openssl
+RUN apk add --no-cache openssl
 WORKDIR /build
 
 # Dependencies first, so source changes do not reinstall them
 COPY server/package*.json server/
 COPY dashboard/package*.json dashboard/
 COPY sdk/browser/package*.json sdk/browser/
-COPY docs/package*.json docs/
-RUN for dir in server dashboard sdk/browser docs; do npm ci --prefix "$dir" || exit 1; done
+RUN for dir in server dashboard sdk/browser; do npm ci --prefix "$dir" || exit 1; done
 
 COPY shared shared
-COPY sdk sdk
+COPY sdk/browser sdk/browser
 RUN npm run build --prefix sdk/browser
 
 COPY dashboard dashboard
@@ -34,25 +33,13 @@ COPY dashboard dashboard
 ARG VITE_TRACKER_PROJECT_KEY
 RUN VITE_API_URL=/api npm run build --prefix dashboard
 
-COPY scripts scripts
-COPY docs docs
-RUN bash scripts/build-sdk-zips.sh && npm run build --prefix docs
-
 COPY server server
 RUN npm run build --prefix server && npm prune --omit=dev --prefix server
 
 # Pre-compress text assets; the server picks the .gz when the client accepts it
-RUN find dashboard/dist docs/.vitepress/dist sdk/browser/dist -type f \
+RUN find dashboard/dist sdk/browser/dist -type f \
       \( -name '*.js' -o -name '*.mjs' -o -name '*.css' -o -name '*.html' -o -name '*.svg' -o -name '*.json' \) \
       -size +1k -exec gzip -k9 {} +
-
-# Country lookup is optional: without a licence key it is disabled
-ARG MAXMIND_LICENSE_KEY
-RUN mkdir -p /geoip && if [ -n "$MAXMIND_LICENSE_KEY" ]; then \
-      wget -q "https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-Country&license_key=${MAXMIND_LICENSE_KEY}&suffix=tar.gz" -O /tmp/geoip.tar.gz && \
-      tar -xzf /tmp/geoip.tar.gz -C /tmp && \
-      cp /tmp/GeoLite2-Country_*/GeoLite2-Country.mmdb /geoip/; \
-    fi
 
 
 FROM postgres:18-alpine
@@ -72,9 +59,6 @@ COPY --from=build /build/server/node_modules ./node_modules
 COPY --from=build /build/server/dist ./dist
 COPY --from=build /build/dashboard/dist ./public/dashboard
 COPY --from=build /build/sdk/browser/dist ./public/sdk
-COPY --from=build /build/docs/.vitepress/dist ./public/docs
-COPY --from=build /build/docs/public/downloads ./public/downloads
-COPY --from=build --chown=app:app /geoip/ /data/geoip/
 COPY LICENSE ./
 COPY docker/ /usr/local/bin/
 
@@ -85,8 +69,6 @@ ENV NODE_ENV=production \
     POSTGRES_DB=tracker \
     DASHBOARD_PATH=/app/public/dashboard \
     SDK_PATH=/app/public/sdk \
-    DOCS_PATH=/app/public/docs \
-    SDK_DOWNLOADS_PATH=/app/public/downloads \
     WAL_DIR=/data/wal \
     GEOIP_DB_PATH=/data/geoip/GeoLite2-Country.mmdb
 

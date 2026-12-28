@@ -41,7 +41,7 @@ final class Config
         }
 
         $this->apiKey = $options['apiKey'];
-        $this->endpoint = rtrim($options['endpoint'], '/');
+        $this->endpoint = self::eventsUrl($options['endpoint']);
         $this->batchSize = max(1, (int) ($options['batchSize'] ?? 50));
         $this->flushInterval = max(1, (int) ($options['flushInterval'] ?? 30));
         $this->maxRetries = max(0, (int) ($options['maxRetries'] ?? 3));
@@ -51,5 +51,13 @@ final class Config
         $this->release = isset($options['release']) && is_string($options['release'])
             ? $options['release']
             : null;
+    }
+
+    /** The address of the server is enough; a URL with a path is used as it is. */
+    private static function eventsUrl(string $endpoint): string
+    {
+        $url = rtrim($endpoint, '/');
+
+        return preg_match('#^https?://[^/]+$#i', $url) === 1 ? $url . '/api/v1/events' : $url;
     }
 }
