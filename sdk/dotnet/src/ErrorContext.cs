@@ -1,4 +1,4 @@
-namespace UsageTrackerSdk
+namespace TheorosSdk
 {
     /// <summary>
     /// Additional context attached to a captured error.

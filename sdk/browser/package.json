@@ -1,7 +1,7 @@
 {
-  "name": "@araneadev/usage-tracker-sdk",
+  "name": "@araneadev/theoros",
   "version": "2.0.0",
-  "description": "Lightweight, privacy-first browser analytics tracker for self-hosted Usage Tracker",
+  "description": "Lightweight, privacy-first browser analytics tracker for self-hosted Theoros",
   "main": "dist/t.js",
   "module": "dist/esm.mjs",
   "types": "types/index.d.ts",

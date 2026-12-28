@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace UsageTracker;
+namespace Theoros;
 
 /**
- * cURL-based HTTP transport for sending event batches to the Usage Tracker API.
+ * cURL-based HTTP transport for sending event batches to the Theoros API.
  *
  * Handles batching, queueing, and retry with exponential backoff.
  * All public methods are non-blocking: they catch and suppress exceptions

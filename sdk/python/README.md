@@ -1,6 +1,6 @@
-# Usage Tracker Python SDK
+# Theoros Python SDK
 
-Server-side error tracking SDK for [Usage Tracker](https://github.com/your-org/usage-tracker). Captures Python exceptions and error messages and sends them to your Usage Tracker instance.
+Server-side error tracking SDK for [Theoros](https://github.com/AraneaDev/theoros). Captures Python exceptions and error messages and sends them to your Theoros instance.
 
 **Zero external dependencies** — uses only the Python standard library. Supports Python 3.8+.
 
@@ -16,9 +16,9 @@ pip install .
 ## Quick Start
 
 ```python
-from usage_tracker import UsageTracker
+from theoros import Theoros
 
-tracker = UsageTracker.init(
+tracker = Theoros.init(
     api_key="ut_your_api_key",
     endpoint="https://tracker.example.com/api/v1/events",
     environment="production",
@@ -62,10 +62,10 @@ tracker.capture_message(
 ### WSGI (Flask, Django, etc.)
 
 ```python
-from usage_tracker import UsageTracker
-from usage_tracker.middleware.wsgi import UsageTrackerWSGIMiddleware
+from theoros import Theoros
+from theoros.middleware.wsgi import TheorosWSGIMiddleware
 
-tracker = UsageTracker.init(
+tracker = Theoros.init(
     api_key="ut_your_api_key",
     endpoint="https://tracker.example.com/api/v1/events",
 )
@@ -73,16 +73,16 @@ tracker = UsageTracker.init(
 # Flask example
 from flask import Flask
 app = Flask(__name__)
-app.wsgi_app = UsageTrackerWSGIMiddleware(app.wsgi_app, tracker)
+app.wsgi_app = TheorosWSGIMiddleware(app.wsgi_app, tracker)
 ```
 
 ### ASGI (FastAPI, Starlette, etc.)
 
 ```python
-from usage_tracker import UsageTracker
-from usage_tracker.middleware.asgi import UsageTrackerASGIMiddleware
+from theoros import Theoros
+from theoros.middleware.asgi import TheorosASGIMiddleware
 
-tracker = UsageTracker.init(
+tracker = Theoros.init(
     api_key="ut_your_api_key",
     endpoint="https://tracker.example.com/api/v1/events",
 )
@@ -90,10 +90,10 @@ tracker = UsageTracker.init(
 # FastAPI example
 from fastapi import FastAPI
 app = FastAPI()
-app.add_middleware(UsageTrackerASGIMiddleware, tracker=tracker)
+app.add_middleware(TheorosASGIMiddleware, tracker=tracker)
 
 # Or wrap manually:
-app = UsageTrackerASGIMiddleware(app, tracker)
+app = TheorosASGIMiddleware(app, tracker)
 ```
 
 ## Configuration Reference

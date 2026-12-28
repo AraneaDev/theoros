@@ -6,25 +6,25 @@ description: Vang backend-fouten op vanuit .NET-applicaties met ASP.NET Core mid
 # .NET SDK
 
 ::: tip Download
-[Download usage-tracker-dotnet.zip](/downloads/usage-tracker-dotnet.zip)
+[Download theoros-dotnet.zip](/downloads/theoros-dotnet.zip)
 :::
 
-De .NET SDK vangt fouten op in .NET-applicaties en stuurt ze naar Usage Tracker. De SDK richt zich op `netstandard2.0` voor brede compatibiliteit (.NET Core 2+, .NET 5+, .NET Framework 4.6.1+) en heeft geen externe afhankelijkheden.
+De .NET SDK vangt fouten op in .NET-applicaties en stuurt ze naar Theoros. De SDK richt zich op `netstandard2.0` voor brede compatibiliteit (.NET Core 2+, .NET 5+, .NET Framework 4.6.1+) en heeft geen externe afhankelijkheden.
 
 ## Installatie
 
-Kopieer de `sdk/dotnet/` map uit de Usage Tracker repository naar je project en voeg een projectreferentie toe, of installeer via NuGet als je een privaat pakket host:
+Kopieer de `sdk/dotnet/` map uit de Theoros repository naar je project en voeg een projectreferentie toe, of installeer via NuGet als je een privaat pakket host:
 
 ```bash
-dotnet add package UsageTrackerSdk
+dotnet add package TheorosSdk
 ```
 
 ## Snel starten
 
 ```csharp
-using UsageTrackerSdk;
+using TheorosSdk;
 
-var tracker = new UsageTracker(new UsageTrackerConfig
+var tracker = new Theoros(new TheorosConfig
 {
     ApiKey = "JOUW-PROJECT-API-KEY",
     Endpoint = "https://jouw-domein.com",
@@ -43,20 +43,20 @@ AppDomain.CurrentDomain.ProcessExit += async (s, e) =>
 ## ASP.NET Core middleware
 
 ```csharp
-using UsageTrackerSdk;
-using UsageTrackerSdk.Middleware;
+using TheorosSdk;
+using TheorosSdk.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-var tracker = new UsageTracker(new UsageTrackerConfig
+var tracker = new Theoros(new TheorosConfig
 {
     ApiKey = "JOUW-API-KEY",
     Endpoint = "https://jouw-domein.com",
 });
 
 // Voeg vroeg toe in de pipeline om alle fouten op te vangen
-app.UseUsageTracker(tracker);
+app.UseTheoros(tracker);
 
 app.MapGet("/", () => "Hello World");
 app.Run();
@@ -105,7 +105,7 @@ Dit installeert handlers voor:
 ## Configuratie
 
 ```csharp
-var tracker = new UsageTracker(new UsageTrackerConfig
+var tracker = new Theoros(new TheorosConfig
 {
     ApiKey = "JOUW-API-KEY",             // Verplicht
     Endpoint = "https://...",             // Verplicht

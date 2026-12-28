@@ -31,7 +31,7 @@ Het prestatietabblad monitort automatisch de Core Web Vitals en laadtijden van a
 
 ## Anomaliedetectie
 
-Usage Tracker monitort continu belangrijke metrieken en waarschuwt u automatisch wanneer waarden significant afwijken van verwachte basislijnen.
+Theoros monitort continu belangrijke metrieken en waarschuwt u automatisch wanneer waarden significant afwijken van verwachte basislijnen.
 
 ### Gemonitorde metrieken
 
@@ -110,7 +110,7 @@ Zie [Instellingen](/nl/manual/settings) voor volledige details.
 
 ## Real-time WebSocket-updates
 
-Usage Tracker heeft volledige real-time functionaliteit via WebSocket-verbindingen. Alle dashboardonderdelen worden automatisch bijgewerkt zodra er nieuwe data binnenkomt.
+Theoros heeft volledige real-time functionaliteit via WebSocket-verbindingen. Alle dashboardonderdelen worden automatisch bijgewerkt zodra er nieuwe data binnenkomt.
 
 ### Real-time event-typen
 

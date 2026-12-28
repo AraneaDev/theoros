@@ -1,9 +1,9 @@
-namespace UsageTrackerSdk
+namespace TheorosSdk
 {
     /// <summary>
-    /// Configuration for the Usage Tracker .NET SDK.
+    /// Configuration for the Theoros .NET SDK.
     /// </summary>
-    public class UsageTrackerConfig
+    public class TheorosConfig
     {
         /// <summary>Project API key (required).</summary>
         public string ApiKey { get; set; }

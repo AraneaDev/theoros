@@ -1,4 +1,4 @@
-import type { UsageTracker } from '../index.js';
+import type { Theoros } from '../index.js';
 import type { ErrorContext } from '../types.js';
 
 /**
@@ -29,7 +29,7 @@ type FastifyPluginCallback = (
 ) => void;
 
 /**
- * Create a Fastify plugin that captures errors via the Usage Tracker SDK.
+ * Create a Fastify plugin that captures errors via the Theoros SDK.
  *
  * Registers an `onError` hook. Does not interfere with Fastify's built-in
  * error handling or reply serialisation.
@@ -39,7 +39,7 @@ type FastifyPluginCallback = (
  * fastify.register(tracker.fastifyPlugin());
  * ```
  */
-export function createFastifyPlugin(tracker: UsageTracker): FastifyPluginCallback {
+export function createFastifyPlugin(tracker: Theoros): FastifyPluginCallback {
   const plugin: FastifyPluginCallback = (instance, _opts, done) => {
     instance.addHook('onError', (request, reply, error) => {
       const endpoint = `${request.method} ${request.url}`;

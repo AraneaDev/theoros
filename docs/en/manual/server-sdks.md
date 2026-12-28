@@ -5,13 +5,13 @@ description: Capture backend errors from PHP, Node.js, Python, and .NET applicat
 
 # Server SDKs
 
-Usage Tracker provides official server SDKs for capturing backend errors and sending them to the same dashboard where your client-side analytics live. When an error occurs, you see it in context — the affected user session, the pages they visited, and what they were doing. No more asking users to reproduce problems or piecing together logs from multiple systems.
+Theoros provides official server SDKs for capturing backend errors and sending them to the same dashboard where your client-side analytics live. When an error occurs, you see it in context — the affected user session, the pages they visited, and what they were doing. No more asking users to reproduce problems or piecing together logs from multiple systems.
 
 ## How they work
 
 All four SDKs follow the same design:
 
-1. **Initialize** with your project API key and Usage Tracker endpoint.
+1. **Initialize** with your project API key and Theoros endpoint.
 2. **Register global error handlers** to automatically capture uncaught exceptions.
 3. **Use framework middleware** (Express, Fastify, Flask, Django, FastAPI, ASP.NET Core) for automatic error capture with HTTP context.
 4. **Call `captureException()` manually** when you catch and handle errors yourself.

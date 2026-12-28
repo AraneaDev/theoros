@@ -131,7 +131,7 @@ async function sendRequest(url: string, body: string, secret: string | null): Pr
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    'User-Agent': 'UsageTracker-Webhook/1.0',
+    'User-Agent': 'Theoros-Webhook/1.0',
   };
 
   if (secret) {
@@ -293,7 +293,7 @@ export async function sendTestWebhook(webhookId: string, projectId: string): Pro
   const payload: WebhookPayload = {
     event: 'test',
     project: { id: projectId, name: projectName },
-    message: 'This is a test webhook from Usage Tracker',
+    message: 'This is a test webhook from Theoros',
     timestamp: new Date().toISOString(),
     details: { test: true },
   };
@@ -330,7 +330,7 @@ export async function recordRecoveryFailure(webhookId: string): Promise<void> {
 export async function probeWebhook(url: string, secret: string | null): Promise<boolean> {
   const payload = JSON.stringify({
     event: 'recovery:probe',
-    message: 'Automated recovery probe from Usage Tracker',
+    message: 'Automated recovery probe from Theoros',
     timestamp: new Date().toISOString(),
   });
   return sendRequest(url, payload, secret);

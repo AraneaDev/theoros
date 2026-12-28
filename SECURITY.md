@@ -1,6 +1,6 @@
 # Security
 
-Please do not open a public issue for a security problem. Use **Report a vulnerability** on the [Security tab](https://github.com/AraneaDev/usage-tracker/security) of the repository, and include the version or commit and the steps to reproduce it.
+Please do not open a public issue for a security problem. Use **Report a vulnerability** on the [Security tab](https://github.com/AraneaDev/theoros/security) of the repository, and include the version or commit and the steps to reproduce it.
 
 Only the latest version gets fixes.
 

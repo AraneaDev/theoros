@@ -48,7 +48,7 @@ description: Authenticatie, twee-factor beveiliging, beheerpaneel, gebruikersbeh
 
 ### Twee-Factor Authenticatie (2FA)
 
-Usage Tracker gebruikt twee-factor authenticatie (2FA) op basis van TOTP (Time-based One-Time Password). Standaard is 2FA verplicht voor alle accounts (instelbaar door administrators via de systeeminstellingen), behalve het demo-account.
+Theoros gebruikt twee-factor authenticatie (2FA) op basis van TOTP (Time-based One-Time Password). Standaard is 2FA verplicht voor alle accounts (instelbaar door administrators via de systeeminstellingen), behalve het demo-account.
 
 - **TOTP-gebaseerd** - Werkt met elke authenticator-app (Google Authenticator, Authy, 1Password, etc.)
 - **Standaard verplicht** - Na de eerste login wordt 2FA-setup afgedwongen (instelbaar via admin-instellingen, behalve het demo-account)
@@ -83,7 +83,7 @@ Zie [Beheer](/nl/manual/administration) voor volledige details over alle beheerf
 
 ### Multi-project ondersteuning
 
-Usage Tracker ondersteunt meerdere projecten (websites) binnen een installatie. Elk project heeft zijn eigen API-key, gescheiden data-opslag en onafhankelijke statistieken. Administrators zien alle projecten, reguliere gebruikers zien alleen hun eigen projecten.
+Theoros ondersteunt meerdere projecten (websites) binnen een installatie. Elk project heeft zijn eigen API-key, gescheiden data-opslag en onafhankelijke statistieken. Administrators zien alle projecten, reguliere gebruikers zien alleen hun eigen projecten.
 
 ### Project Health & Uptime Awareness
 

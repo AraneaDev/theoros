@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace UsageTracker;
+namespace Theoros;
 
 /**
- * Main entry point for the Usage Tracker PHP SDK.
+ * Main entry point for the Theoros PHP SDK.
  *
  * Provides a singleton facade for capturing errors and exceptions
  * from PHP server-side applications. Events are batched and sent
- * asynchronously to the Usage Tracker API.
+ * asynchronously to the Theoros API.
  *
  * @example
  * ```php
- * UsageTracker::init([
+ * Theoros::init([
  *     'apiKey' => 'your-api-key',
  *     'endpoint' => 'https://analytics.example.com',
  * ]);
@@ -21,12 +21,12 @@ namespace UsageTracker;
  * try {
  *     // application code
  * } catch (\Throwable $e) {
- *     UsageTracker::captureException($e);
+ *     Theoros::captureException($e);
  *     throw $e; // re-throw if needed
  * }
  * ```
  */
-final class UsageTracker
+final class Theoros
 {
     private static ?self $instance = null;
 
@@ -76,7 +76,7 @@ final class UsageTracker
     {
         if (self::$instance === null) {
             throw new \RuntimeException(
-                'UsageTracker has not been initialized. Call UsageTracker::init() first.'
+                'Theoros has not been initialized. Call Theoros::init() first.'
             );
         }
 

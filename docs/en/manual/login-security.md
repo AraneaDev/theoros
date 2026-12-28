@@ -5,7 +5,7 @@ description: Authentication, two-factor authentication, account lockout, passwor
 
 # Login & security
 
-Usage Tracker takes security seriously. Every account is protected by password authentication, with optional (or mandatory) two-factor authentication. Accounts are automatically locked after repeated failed login attempts.
+Theoros takes security seriously. Every account is protected by password authentication, with optional (or mandatory) two-factor authentication. Accounts are automatically locked after repeated failed login attempts.
 
 ## Signing in
 
@@ -13,7 +13,7 @@ Enter your email address and password on the login screen. If your account has t
 
 ## Two-factor authentication (2FA)
 
-Usage Tracker supports Time-based One-Time Password (TOTP) authentication, which works with apps like Google Authenticator, Authy, Microsoft Authenticator, and other TOTP-compatible apps.
+Theoros supports Time-based One-Time Password (TOTP) authentication, which works with apps like Google Authenticator, Authy, Microsoft Authenticator, and other TOTP-compatible apps.
 
 ### Setting up 2FA
 

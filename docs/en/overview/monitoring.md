@@ -31,7 +31,7 @@ The performance tab automatically monitors Core Web Vitals and load times for al
 
 ## Anomaly Detection
 
-Usage Tracker continuously monitors key metrics and automatically alerts you when values deviate significantly from expected baselines.
+Theoros continuously monitors key metrics and automatically alerts you when values deviate significantly from expected baselines.
 
 ### Monitored Metrics
 
@@ -110,7 +110,7 @@ For full details, see [Settings](/en/manual/settings).
 
 ## Real-time WebSocket Updates
 
-Usage Tracker provides full real-time functionality via WebSocket connections. All dashboard components update automatically when new data arrives.
+Theoros provides full real-time functionality via WebSocket connections. All dashboard components update automatically when new data arrives.
 
 ### Real-time Event Types
 

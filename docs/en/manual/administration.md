@@ -63,7 +63,7 @@ The **Logs** tab provides a real-time view of server-side log output. Administra
 
 ## System Health
 
-The **System Health** tab in the Admin Panel gives you a real-time operational overview of the Usage Tracker infrastructure. It's designed for administrators who need to monitor the data pipeline and quickly diagnose issues without SSHing into the server.
+The **System Health** tab in the Admin Panel gives you a real-time operational overview of the Theoros infrastructure. It's designed for administrators who need to monitor the data pipeline and quickly diagnose issues without SSHing into the server.
 
 ### Service status indicators
 

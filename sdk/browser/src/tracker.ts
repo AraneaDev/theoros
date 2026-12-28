@@ -1,5 +1,5 @@
 /**
- * Usage Tracker SDK
+ * Theoros SDK
  *
  * A privacy-focused, self-hosted web analytics tracker.
  *
@@ -76,7 +76,7 @@ interface FormsPluginInternals {
  *
  * @example
  * // Manual initialization with consent mode
- * const tracker = new UsageTracker.Tracker({
+ * const tracker = new Theoros.Tracker({
  *   apiKey: 'your-api-key',
  *   enabled: false  // Start disabled, enable after consent
  * });

@@ -9,9 +9,9 @@ description: Cost comparison with SaaS alternatives and GDPR compliance details
 
 Self-hosted means predictable costs. Your bill does not spike when traffic doubles, and there are no per-seat license fees that grow alongside your team.
 
-### Monthly costs: SaaS stack vs. Usage Tracker
+### Monthly costs: SaaS stack vs. Theoros
 
-| Component | SaaS Alternative | Cost/mo | Usage Tracker |
+| Component | SaaS Alternative | Cost/mo | Theoros |
 |---|---|---|---|
 | Web analytics | Google Analytics 360 / Plausible | &#x20ac;9 - &#x20ac;12,500 | **Included** |
 | Error tracking | Sentry | &#x20ac;26 - &#x20ac;80 | **Included** |
@@ -37,12 +37,12 @@ Data ownership
 </FeatureGrid>
 
 <HighlightBox type="privacy" title="Economies of scale">
-SaaS tools charge based on page views, sessions, or events. As you grow, their costs grow exponentially. Usage Tracker runs on your own server, so costs scale linearly with server resources and stay a fraction of what SaaS vendors charge.
+SaaS tools charge based on page views, sessions, or events. As you grow, their costs grow exponentially. Theoros runs on your own server, so costs scale linearly with server resources and stay a fraction of what SaaS vendors charge.
 </HighlightBox>
 
 ## Privacy & GDPR Compliance
 
-Privacy is not an afterthought. It is the foundation of the architecture. Usage Tracker is designed to be fully GDPR-compliant without compromising on the analytics capabilities your team actually needs.
+Privacy is not an afterthought. It is the foundation of the architecture. Theoros is designed to be fully GDPR-compliant without compromising on the analytics capabilities your team actually needs.
 
 <FeatureGrid>
 <FeatureCard title="No Cookies" icon="cookie">
@@ -66,5 +66,5 @@ A random UUID in `localStorage`, not derived from personal data. No cookies, no 
 </FeatureGrid>
 
 <HighlightBox type="privacy" title="GDPR without the worry">
-Because Usage Tracker operates without cookies, automatically filters PII, and stores all data on your own servers, you meet GDPR requirements out of the box. No data processing agreements with third parties, no data transfers outside the EU, no complex consent management. Compliance becomes the default, not a project.
+Because Theoros operates without cookies, automatically filters PII, and stores all data on your own servers, you meet GDPR requirements out of the box. No data processing agreements with third parties, no data transfers outside the EU, no complex consent management. Compliance becomes the default, not a project.
 </HighlightBox>

@@ -1,17 +1,17 @@
 ---
 title: Deployment Guide
-description: Run Usage Tracker in one Docker container, put HTTPS in front of it, back it up and update it.
+description: Run Theoros in one Docker container, put HTTPS in front of it, back it up and update it.
 ---
 
 # Deployment Guide
 
-Usage Tracker runs in one Docker container and listens on one port. That container holds the API, the dashboard, the tracking script, these docs and PostgreSQL.
+Theoros runs in one Docker container and listens on one port. That container holds the API, the dashboard, the tracking script, these docs and PostgreSQL.
 
 ```mermaid
 graph LR
     Browser["Browser"] -->|HTTPS| Proxy["Your reverse proxy"]
     Proxy -->|"port 9000"| Server
-    subgraph Container["Usage Tracker container"]
+    subgraph Container["Theoros container"]
         Server["Node server"] --> Postgres["PostgreSQL"]
     end
 ```
@@ -25,8 +25,8 @@ graph LR
 ## Install
 
 ```bash
-git clone https://github.com/AraneaDev/usage-tracker.git
-cd usage-tracker
+git clone https://github.com/AraneaDev/theoros.git
+cd theoros
 cp .env.example deploy/prod/.env
 ```
 

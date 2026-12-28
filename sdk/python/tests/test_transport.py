@@ -11,8 +11,8 @@ from urllib.error import HTTPError
 
 import pytest
 
-from usage_tracker.config import Config
-from usage_tracker.transport import Transport
+from theoros.config import Config
+from theoros.transport import Transport
 
 
 # ---------------------------------------------------------------------------
@@ -63,7 +63,7 @@ class TestEnqueue:
 # ---------------------------------------------------------------------------
 
 class TestBatchTrigger:
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.urlopen")
     def test_batch_triggers_at_batch_size(self, mock_urlopen, transport: Transport):
         """When the queue reaches batch_size (3), a flush should fire."""
         mock_resp = MagicMock()
@@ -84,7 +84,7 @@ class TestBatchTrigger:
         assert body["sessionId"] is not None
         assert body["visitorId"] is None
 
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.urlopen")
     def test_no_premature_flush(self, mock_urlopen, transport: Transport):
         """Below batch_size, no automatic flush occurs."""
         transport.enqueue({"type": "error", "payload": {"message": "e1"}})
@@ -99,8 +99,8 @@ class TestBatchTrigger:
 # ---------------------------------------------------------------------------
 
 class TestRetry:
-    @patch("usage_tracker.transport.time.sleep")
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.time.sleep")
+    @patch("theoros.transport.urlopen")
     def test_retry_on_503(self, mock_urlopen, mock_sleep, config: Config):
         """503 triggers a retry with exponential backoff."""
         error_503 = HTTPError(
@@ -125,8 +125,8 @@ class TestRetry:
         assert mock_urlopen.call_count == 2
         mock_sleep.assert_called_once_with(1.0)
 
-    @patch("usage_tracker.transport.time.sleep")
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.time.sleep")
+    @patch("theoros.transport.urlopen")
     def test_retry_on_429(self, mock_urlopen, mock_sleep, config: Config):
         """429 also triggers a retry."""
         error_429 = HTTPError(
@@ -151,8 +151,8 @@ class TestRetry:
         assert mock_urlopen.call_count == 2
         mock_sleep.assert_called_once_with(1.0)
 
-    @patch("usage_tracker.transport.time.sleep")
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.time.sleep")
+    @patch("theoros.transport.urlopen")
     def test_exponential_backoff_delays(self, mock_urlopen, mock_sleep, config: Config):
         """Three consecutive 503s should use delays 1s, 2s, 4s."""
         def make_503():
@@ -179,8 +179,8 @@ class TestRetry:
         assert mock_urlopen.call_count == 4
         assert mock_sleep.call_args_list == [call(1.0), call(2.0), call(4.0)]
 
-    @patch("usage_tracker.transport.time.sleep")
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.time.sleep")
+    @patch("theoros.transport.urlopen")
     def test_no_retry_on_400(self, mock_urlopen, mock_sleep, config: Config):
         """4xx errors (except 429) are not retried."""
         error_400 = HTTPError(
@@ -202,8 +202,8 @@ class TestRetry:
         mock_urlopen.assert_called_once()
         mock_sleep.assert_not_called()
 
-    @patch("usage_tracker.transport.time.sleep")
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.time.sleep")
+    @patch("theoros.transport.urlopen")
     def test_no_retry_on_401(self, mock_urlopen, mock_sleep, config: Config):
         error_401 = HTTPError(
             url="http://test",
@@ -224,8 +224,8 @@ class TestRetry:
         mock_urlopen.assert_called_once()
         mock_sleep.assert_not_called()
 
-    @patch("usage_tracker.transport.time.sleep")
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.time.sleep")
+    @patch("theoros.transport.urlopen")
     def test_max_retries_exhausted(self, mock_urlopen, mock_sleep, config: Config):
         """After max_retries failures the batch is dropped."""
         def make_503():
@@ -256,7 +256,7 @@ class TestRetry:
 # ---------------------------------------------------------------------------
 
 class TestClose:
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.urlopen")
     def test_close_flushes_remaining(self, mock_urlopen, config: Config):
         mock_resp = MagicMock()
         mock_resp.read.return_value = b'{"success": true}'
@@ -271,7 +271,7 @@ class TestClose:
         body = json.loads(req.data.decode("utf-8"))
         assert len(body["events"]) == 1
 
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.urlopen")
     def test_close_cancels_timer(self, mock_urlopen, config: Config):
         mock_resp = MagicMock()
         mock_resp.read.return_value = b'{"success": true}'
@@ -288,7 +288,7 @@ class TestClose:
 # ---------------------------------------------------------------------------
 
 class TestHTTPRequest:
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.urlopen")
     def test_request_has_correct_headers(self, mock_urlopen, config: Config):
         mock_resp = MagicMock()
         mock_resp.read.return_value = b'{"success": true}'
@@ -307,7 +307,7 @@ class TestHTTPRequest:
         assert req.get_method() == "POST"
         assert req.full_url == "http://localhost:3000/api/v1/events"
 
-    @patch("usage_tracker.transport.urlopen")
+    @patch("theoros.transport.urlopen")
     def test_session_id_is_stable(self, mock_urlopen, config: Config):
         mock_resp = MagicMock()
         mock_resp.read.return_value = b'{"success": true}'

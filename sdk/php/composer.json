@@ -1,6 +1,6 @@
 {
-    "name": "usage-tracker/sdk-php",
-    "description": "PHP server-side error tracking SDK for Usage Tracker",
+    "name": "araneadev/theoros",
+    "description": "PHP server-side error tracking SDK for Theoros",
     "type": "library",
     "license": "MIT",
     "require": {
@@ -13,12 +13,13 @@
     },
     "autoload": {
         "psr-4": {
-            "UsageTracker\\": "src/"
-        }
+            "Theoros\\": "src/"
+        },
+        "files": ["src/legacy.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "UsageTracker\\Tests\\": "tests/"
+            "Theoros\\Tests\\": "tests/"
         }
     },
     "config": {

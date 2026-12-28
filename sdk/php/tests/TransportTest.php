@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace UsageTracker\Tests;
+namespace Theoros\Tests;
 
 use PHPUnit\Framework\TestCase;
-use UsageTracker\Config;
-use UsageTracker\Transport;
+use Theoros\Config;
+use Theoros\Transport;
 
 /**
- * @covers \UsageTracker\Transport
- * @covers \UsageTracker\Config
+ * @covers \Theoros\Transport
+ * @covers \Theoros\Config
  */
 final class TransportTest extends TestCase
 {

@@ -27,7 +27,7 @@ Het wisselen van model werkt alle tabellen en grafieken op de pagina bij.
 
 ## UTM-tracking
 
-Usage Tracker herkent automatisch UTM-parameters in binnenkomende URL's. Deze parameters worden ondersteund:
+Theoros herkent automatisch UTM-parameters in binnenkomende URL's. Deze parameters worden ondersteund:
 
 | Parameter | Beschrijving | Voorbeeld |
 |---|---|---|

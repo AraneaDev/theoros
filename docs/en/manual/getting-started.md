@@ -1,11 +1,11 @@
 ---
 title: Getting started
-description: System requirements, installation process, and initial configuration for Usage Tracker.
+description: System requirements, installation process, and initial configuration for Theoros.
 ---
 
 # Getting started
 
-Usage Tracker is a self-hosted web analytics platform that gives you full control over your data. This guide covers system requirements, installation, and initial configuration so you can get up and running in minutes.
+Theoros is a self-hosted web analytics platform that gives you full control over your data. This guide covers system requirements, installation, and initial configuration so you can get up and running in minutes.
 
 ## System requirements
 
@@ -18,8 +18,8 @@ Usage Tracker is a self-hosted web analytics platform that gives you full contro
 Clone the repository and set up your environment configuration:
 
 ```bash
-git clone https://github.com/AraneaDev/usage-tracker.git
-cd usage-tracker
+git clone https://github.com/AraneaDev/theoros.git
+cd theoros
 cp .env.example .env
 ```
 
@@ -69,4 +69,4 @@ http://localhost:9000
 
 You'll see the login screen. Sign in with the credentials you created in the previous step.
 
-<ScreenshotPair dark="/screenshots/login.png" light="/screenshots/login-light.png" caption="The Usage Tracker login screen." />
+<ScreenshotPair dark="/screenshots/login.png" light="/screenshots/login-light.png" caption="The Theoros login screen." />

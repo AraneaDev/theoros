@@ -21,7 +21,7 @@
         </button>
         <div class="flex items-center gap-2 flex-shrink-0">
           <BrandMark class="w-7 h-7" />
-          <span class="font-semibold tracking-tight hidden sm:block">Usage Tracker</span>
+          <span class="font-semibold tracking-tight hidden sm:block">Theoros</span>
         </div>
         <!-- Project name -->
         <template v-if="selectedProject">

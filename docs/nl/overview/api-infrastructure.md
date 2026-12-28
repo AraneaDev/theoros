@@ -106,7 +106,7 @@ Belangrijke mogelijkheden van de stats-endpoints:
 
 ## Deployment & Docker
 
-Usage Tracker wordt geleverd als één Docker-container met PostgreSQL erin, op één poort. Je hebt het draaien met een enkel commando.
+Theoros wordt geleverd als één Docker-container met PostgreSQL erin, op één poort. Je hebt het draaien met een enkel commando.
 
 Zie de [Deployment Handleiding](/nl/manual/deployment) voor volledige installatie-instructies, omgevingsvariabelen en voorbeelden voor je reverse proxy. Zie [CLI-commando's](/nl/manual/cli-commands) voor beschikbare commando's.
 

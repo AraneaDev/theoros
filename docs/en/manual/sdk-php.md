@@ -6,17 +6,17 @@ description: Capture backend errors from PHP applications with automatic excepti
 # PHP SDK
 
 ::: tip Download
-[Download usage-tracker-php.zip](/downloads/usage-tracker-php.zip)
+[Download theoros-php.zip](/downloads/theoros-php.zip)
 :::
 
-The PHP SDK captures errors from PHP 8.1+ applications and sends them to Usage Tracker. It handles batching, retries, and graceful shutdown automatically.
+The PHP SDK captures errors from PHP 8.1+ applications and sends them to Theoros. It handles batching, retries, and graceful shutdown automatically.
 
 ## Installation
 
-Copy the `sdk/php/` directory from the Usage Tracker repository into your project, or install via Composer if you host a private package:
+Copy the `sdk/php/` directory from the Theoros repository into your project, or install via Composer if you host a private package:
 
 ```bash
-composer require usage-tracker/sdk-php
+composer require araneadev/theoros
 ```
 
 ## Quick start
@@ -25,11 +25,11 @@ composer require usage-tracker/sdk-php
 <?php
 require_once 'vendor/autoload.php';
 
-use UsageTracker\UsageTracker;
-use UsageTracker\ErrorHandler;
+use Theoros\Theoros;
+use Theoros\ErrorHandler;
 
 // Initialize the tracker
-UsageTracker::init([
+Theoros::init([
     'apiKey'   => 'YOUR-PROJECT-API-KEY',
     'endpoint' => 'https://your-domain.com',
 ]);
@@ -38,7 +38,7 @@ UsageTracker::init([
 ErrorHandler::register();
 ```
 
-After this setup, all uncaught exceptions and PHP errors are captured and sent to your Usage Tracker dashboard.
+After this setup, all uncaught exceptions and PHP errors are captured and sent to your Theoros dashboard.
 
 ## Manual capture
 
@@ -47,7 +47,7 @@ After this setup, all uncaught exceptions and PHP errors are captured and sent t
 try {
     $db->query('SELECT ...');
 } catch (\Throwable $e) {
-    UsageTracker::captureException($e, [
+    Theoros::captureException($e, [
         'endpoint'    => 'POST /api/users',
         'http_status' => 500,
         'request_id'  => $_SERVER['HTTP_X_REQUEST_ID'] ?? null,
@@ -56,14 +56,14 @@ try {
 }
 
 // Capture a message
-UsageTracker::captureMessage(
+Theoros::captureMessage(
     'Payment gateway timeout',
     'warning',
     ['endpoint' => 'POST /api/checkout']
 );
 
 // Force flush (e.g., before a long-running task)
-UsageTracker::flush();
+Theoros::flush();
 ```
 
 ## Error handler setup
@@ -83,7 +83,7 @@ All handlers chain with previously registered handlers, so nothing gets lost.
 ## Configuration
 
 ```php
-UsageTracker::init([
+Theoros::init([
     'apiKey'        => 'YOUR-API-KEY',       // Required
     'endpoint'      => 'https://...',         // Required
     'batchSize'     => 50,                    // Flush after N events (default: 50)

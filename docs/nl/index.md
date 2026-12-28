@@ -1,12 +1,12 @@
 ---
 layout: home
 hero:
-  name: Usage Tracker
+  name: Theoros
   text: Self-hosted webanalytics
   tagline: "Analytics, error tracking, performance monitoring, funnels en journey maps in \xE9\xE9n tool."
   image:
     src: /favicon.svg
-    alt: Usage Tracker
+    alt: Theoros
   actions:
     - theme: brand
       text: Aan de slag

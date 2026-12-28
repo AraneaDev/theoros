@@ -1,4 +1,4 @@
-/** Configuration options for the Usage Tracker SDK. */
+/** Configuration options for the Theoros SDK. */
 export interface TrackerConfig {
   /** Your project's API key (required). */
   apiKey: string;

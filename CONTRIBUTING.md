@@ -5,8 +5,8 @@
 You need Docker with Docker Compose and Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/AraneaDev/usage-tracker.git
-cd usage-tracker
+git clone https://github.com/AraneaDev/theoros.git
+cd theoros
 cp .env.example .env       # fill in the empty values
 npm run install:all
 npm run setup-hooks        # lint and type-check on commit

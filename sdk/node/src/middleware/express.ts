@@ -1,4 +1,4 @@
-import type { UsageTracker } from '../index.js';
+import type { Theoros } from '../index.js';
 import type { ErrorContext } from '../types.js';
 
 /**
@@ -26,7 +26,7 @@ type ExpressErrorMiddleware = (
 
 /**
  * Create an Express error-handling middleware that captures exceptions
- * with the Usage Tracker SDK.
+ * with the Theoros SDK.
  *
  * Usage:
  * ```ts
@@ -36,7 +36,7 @@ type ExpressErrorMiddleware = (
  * The middleware always calls `next(err)` so that downstream error
  * handlers (including Express's default handler) still execute.
  */
-export function createExpressErrorHandler(tracker: UsageTracker): ExpressErrorMiddleware {
+export function createExpressErrorHandler(tracker: Theoros): ExpressErrorMiddleware {
   return (err: Error, req: ExpressRequest, res: ExpressResponse, next: NextFunction): void => {
     const endpoint = `${req.method} ${req.path}`;
     const httpStatus = res.statusCode >= 400 ? res.statusCode : 500;

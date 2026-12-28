@@ -27,7 +27,7 @@ Switching the model updates all tables and charts on the page.
 
 ## UTM campaign tracking
 
-Usage Tracker captures and parses UTM parameters from incoming URLs out of the box. Here are the parameters it tracks:
+Theoros captures and parses UTM parameters from incoming URLs out of the box. Here are the parameters it tracks:
 
 | Parameter | Description | Example |
 |---|---|---|

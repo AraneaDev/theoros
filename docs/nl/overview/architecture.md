@@ -1,6 +1,6 @@
 ---
 title: Architectuur & Technologie
-description: Systeemarchitectuur, dataflow en technologiestack van het Usage Tracker platform
+description: Systeemarchitectuur, dataflow en technologiestack van het Theoros platform
 ---
 
 # Architectuur & Technologie

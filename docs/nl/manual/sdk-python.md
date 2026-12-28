@@ -6,25 +6,25 @@ description: Vang backend-fouten op vanuit Python-applicaties met WSGI/ASGI midd
 # Python SDK
 
 ::: tip Download
-[Download usage-tracker-python.zip](/downloads/usage-tracker-python.zip)
+[Download theoros-python.zip](/downloads/theoros-python.zip)
 :::
 
-De Python SDK vangt fouten op in Python 3.8+ applicaties en stuurt ze naar Usage Tracker. De SDK heeft geen externe afhankelijkheden en wordt geleverd met WSGI- en ASGI-middleware voor Flask, Django, FastAPI en Starlette.
+De Python SDK vangt fouten op in Python 3.8+ applicaties en stuurt ze naar Theoros. De SDK heeft geen externe afhankelijkheden en wordt geleverd met WSGI- en ASGI-middleware voor Flask, Django, FastAPI en Starlette.
 
 ## Installatie
 
-Kopieer de `sdk/python/` map uit de Usage Tracker repository naar je project, of installeer via pip als je een privaat pakket host:
+Kopieer de `sdk/python/` map uit de Theoros repository naar je project, of installeer via pip als je een privaat pakket host:
 
 ```bash
-pip install usage-tracker-python
+pip install theoros-python
 ```
 
 ## Snel starten
 
 ```python
-from usage_tracker import UsageTracker
+from theoros import Theoros
 
-tracker = UsageTracker.init(
+tracker = Theoros.init(
     api_key='JOUW-PROJECT-API-KEY',
     endpoint='https://jouw-domein.com',
 )
@@ -39,27 +39,27 @@ tracker.setup_excepthook()
 
 ```python
 from flask import Flask
-from usage_tracker.middleware.wsgi import UsageTrackerWSGIMiddleware
+from theoros.middleware.wsgi import TheorosWSGIMiddleware
 
 app = Flask(__name__)
-app.wsgi_app = UsageTrackerWSGIMiddleware(app.wsgi_app, tracker)
+app.wsgi_app = TheorosWSGIMiddleware(app.wsgi_app, tracker)
 ```
 
 Voor Django wrap je de WSGI-applicatie in `wsgi.py`:
 
 ```python
-from usage_tracker.middleware.wsgi import UsageTrackerWSGIMiddleware
-application = UsageTrackerWSGIMiddleware(application, tracker)
+from theoros.middleware.wsgi import TheorosWSGIMiddleware
+application = TheorosWSGIMiddleware(application, tracker)
 ```
 
 ## ASGI middleware (FastAPI / Starlette)
 
 ```python
 from fastapi import FastAPI
-from usage_tracker.middleware.asgi import UsageTrackerASGIMiddleware
+from theoros.middleware.asgi import TheorosASGIMiddleware
 
 app = FastAPI()
-app.add_middleware(UsageTrackerASGIMiddleware, tracker=tracker)
+app.add_middleware(TheorosASGIMiddleware, tracker=tracker)
 ```
 
 ## Handmatig vastleggen
@@ -87,7 +87,7 @@ tracker.flush()
 ## Configuratie
 
 ```python
-tracker = UsageTracker.init(
+tracker = Theoros.init(
     api_key='JOUW-API-KEY',           # Verplicht
     endpoint='https://...',            # Verplicht
     batch_size=50,                     # Flush na N events (standaard: 50)

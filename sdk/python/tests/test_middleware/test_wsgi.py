@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from usage_tracker.middleware.wsgi import UsageTrackerWSGIMiddleware
+from theoros.middleware.wsgi import TheorosWSGIMiddleware
 
 
 # ---------------------------------------------------------------------------
@@ -35,7 +35,7 @@ class TestWSGIMiddleware:
     def test_passes_through_on_success(self, mock_tracker: MagicMock):
         """Normal responses should be returned without interference."""
         inner_app = MagicMock(return_value=[b"OK"])
-        middleware = UsageTrackerWSGIMiddleware(inner_app, mock_tracker)
+        middleware = TheorosWSGIMiddleware(inner_app, mock_tracker)
         start_response = MagicMock()
 
         result = middleware(_make_environ(), start_response)
@@ -51,7 +51,7 @@ class TestWSGIMiddleware:
         def failing_app(environ, start_response):
             raise error
 
-        middleware = UsageTrackerWSGIMiddleware(failing_app, mock_tracker)
+        middleware = TheorosWSGIMiddleware(failing_app, mock_tracker)
         start_response = MagicMock()
 
         with pytest.raises(ValueError, match="wsgi boom"):
@@ -68,14 +68,14 @@ class TestWSGIMiddleware:
 
     def test_endpoint_extraction(self):
         assert (
-            UsageTrackerWSGIMiddleware._extract_endpoint(
+            TheorosWSGIMiddleware._extract_endpoint(
                 {"REQUEST_METHOD": "DELETE", "PATH_INFO": "/api/items/42"}
             )
             == "DELETE /api/items/42"
         )
 
     def test_endpoint_extraction_defaults(self):
-        assert UsageTrackerWSGIMiddleware._extract_endpoint({}) == "GET /"
+        assert TheorosWSGIMiddleware._extract_endpoint({}) == "GET /"
 
     def test_multiple_errors_captured_independently(self, mock_tracker: MagicMock):
         """Each request error should be captured separately."""
@@ -86,7 +86,7 @@ class TestWSGIMiddleware:
             call_count += 1
             raise RuntimeError(f"error {call_count}")
 
-        middleware = UsageTrackerWSGIMiddleware(failing_app, mock_tracker)
+        middleware = TheorosWSGIMiddleware(failing_app, mock_tracker)
         start_response = MagicMock()
 
         with pytest.raises(RuntimeError):

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { UsageTracker } from '../../src/index.js';
+import { Theoros } from '../../src/index.js';
 
 let mockFetch: ReturnType<typeof vi.fn>;
-let trackersToCleanup: UsageTracker[] = [];
+let trackersToCleanup: Theoros[] = [];
 
 beforeEach(() => {
   mockFetch = vi.fn().mockResolvedValue({ ok: true, status: 200 });
@@ -18,8 +18,8 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-function createTracker(): UsageTracker {
-  const tracker = new UsageTracker({
+function createTracker(): Theoros {
+  const tracker = new Theoros({
     apiKey: 'test-key',
     endpoint: 'https://example.com/api/v1/events',
     flushIntervalMs: 600_000,

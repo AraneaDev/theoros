@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace UsageTracker;
+namespace Theoros;
 
 /**
- * Configuration value object for the Usage Tracker SDK.
+ * Configuration value object for the Theoros SDK.
  *
  * Immutable after construction. All fields are validated in the constructor.
  */

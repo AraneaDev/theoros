@@ -1,9 +1,9 @@
-# Usage Tracker - Developer Guide
+# Theoros - Developer Guide
 
 ## Project Structure
 
 ```
-usage-tracker/
+theoros/
 ├── server/          # Fastify + TypeScript API server
 ├── dashboard/       # Vue 3 + Tailwind SPA
 ├── sdk/             # All SDKs (browser, node, php, python)

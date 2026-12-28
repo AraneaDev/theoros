@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { UsageTracker } from '../src/index.js';
+import { Theoros } from '../src/index.js';
 
 let mockFetch: ReturnType<typeof vi.fn>;
-let trackersToCleanup: UsageTracker[] = [];
+let trackersToCleanup: Theoros[] = [];
 
 beforeEach(() => {
   mockFetch = vi.fn().mockResolvedValue({ ok: true, status: 200 });
@@ -18,8 +18,8 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-function createTracker(overrides: Record<string, unknown> = {}): UsageTracker {
-  const tracker = new UsageTracker({
+function createTracker(overrides: Record<string, unknown> = {}): Theoros {
+  const tracker = new Theoros({
     apiKey: 'test-key',
     endpoint: 'https://example.com/api/v1/events',
     flushIntervalMs: 600_000, // Long interval so timer doesn't fire during tests
@@ -29,15 +29,15 @@ function createTracker(overrides: Record<string, unknown> = {}): UsageTracker {
   return tracker;
 }
 
-describe('UsageTracker', () => {
+describe('Theoros', () => {
   describe('constructor', () => {
     it('throws when apiKey is missing', () => {
-      expect(() => new UsageTracker({ apiKey: '', endpoint: 'https://example.com' }))
+      expect(() => new Theoros({ apiKey: '', endpoint: 'https://example.com' }))
         .toThrow('apiKey is required');
     });
 
     it('throws when endpoint is missing', () => {
-      expect(() => new UsageTracker({ apiKey: 'key', endpoint: '' }))
+      expect(() => new Theoros({ apiKey: 'key', endpoint: '' }))
         .toThrow('endpoint is required');
     });
   });

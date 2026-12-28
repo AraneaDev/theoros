@@ -5,7 +5,7 @@ description: Installing the tracking snippet, configuration options, custom even
 
 # SDK integration
 
-The Usage Tracker SDK is a lightweight JavaScript library that automatically captures user interactions on your website. You only need a single script tag to get started, and there are plenty of configuration options to fine-tune its behavior.
+The Theoros SDK is a lightweight JavaScript library that automatically captures user interactions on your website. You only need a single script tag to get started, and there are plenty of configuration options to fine-tune its behavior.
 
 ## Adding the tracking snippet
 
@@ -15,7 +15,7 @@ Place the following script tag in the `<head>` or at the end of the `<body>` on 
 <script src="https://your-domain.com/t.js" data-key="YOUR-API-KEY"></script>
 ```
 
-Replace `your-domain.com` with the domain where your Usage Tracker instance is hosted, and `YOUR-API-KEY` with the API key from your project settings.
+Replace `your-domain.com` with the domain where your Theoros instance is hosted, and `YOUR-API-KEY` with the API key from your project settings.
 
 ## Automatically tracked events
 
@@ -32,12 +32,12 @@ Once installed, the SDK automatically tracks the following without any extra con
 
 ## Configuration options
 
-You can customize the SDK by calling `window.UsageTracker.init()` with a configuration object after loading the script:
+You can customize the SDK by calling `window.Theoros.init()` with a configuration object after loading the script:
 
 ```html
 <script src="https://your-domain.com/t.js"></script>
 <script>
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'YOUR-API-KEY',       // Required - your project API key
     endpoint: '/ingest',          // API endpoint (auto-detected by default)
     flushInterval: 30000,         // Send events every 30 seconds (ms)
@@ -74,12 +74,12 @@ You can customize the SDK by calling `window.UsageTracker.init()` with a configu
 
 ## Tracking custom events
 
-On top of automatic tracking, you can send custom events with arbitrary metadata. Call `window.UsageTracker.init()` to get a tracker instance, then call `track()`:
+On top of automatic tracking, you can send custom events with arbitrary metadata. Call `window.Theoros.init()` to get a tracker instance, then call `track()`:
 
 ```html
 <script src="https://your-server.com/t.js"></script>
 <script>
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'YOUR-API-KEY'
   });
   tracker.track('signup_complete', { plan: 'pro', source: 'referral' });
@@ -115,7 +115,7 @@ To comply with privacy regulations like GDPR, you can start the SDK in a disable
 ```html
 <script src="https://your-domain.com/t.js"></script>
 <script>
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'YOUR-API-KEY',
     enabled: false,           // Start with tracking disabled
     persistConsent: true      // Remember the user's choice
@@ -142,7 +142,7 @@ The SDK defaults are designed for GDPR/AVG compliance without requiring a cookie
 <script src="https://your-domain.com/t.js"></script>
 <script>
   // Default config — session-only analytics, no persistent storage, DNT respected
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'YOUR-API-KEY'
     // visitorTracking defaults to false — no localStorage usage
     // respectDnt defaults to true — DNT/GPC signals are honoured
@@ -158,7 +158,7 @@ If you want to track returning visitors across sessions, enable `visitorTracking
 ```html
 <script src="https://your-domain.com/t.js"></script>
 <script>
-  const tracker = window.UsageTracker.init({
+  const tracker = window.Theoros.init({
     apiKey: 'YOUR-API-KEY',
     enabled: false,            // Wait for consent
     visitorTracking: true,     // Persistent visitor ID (requires consent)
@@ -184,7 +184,7 @@ If either signal is active, tracking stays disabled regardless of stored consent
 To override this behaviour (for example, when you have a separate legal basis):
 
 ```js
-const tracker = window.UsageTracker.init({
+const tracker = window.Theoros.init({
   apiKey: 'YOUR-API-KEY',
   respectDnt: false    // Ignore DNT/GPC signals
 });
@@ -213,7 +213,7 @@ Subresource Integrity (SRI) is an **optional** security feature that lets the br
 <script src="https://your-domain.com/t.js" data-key="YOUR-API-KEY"></script>
 ```
 
-If you want the extra security of SRI verification, Usage Tracker generates a **SHA-384 hash** of the SDK bundle after every build and makes it available through a dedicated API endpoint.
+If you want the extra security of SRI verification, Theoros generates a **SHA-384 hash** of the SDK bundle after every build and makes it available through a dedicated API endpoint.
 
 ### How it works
 

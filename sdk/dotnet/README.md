@@ -1,6 +1,6 @@
-# Usage Tracker .NET SDK
+# Theoros .NET SDK
 
-.NET server-side error tracking SDK for [Usage Tracker](https://github.com/your-org/usage-tracker). Captures exceptions from your .NET backend and sends them to the Usage Tracker API alongside your client-side analytics.
+.NET server-side error tracking SDK for [Theoros](https://github.com/AraneaDev/theoros). Captures exceptions from your .NET backend and sends them to the Theoros API alongside your client-side analytics.
 
 **Zero external dependencies.** Targets `netstandard2.0` for broad compatibility (.NET Core 2+, .NET 5+, .NET Framework 4.6.1+).
 
@@ -9,15 +9,15 @@
 Copy the `sdk/dotnet/` directory into your project and add a project reference, or install via NuGet if you host a private package:
 
 ```bash
-dotnet add package UsageTrackerSdk
+dotnet add package TheorosSdk
 ```
 
 ## Quick Start
 
 ```csharp
-using UsageTrackerSdk;
+using TheorosSdk;
 
-var tracker = new UsageTracker(new UsageTrackerConfig
+var tracker = new Theoros(new TheorosConfig
 {
     ApiKey = "your-project-api-key",
     Endpoint = "https://analytics.example.com/api/v1/events",
@@ -44,20 +44,20 @@ tracker.CaptureMessage("Disk usage above 90%", "warning");
 ## ASP.NET Core Middleware
 
 ```csharp
-using UsageTrackerSdk;
-using UsageTrackerSdk.Middleware;
+using TheorosSdk;
+using TheorosSdk.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-var tracker = new UsageTracker(new UsageTrackerConfig
+var tracker = new Theoros(new TheorosConfig
 {
     ApiKey = "your-api-key",
     Endpoint = "https://analytics.example.com/api/v1/events",
 });
 
 // Add early in the pipeline to catch all errors
-app.UseUsageTracker(tracker);
+app.UseTheoros(tracker);
 
 app.MapGet("/", () => "Hello World");
 app.Run();

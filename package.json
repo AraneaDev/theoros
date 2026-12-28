@@ -1,5 +1,5 @@
 {
-  "name": "usage-tracker",
+  "name": "theoros",
   "version": "1.0.0",
   "description": "Self-hosted web analytics platform with real-time tracking and privacy-first design",
   "private": true,
@@ -39,10 +39,10 @@
   ],
   "author": "Tim Schipper (https://aranea.dev)",
   "license": "MIT",
-  "homepage": "https://github.com/AraneaDev/usage-tracker",
+  "homepage": "https://github.com/AraneaDev/theoros",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AraneaDev/usage-tracker.git"
+    "url": "git+https://github.com/AraneaDev/theoros.git"
   },
-  "bugs": "https://github.com/AraneaDev/usage-tracker/issues"
+  "bugs": "https://github.com/AraneaDev/theoros/issues"
 }

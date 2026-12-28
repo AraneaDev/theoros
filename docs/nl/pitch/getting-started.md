@@ -7,13 +7,13 @@ description: Snelle implementatiehandleiding, infrastructuurvereisten en teamsam
 
 ## Start in Enkele Minuten
 
-Usage Tracker is ontworpen voor snelle implementatie. In minder dan 15 minuten gaat u van nul naar een volledig draaiend analytics-platform.
+Theoros is ontworpen voor snelle implementatie. In minder dan 15 minuten gaat u van nul naar een volledig draaiend analytics-platform.
 
 ### Stap 1: Server starten
 
 ```bash
-git clone https://github.com/AraneaDev/usage-tracker.git
-cd usage-tracker
+git clone https://github.com/AraneaDev/theoros.git
+cd theoros
 docker compose up -d
 ```
 
@@ -52,7 +52,7 @@ Het SDK detecteert automatisch:
 
 ## Team & Samenwerking
 
-Usage Tracker ondersteunt meerdere projecten en gebruikers met fijnmazige rechten. Deel inzichten met uw team zonder extra licentiekosten.
+Theoros ondersteunt meerdere projecten en gebruikers met fijnmazige rechten. Deel inzichten met uw team zonder extra licentiekosten.
 
 <FeatureGrid>
 <FeatureCard title="Multi-project" icon="bar-chart">
@@ -65,15 +65,15 @@ Deel projecten met teamleden via e-mailadres. Stel rechten in per gebruiker: eig
 
 <ScreenshotPair dark="/screenshots/share-modal.png" light="/screenshots/share-modal-light.png" caption="Project delen met teamleden: voeg leden toe, beheer rechten, en werk samen aan analyses." />
 
-## Waarom Usage Tracker
+## Waarom Theoros
 
-In het AI-tijdperk zetten teams sneller dan ooit webapplicaties live. Elk nieuw product, elk prototype, elke klantgerichte tool heeft vanaf dag een analytics nodig. Usage Tracker is het enige platform dat alles afdekt — voeg een script tag toe en u heeft direct error tracking, performance monitoring, funnels en attribution.
+In het AI-tijdperk zetten teams sneller dan ooit webapplicaties live. Elk nieuw product, elk prototype, elke klantgerichte tool heeft vanaf dag een analytics nodig. Theoros is het enige platform dat alles afdekt — voeg een script tag toe en u heeft direct error tracking, performance monitoring, funnels en attribution.
 
-De keuze voor webanalytics hoeft geen afweging meer te zijn tussen functionaliteit en privacy, of tussen inzicht en budget. **Usage Tracker** bewijst dat een all-in-one analytics-platform zowel krachtig als privacy-respecterend kan zijn, tegen een fractie van de kosten van gefragmenteerde SaaS-oplossingen.
+De keuze voor webanalytics hoeft geen afweging meer te zijn tussen functionaliteit en privacy, of tussen inzicht en budget. **Theoros** bewijst dat een all-in-one analytics-platform zowel krachtig als privacy-respecterend kan zijn, tegen een fractie van de kosten van gefragmenteerde SaaS-oplossingen.
 
 ### Klaar om de regie te nemen over uw webanalytics?
 
-Stop met het betalen van duizenden euro's per maand aan losse tools die uw data claimen. Start vandaag met Usage Tracker.
+Stop met het betalen van duizenden euro's per maand aan losse tools die uw data claimen. Start vandaag met Theoros.
 
 <FeatureGrid>
 <FeatureCard title="7-in-1" icon="wrench">

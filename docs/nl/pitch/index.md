@@ -1,6 +1,6 @@
 ---
 title: De Pitch
-description: "Usage Tracker - Een platform voor al uw webanalytics: self-hosted, privacy-first, en een fractie van de kosten."
+description: "Theoros - Een platform voor al uw webanalytics: self-hosted, privacy-first, en een fractie van de kosten."
 ---
 
 # De Pitch
@@ -30,9 +30,9 @@ Een typische webanalytics-stack (Google Analytics + Sentry + SpeedCurve + Formis
 
 ## De Oplossing
 
-In een tijdperk waarin AI teams sneller dan ooit webapplicaties laat bouwen en lanceren, is **Usage Tracker** het Zwitsers zakmes dat u direct inzicht geeft in elk product. Het vervangt uw volledige analytics-toolstack door een geintegreerd, self-hosted platform. Alle inzichten, van paginaweergaven tot funnelanalyse, van attribution tracking tot user journeys en error tracking, komen samen in een enkel dashboard. Op uw eigen servers, onder uw volledige controle.
+In een tijdperk waarin AI teams sneller dan ooit webapplicaties laat bouwen en lanceren, is **Theoros** het Zwitsers zakmes dat u direct inzicht geeft in elk product. Het vervangt uw volledige analytics-toolstack door een geintegreerd, self-hosted platform. Alle inzichten, van paginaweergaven tot funnelanalyse, van attribution tracking tot user journeys en error tracking, komen samen in een enkel dashboard. Op uw eigen servers, onder uw volledige controle.
 
-<ScreenshotPair dark="/screenshots/overview.png" light="/screenshots/overview-light.png" caption="Het Usage Tracker dashboard: real-time statistieken, activiteitstrends en multidimensionale analyse, beschikbaar in donker en licht thema." />
+<ScreenshotPair dark="/screenshots/overview.png" light="/screenshots/overview-light.png" caption="Het Theoros dashboard: real-time statistieken, activiteitstrends en multidimensionale analyse, beschikbaar in donker en licht thema." />
 
 <FeatureGrid>
 <FeatureCard title="100% Self-hosted" icon="home">

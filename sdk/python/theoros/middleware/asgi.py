@@ -6,11 +6,11 @@ re-raised so framework error handlers still run.
 
 Example::
 
-    from usage_tracker import UsageTracker
-    from usage_tracker.middleware.asgi import UsageTrackerASGIMiddleware
+    from theoros import Theoros
+    from theoros.middleware.asgi import TheorosASGIMiddleware
 
-    tracker = UsageTracker.init(api_key="...", endpoint="...")
-    app = UsageTrackerASGIMiddleware(app, tracker)
+    tracker = Theoros.init(api_key="...", endpoint="...")
+    app = TheorosASGIMiddleware(app, tracker)
 """
 
 from __future__ import annotations
@@ -18,18 +18,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Callable
 
 if TYPE_CHECKING:
-    from .. import UsageTracker
+    from .. import Theoros
 
 
-class UsageTrackerASGIMiddleware:
+class TheorosASGIMiddleware:
     """ASGI middleware that captures unhandled exceptions.
 
     Parameters:
         app: The ASGI application to wrap.
-        tracker: A :class:`UsageTracker` instance.
+        tracker: A :class:`Theoros` instance.
     """
 
-    def __init__(self, app: Callable[..., Any], tracker: "UsageTracker") -> None:
+    def __init__(self, app: Callable[..., Any], tracker: "Theoros") -> None:
         self.app = app
         self.tracker = tracker
 
