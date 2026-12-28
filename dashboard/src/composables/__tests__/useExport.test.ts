@@ -77,7 +77,6 @@ describe('useExport', () => {
         { name: 'Checkout', count: 200, rate: 0.333, dropoff: 0.667 },
       ]
 
-      let downloadedBlob: Blob | null = null
       const createObjectURL = vi.fn(() => 'blob:csv-url')
       const revokeObjectURL = vi.fn()
       vi.stubGlobal('URL', { createObjectURL, revokeObjectURL })
@@ -94,7 +93,7 @@ describe('useExport', () => {
       exportFunnelAsCsv(steps, 'funnel-results')
 
       expect(createObjectURL).toHaveBeenCalled()
-      downloadedBlob = createObjectURL.mock.calls[0]![0] as Blob
+      const downloadedBlob = createObjectURL.mock.calls[0]![0] as Blob
       expect(downloadedBlob).toBeInstanceOf(Blob)
 
       appendSpy.mockRestore()
