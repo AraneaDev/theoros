@@ -14,7 +14,8 @@ RUN mkdir -p /opt/pg15/bin /opt/pg15/lib/postgresql /opt/pg15/share /opt/pg15/de
     | awk '$3 ~ /^\// && $3 !~ /ld-musl/ {print $3}' | sort -u | xargs -I{} cp -L {} /opt/pg15/deps/
 
 
-FROM node:26-alpine AS build
+# Plain JavaScript comes out, so for another processor this need not be emulated
+FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 RUN apk add --no-cache openssl
 WORKDIR /build
 
@@ -44,13 +45,17 @@ RUN find dashboard/dist sdk/browser/dist -type f \
 
 FROM postgres:18-alpine
 
+LABEL org.opencontainers.image.source=https://github.com/AraneaDev/theoros \
+      org.opencontainers.image.description="Website statistics and errors on your own server" \
+      org.opencontainers.image.licenses=MIT
+
 RUN apk add --no-cache libatomic libstdc++ tini \
  && addgroup -g 1001 -S app \
  && adduser -S -u 1001 -G app app \
  && mkdir -p /data/wal /data/geoip /backups \
  && chown app:app /data/wal /data/geoip
 
-COPY --from=build /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:26-alpine /usr/local/bin/node /usr/local/bin/node
 COPY --from=pg15 /opt/pg15 /opt/pg15
 
 WORKDIR /app

@@ -1,101 +1,72 @@
-# Theoros
+<!-- aranea-top:start -->
+<div align="center">
 
-Self-hosted web analytics and error tracking. One container, one port, your own database.
+<h1><picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.svg">
+  <img src="docs/images/banner.svg" alt="Theoros: See what visitors do, without following them." width="100%">
+</picture></h1>
 
-![Overview tab with visitors, page views and a trend chart](docs/public/screenshots/overview.png)
+[Install](#install) · [Documentation](https://theoros.aranea.dev) · [Tool page](https://aranea.dev/tools/theoros)
 
-- **Analytics**: visitors, pages, sessions, devices, countries, referrers and UTM campaigns
-- **Behaviour**: scroll depth, clicks, forms, funnels, cohorts and a map of the paths visitors take
-- **Errors and speed**: JavaScript and server errors with stack traces, Core Web Vitals
-- **Alerts**: goals, anomalies, error spikes and downtime, sent to webhooks
-- **Privacy**: no cookies, no session replay, IP addresses are not stored with events, personal data is filtered in the browser
+[![Release](https://img.shields.io/github/v/release/AraneaDev/theoros?label=release&labelColor=191d26&color=00744a)](https://github.com/AraneaDev/theoros/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/AraneaDev/theoros/ci.yml?branch=main&label=CI&labelColor=191d26)](https://github.com/AraneaDev/theoros/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/AraneaDev/theoros?label=license&labelColor=191d26&color=5b3fe0)](LICENSE)
 
-The browser script has no dependencies. There are server SDKs for Node.js, PHP, Python and .NET.
+</div>
+<!-- aranea-top:end -->
 
-## Quick start
+Theoros shows what visitors do on your website and which errors they run into. It runs on your own server, in one container with its own database. It sets no cookies, stores no IP addresses and makes no recordings of the screen.
 
-You need Docker with Docker Compose.
+![Overview of a project with visitors, bounce rate and session duration above the trend of the last days](docs/images/dashboard/overview.png)
 
-```bash
-git clone https://github.com/AraneaDev/theoros.git
-cd theoros
+## Install
 
-cat > .env <<EOF
-POSTGRES_PASSWORD=$(openssl rand -hex 24)
-JWT_SECRET=$(openssl rand -hex 48)
-TOTP_ENCRYPTION_KEY=$(openssl rand -hex 32)
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=$(openssl rand -hex 12)
-EOF
+On Linux, macOS or WSL, with [Docker](https://docs.docker.com/engine/install/):
 
-docker compose up -d --build
+```sh
+curl -fsSL https://github.com/AraneaDev/theoros/releases/latest/download/install.sh | sh
 ```
 
-Open http://localhost:9000 and log in with the `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env`. To look around with demo data first:
-
-```bash
-./scripts/manage.sh seed
-```
-
-For a real server, follow the [deployment guide](docs/en/manual/deployment.md). It covers HTTPS, backups, updates and moving over from the older setup with several containers.
+It puts everything in `~/theoros`, makes the secrets, starts the container and prints the address and your password. Run the same line to update. You can [read the script first](docs/get-started/install.md#read-the-script-first) or pass [options](docs/get-started/install.md#options), such as the public address.
 
 ## Track a website
 
 Create a project in the dashboard and put its key in your pages:
 
 ```html
-<script src="https://analytics.example.com/t.js" data-key="YOUR_PROJECT_KEY"></script>
+<script src="https://stats.example.com/t.js" data-key="YOUR_PROJECT_KEY"></script>
 ```
 
-Page views, clicks, scroll depth, forms, errors and Web Vitals are collected from then on, also in single-page apps. Your own events:
+Page views, clicks, scroll depth, forms, errors and loading times are recorded from then on, also in single-page apps. Count your own events with one line:
 
 ```js
 Theoros.track('signup', { plan: 'pro' });
 ```
 
-All options are in the [SDK documentation](docs/en/manual/sdk-integration.md). For servers, see [Node.js](sdk/node), [PHP](sdk/php), [Python](sdk/python) and [.NET](sdk/dotnet).
+To send errors from Node.js, PHP, Python or .NET as well, run this in the folder of that project:
 
-## How it works
-
-```mermaid
-flowchart LR
-    Site["Your website + t.js"] -->|"POST /ingest"| Server
-    Dashboard["Dashboard in the browser"] <-->|"/api, /api/ws"| Server
-    subgraph Container["One container, port 9000"]
-        Server["Fastify server"] --> Buffer["Write buffer"] --> DB[("PostgreSQL 18")]
-        Server --> DB
-    end
+```sh
+curl -fsSL https://github.com/AraneaDev/theoros/releases/latest/download/install-sdk.sh | sh
 ```
 
-The Node server handles the API and live updates, and serves the dashboard, `t.js` and the docs. Events are buffered, with a log on disk in case of a crash, and written in batches to a table that is partitioned by month. Old data is removed by dropping partitions.
+## What you can see
 
-| Folder | Contents |
-|---|---|
-| `server/` | Fastify API, background jobs, migrations |
-| `dashboard/` | Vue 3 app |
-| `sdk/` | Browser, Node.js, PHP, Python and .NET SDKs |
-| `docs/` | Documentation in English and Dutch, served at `/docs/` |
-| `docker/` | Scripts that run inside the container |
-| `deploy/` | Compose files for staging and production |
-| `e2e/` | Playwright tests |
+- **Visitors**: pages, sessions, devices, countries, referrers and campaigns
+- **Behaviour**: scroll depth, clicks that lead nowhere, abandoned forms, funnels and the paths between pages
+- **Errors**: from browsers and servers in one list, with the visit they happened in
+- **Speed**: loading times as visitors had them
+- **Alerts**: error spikes, silence and reached goals, sent to Slack, Discord, Teams, Google Chat or your own webhook
 
-## Everyday commands
+Whether you need consent from visitors depends on your country and settings. [Privacy](docs/concepts/privacy.md) lists what is recorded.
 
-Add `--env=staging` or `--env=prod` to target another environment.
+[HTTPS and backups](docs/operate/server.md) · [Browser script](docs/sdk/browser.md) · [Server SDKs](docs/sdk/servers.md) · [Move from Usage Tracker](docs/operate/moving.md) · [All pages](docs/README.md)
 
-```bash
-./scripts/manage.sh logs                                    # follow the logs
-./scripts/manage.sh health                                  # is it up?
-./scripts/manage.sh backup                                  # write a backup now (staging and prod)
-./scripts/manage.sh admin:create -- you@example.com "password"
-./scripts/manage.sh reset-password -- you@example.com "password"
-./scripts/manage.sh --help                                  # everything else
-```
+<!-- aranea-end:start -->
 
-## Development
+---
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup with hot reload, tests and code style. Report security problems as described in [SECURITY.md](SECURITY.md).
+[Documentation](https://theoros.aranea.dev) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)
 
-## License
+See the other [Aranea tools](https://aranea.dev/tools).
 
-[MIT](LICENSE)
+<!-- aranea-end:end -->

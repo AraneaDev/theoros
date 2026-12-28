@@ -12,5 +12,5 @@ data
 deploy
 e2e
 loadtest
-docs/public/downloads
-docs/.vitepress/cache
+docs
+website

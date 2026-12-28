@@ -1,15 +1,14 @@
+import { existsSync } from 'node:fs';
 import { test } from '@playwright/test';
 import { loginAsAdmin } from './helpers';
 
-// Screenshot viewport (1440p)
-const VP = { width: 2560, height: 1440 };
+// Small enough to read the text in the manual
+const VP = { width: 1440, height: 900 };
 
-// Helper to take screenshot — writes directly to docs/public/screenshots/
+// Renews a picture of the manual. For a new one, create an empty file first.
 async function screenshot(page: any, name: string) {
-  await page.screenshot({
-    path: `../docs/public/screenshots/${name}.png`,
-    fullPage: true
-  });
+  const path = `../docs/images/dashboard/${name}.png`;
+  if (existsSync(path)) await page.screenshot({ path, fullPage: true });
 }
 
 // Helper to set viewport, wait, and take screenshot
@@ -44,7 +43,7 @@ test('capture admin screenshots', async ({ page }) => {
   await page.goto('/login');
   await setTheme(page, 'dark');
 
-  const adminSecret = await loginAsAdmin(page);
+  const adminSecret = await loginAsAdmin(page, undefined, () => capture(page, '2fa-setup'));
 
   // Only capture admin screenshots if login succeeded (empty secret = couldn't authenticate)
   if (adminSecret || !page.url().includes('/2fa')) {
@@ -57,7 +56,6 @@ test('capture admin screenshots', async ({ page }) => {
       // Capture all admin tabs in dark theme first, then light
       const themes = [
         { name: 'dark', suffix: '' },
-        { name: 'light', suffix: '-light' },
       ];
 
       for (const theme of themes) {

@@ -1,13 +1,13 @@
+import { existsSync } from 'node:fs';
 import { test, type BrowserContext, type Page } from '@playwright/test';
 import { loginAsDemo } from './helpers';
 
-// Screenshot viewport (1440p)
-const VP = { width: 2560, height: 1440 };
+// Small enough to read the text in the manual
+const VP = { width: 1440, height: 900 };
 
 // Theme configurations
 const themes = [
   { name: 'dark', suffix: '' },
-  { name: 'light', suffix: '-light' },
 ] as const;
 
 // Helper to wait for tab content to finish loading.
@@ -23,10 +23,11 @@ async function waitForContent(page: Page, minWait = 500) {
   }
 }
 
-// Helper to take a viewport screenshot
+// Renews a picture of the manual. For a new one, create an empty file first.
 async function capture(page: Page, name: string) {
   await page.setViewportSize(VP);
-  await page.screenshot({ path: `../docs/public/screenshots/${name}.png`, fullPage: false });
+  const path = `../docs/images/dashboard/${name}.png`;
+  if (existsSync(path)) await page.screenshot({ path, fullPage: false });
 }
 
 async function switchToLightTheme(page: Page) {
@@ -90,25 +91,18 @@ async function goToTab(page: Page, label: string, waitTime = 1000) {
 // Scroll helper for tall tabs
 async function captureWithBottomScroll(page: Page, name: string, suffix: string) {
   await capture(page, `${name}${suffix}`);
-  const needsBottom = await page.evaluate(() => {
-    const container = document.querySelector('.flex-1.min-h-0.overflow-y-auto') ||
-                      document.querySelector('.flex-1.min-h-0 .overflow-y-auto');
-    if (!container) return false;
-    return container.scrollHeight > container.clientHeight * 1.5;
-  });
-  if (needsBottom) {
-    await page.evaluate(() => {
-      const container = document.querySelector('.flex-1.min-h-0.overflow-y-auto') ||
-                        document.querySelector('.flex-1.min-h-0 .overflow-y-auto');
-      if (container) container.scrollTo(0, container.scrollHeight);
-    });
+  // The part that scrolls is the tallest element with more in it than it shows
+  const scroll = (toBottom: boolean) => page.evaluate((down) => {
+    const [tallest] = [...document.querySelectorAll('*')]
+      .filter((el) => el.scrollHeight > el.clientHeight * 1.2 && /auto|scroll/.test(getComputedStyle(el).overflowY))
+      .sort((a, b) => b.clientHeight - a.clientHeight);
+    tallest?.scrollTo(0, down ? tallest.scrollHeight : 0);
+    return tallest !== undefined;
+  }, toBottom);
+  if (await scroll(true)) {
     await page.waitForTimeout(500);
     await capture(page, `${name}-bottom${suffix}`);
-    await page.evaluate(() => {
-      const container = document.querySelector('.flex-1.min-h-0.overflow-y-auto') ||
-                        document.querySelector('.flex-1.min-h-0 .overflow-y-auto');
-      if (container) container.scrollTo(0, 0);
-    });
+    await scroll(false);
   }
 }
 
@@ -166,26 +160,15 @@ test.describe.serial('Demo screenshots', () => {
     await inBothThemes(page, async (suffix) => {
       await goToTab(page, 'Errors');
 
-      const serverBtn = page.locator('button:has-text("Server")');
-      if (await serverBtn.count() > 0 && await serverBtn.first().isVisible()) {
-        await serverBtn.first().click();
-        await waitForContent(page);
-        await capture(page, `errors-server${suffix}`);
-      }
-
-      const clientBtn = page.locator('button:has-text("Client")');
-      if (await clientBtn.count() > 0 && await clientBtn.first().isVisible()) {
-        await clientBtn.first().click();
-        await waitForContent(page);
-        await capture(page, `errors-client${suffix}`);
-      }
-
-      // Reset to All
-      const allBtn = page.locator('button:has-text("All")');
-      if (await allBtn.count() > 0 && await allBtn.first().isVisible()) {
-        await allBtn.first().click();
-        await page.waitForTimeout(500);
-      }
+      // The first "Source" is where visitors came from, the last one where errors come from
+      const sourceBtn = page.getByRole('button', { name: 'Source', exact: true }).last();
+      await sourceBtn.click();
+      await page.getByRole('option', { name: /^Server/ }).click();
+      await waitForContent(page);
+      await page.getByPlaceholder(/search/i).last().scrollIntoViewIfNeeded({ timeout: 3000 });
+      await capture(page, `errors-server${suffix}`);
+      await page.reload();
+      await page.waitForTimeout(2000);
     });
   });
 
@@ -354,59 +337,6 @@ test.describe.serial('Demo screenshots', () => {
     });
   });
 
-  // --- Journey Map: 3D states ---
-
-  test('screenshot: journey map 3D states', async () => {
-    test.setTimeout(120000);
-
-    await inBothThemes(page, async (suffix) => {
-      await goToTab(page, 'Journey Map', 5000);
-
-      const btn2D = page.locator('button:text-is("2D")');
-      const btn3D = page.locator('button:text-is("3D")');
-      const sankeyBtn = page.locator('button:text-is("Sankey")');
-      const tableBtn = page.locator('button:text-is("Table")');
-      const sankeyBars = page.locator('.from-indigo-600').first();
-
-      await btn2D.waitFor({ state: 'visible', timeout: 30000 });
-
-      await sankeyBars.waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
-
-      const isSankeyOpen = () => sankeyBars.isVisible().catch(() => false);
-      const isTableOpen = () => page.evaluate(() => {
-        const panel = document.querySelector('.border-t.border-border-default.bg-surface-card');
-        return panel ? panel.querySelector('table') !== null : false;
-      });
-
-      // 3D + none
-      await btn3D.click();
-      await page.waitForTimeout(1000);
-      if (await isSankeyOpen()) { await sankeyBtn.click(); await page.waitForTimeout(300); }
-      if (await isTableOpen()) { await tableBtn.click(); await page.waitForTimeout(300); }
-      await page.waitForTimeout(1000);
-      await capture(page, `journey-3d-none${suffix}`);
-
-      // 3D + sankey
-      await sankeyBtn.click();
-      await page.waitForTimeout(300);
-      await sankeyBars.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
-      await page.waitForTimeout(1000);
-      await capture(page, `journey-3d-sankey${suffix}`);
-
-      // 3D + table
-      await sankeyBtn.click(); // close sankey
-      await page.waitForTimeout(300);
-      await tableBtn.click(); // open table
-      await page.waitForTimeout(1000);
-      await capture(page, `journey-3d-table${suffix}`);
-
-      // Clean up: back to 2D, close table
-      await btn2D.click();
-      await tableBtn.click();
-      await page.waitForTimeout(300);
-    });
-  });
-
   // --- Share modal ---
 
   test('screenshot: share modal', async () => {
@@ -464,11 +394,10 @@ test.describe.serial('Demo screenshots', () => {
 
   test('screenshot: date range picker', async () => {
     // Ensure we're on the dashboard (not login page)
-    await page.goto('/');
-    await page.waitForTimeout(2000);
+    await loginAsDemo(page);
 
     await inBothThemes(page, async (suffix) => {
-      const datePickerBtn = page.locator('button:has-text("Last")').first();
+      const datePickerBtn = page.getByRole('button', { name: 'Select date range' });
       if (await datePickerBtn.count() > 0 && await datePickerBtn.isVisible()) {
         await datePickerBtn.click();
         await page.waitForTimeout(500);

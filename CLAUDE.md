@@ -10,8 +10,9 @@ theoros/
 ├── shared/          # Shared TypeScript types
 ├── scripts/         # manage.sh CLI + helper scripts
 ├── docker/          # Scripts that run inside the container (start, backup, ut)
-├── deploy/          # staging/ and prod/ docker-compose configs
-├── docs/            # VitePress docs (EN + NL), served at /docs/
+├── deploy/          # install/ (one-line installers), staging/ and prod/ compose configs
+├── docs/            # The manual (English), published at theoros.aranea.dev
+├── website/         # VitePress site around docs/; website/kit comes from aranea-marketplace
 └── e2e/             # Playwright end-to-end tests
 ```
 
@@ -52,6 +53,15 @@ npm run build:all                    # Build all packages
 npm run install:all                  # Install deps in all packages
 
 npm run setup-hooks                  # Lint + typecheck on commit
+
+# Documentation
+npm run docs:dev                     # The site with hot reload
+npm run docs:check                   # Kit files unchanged, writing rules
+
+# Release
+scripts/package-release.sh <version> <folder>  # Installers, SDK packages, checksums
+scripts/test-installers.sh <image>   # Use both installers against a local release
+scripts/test-db-upgrade.sh <image>   # PostgreSQL 15 to 18
 ```
 
 ## manage.sh CLI
@@ -81,7 +91,7 @@ Default environment is `dev`. Use `--env=staging` or `--env=prod` to target othe
 
 ## Key Architecture Decisions
 
-- **One container, one port**: The root `Dockerfile` builds an image with PostgreSQL 18 and the Node server, which also serves the dashboard, SDK and docs (`server/src/static.ts`). Compose publishes it on 9000. Setting `DATABASE_URL` skips the bundled database.
+- **One container, one port**: The root `Dockerfile` builds an image with PostgreSQL 18 and the Node server, which also serves the dashboard and SDK (`server/src/static.ts`). Compose publishes it on 9000. Setting `DATABASE_URL` skips the bundled database.
 - **Data directory is sacred**: PostgreSQL 18 lives in `18/` below the mounted directory. `docker/ut-upgrade-db` converts a version 15 directory on first start and keeps it in `15/`. Never run two containers on one data directory.
 - **State in memory**: Query cache, ingest buffer and session tracking live in the server, with a WAL in `/data/wal` for crash recovery. Redis is optional (`REDIS_HOST`).
 - **CORS**: `/ingest` and `/t.js` are open to every origin, the rest only to `CORS_ORIGINS` (`server/src/cors.ts`).
@@ -91,6 +101,14 @@ Default environment is `dev`. Use `--env=staging` or `--env=prod` to target othe
 - **Parameterized SQL only**: All queries use $1, $2, etc. Never interpolate user input.
 - **Monthly partitioning**: Events table is range-partitioned by `created_at`. Retention uses partition drops.
 - **Webhook alerting over email**: More flexible, no SMTP infrastructure needed.
+
+## Releases
+
+- Commit subjects and PR titles are Conventional Commits; release-please builds the changelog and version from them.
+- Merging the release PR builds the ghcr.io image and all packages, then publishes the draft release. SDKs are only on GitHub releases, not on package registries.
+- `main` is protected: the checks `quality` and `conventional-title` have to pass.
+- The banner, the marked parts of README.md, `scripts/check-doc-kit.mjs` and `website/kit/` are made in aranea-marketplace. Never edit them here.
+- Names from before the rename (`UsageTracker`) keep working with a warning until 2.0.
 
 ## Database
 

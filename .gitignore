@@ -26,8 +26,8 @@ html-report/
 *.jpeg
 *.gif
 *.bmp
-!docs/html/**/*.png
-!docs/public/screenshots/**/*.png
+!docs/images/**/*.png
+!docs/public/og-image.png
 
 # Ignore markdown files except key project docs
 *.md
@@ -39,8 +39,8 @@ html-report/
 !CONTRIBUTING.md
 !CLAUDE.md
 
-# SDK download zips (built by scripts/build-sdk-zips.sh)
-docs/public/downloads/
+# Documentation site
+website/.vitepress/cache/
 
 *.tsbuildinfo
 
