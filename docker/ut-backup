@@ -14,4 +14,4 @@ pg_dump -Fc "$PGDATABASE" | gzip > "$file.partial"
 mv "$file.partial" "$file"
 echo "[backup] Created $(basename "$file") ($(du -h "$file" | cut -f1))"
 
-find "$BACKUP_DIR" -name 'tracker_*.sql.gz' -mtime "+${BACKUP_RETENTION_DAYS:-7}" -print -delete | sed 's/^/[backup] Pruned /'
+find "$BACKUP_DIR" -name 'tracker_*.sql.gz' -mtime "+${BACKUP_RETENTION_DAYS:-30}" -print -delete | sed 's/^/[backup] Pruned /'

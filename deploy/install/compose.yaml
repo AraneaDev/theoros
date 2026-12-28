@@ -11,19 +11,10 @@ services:
     stop_grace_period: 60s
     ports:
       - "${THEOROS_LISTEN}:3000"
+    # Read by the container itself, so a variable in your shell cannot replace one
+    env_file: .env
     environment:
-      POSTGRES_USER: tracker
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: tracker
-      JWT_SECRET: ${JWT_SECRET}
-      TOTP_ENCRYPTION_KEY: ${TOTP_ENCRYPTION_KEY}
-      CORS_ORIGINS: ${CORS_ORIGINS}
-      ADMIN_EMAIL: ${ADMIN_EMAIL}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
-      DATA_RETENTION_DAYS: ${DATA_RETENTION_DAYS:-90}
-      MAXMIND_LICENSE_KEY: ${MAXMIND_LICENSE_KEY:-}
       BACKUP_ENABLED: "true"
-      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
       - ./data/wal:/data/wal

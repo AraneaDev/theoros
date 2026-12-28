@@ -37,6 +37,8 @@ log_in() {
     -d "{\"email\":\"me@example.com\",\"password\":\"$password\"}" http://localhost:9077/api/v1/auth/login
 }
 test_server() {
+  # Whatever is in the shell of the person who installs must not end up in the server
+  export ADMIN_PASSWORD=from-the-shell POSTGRES_PASSWORD=from-the-shell THEOROS_LISTEN=1 COMPOSE_PROJECT_NAME=other
   install_server --email me@example.com
   log_in
   test "$(stat -c %a "$work/server/.env")" = 600
