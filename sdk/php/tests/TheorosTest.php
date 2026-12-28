@@ -300,7 +300,7 @@ final class TheorosTest extends TestCase
         ]);
 
         $this->assertSame('test-key', $config->apiKey);
-        $this->assertSame('https://example.com', $config->endpoint); // trailing slash stripped
+        $this->assertSame('https://example.com/api/v1/events', $config->endpoint);
         $this->assertSame(50, $config->batchSize);
         $this->assertSame(30, $config->flushInterval);
         $this->assertSame(3, $config->maxRetries);

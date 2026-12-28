@@ -197,7 +197,7 @@ server.addHook('onSend', async (_request, reply) => {
   reply.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
 });
 
-// Dashboard, SDK, downloads and docs
+// Dashboard and SDK
 server.register(async (instance) => registerStatic(instance));
 
 // API v1 routes (versioned prefix for future compatibility)

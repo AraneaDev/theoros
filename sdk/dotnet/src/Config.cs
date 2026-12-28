@@ -8,7 +8,7 @@ namespace TheorosSdk
         /// <summary>Project API key (required).</summary>
         public string ApiKey { get; set; }
 
-        /// <summary>Full URL of the ingest endpoint, e.g. "https://analytics.example.com/api/v1/events".</summary>
+        /// <summary>Address of your Theoros server, e.g. "https://analytics.example.com".</summary>
         public string Endpoint { get; set; }
 
         /// <summary>Max events in queue before an automatic flush (default: 50).</summary>

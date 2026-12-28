@@ -45,7 +45,7 @@ docker kill "$name" >/dev/null # no clean shutdown: the conversion has to cope w
 
 echo '==> Killing the conversion halfway'
 start "${app[@]}"
-until docker logs "$name" 2>&1 | grep -q 'Backup written'; do
+until [[ "$(docker logs "$name" 2>&1)" == *'Backup written'* ]]; do
   [ "$(docker inspect -f '{{.State.Running}}' "$name")" = true ] || fail 'stopped before the backup'
   sleep 0.05
 done

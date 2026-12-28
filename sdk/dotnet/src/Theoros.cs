@@ -42,7 +42,7 @@ namespace TheorosSdk
 
             _transport = new Transport(
                 config.ApiKey,
-                config.Endpoint,
+                EventsUrl(config.Endpoint),
                 config.BatchSize,
                 config.FlushIntervalMs,
                 config.MaxRetries
@@ -51,6 +51,13 @@ namespace TheorosSdk
             _runtime = DetectRuntime();
             _environment = config.Environment;
             _release = config.Release;
+        }
+
+        /// <summary>The address of the server is enough; a URL with a path is used as it is.</summary>
+        private static string EventsUrl(string endpoint)
+        {
+            var url = endpoint.TrimEnd('/');
+            return Regex.IsMatch(url, "^https?://[^/]+$", RegexOptions.IgnoreCase) ? url + "/api/v1/events" : url;
         }
 
         /// <summary>
