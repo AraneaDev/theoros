@@ -4,20 +4,21 @@
 #   curl -fsSL https://github.com/AraneaDev/theoros/releases/latest/download/install.sh | sh
 #
 # Options go after "sh -s --":
-#   --dir <folder>     where to install (default: ~/theoros)
+#   --dir <folder>     where to install (default: theoros, in the folder you are in)
 #   --url <address>    the public address, such as https://stats.example.com
 #   --email <address>  login of the first account (default: admin@example.com)
 #   --port <number>    port on this machine (default: 9000)
 #   --dry-run          say what would happen, change nothing
 #
 # Everything is in one folder: compose.yaml, .env with the secrets, data/ and
-# backups/. Running it again updates Theoros and keeps all of it.
+# backups/. Running it again in the same place, or in that folder itself,
+# updates Theoros and keeps all of it.
 set -eu
 
 version=__VERSION__ # filled in when a release is made
 releases=${THEOROS_RELEASES:-https://github.com/AraneaDev/theoros/releases/download/v$version}
 
-dir=$HOME/theoros url='' email=admin@example.com port=9000 dry_run=false
+dir='' url='' email=admin@example.com port=9000 dry_run=false
 say() { printf '%s\n' "$*"; }
 die() { printf 'theoros: %s\n' "$*" >&2; exit 1; }
 
@@ -40,9 +41,23 @@ command -v curl >/dev/null 2>&1 || die "curl is needed"
 docker info >/dev/null 2>&1 || die "Docker does not answer. Is it running, and may this user use it?"
 docker compose version >/dev/null 2>&1 || die "Docker Compose v2 is needed: https://docs.docker.com/compose/install/"
 
+if [ -z "$dir" ]; then
+  # Inside an installation the update is for that one
+  if grep -q '^THEOROS_VERSION=' .env 2>/dev/null; then dir=$PWD; else dir=theoros; fi
+fi
 case "$dir" in /*) ;; *) dir=$PWD/$dir ;; esac
+if [ -d "$dir" ]; then dir=$(cd "$dir" && pwd -P); fi
 is_update=false
-if [ -f "$dir/.env" ]; then is_update=true; fi
+if [ -f "$dir/.env" ]; then
+  grep -q '^THEOROS_VERSION=' "$dir/.env" || die "$dir has a .env of something else. Choose another folder with --dir"
+  is_update=true
+fi
+
+# A second folder would take over the container of the first, with an empty database
+other=$(docker ps -a --filter label=com.docker.compose.project=theoros --format '{{.Label "com.docker.compose.project.working_dir"}}' | head -1)
+if [ -n "$other" ] && [ "$other" != "$dir" ]; then
+  die "Theoros is already installed in $other. To update it, add: --dir $other"
+fi
 
 if $dry_run; then
   if $is_update; then say "Would update the Theoros in $dir to $version and restart it."

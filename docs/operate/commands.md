@@ -1,6 +1,6 @@
 # Commands
 
-Run these in the folder with `compose.yaml`, which is `~/theoros` unless you chose another.
+Run these in the folder with `compose.yaml`, which is the folder where you installed Theoros.
 
 | Command | What it does |
 |---|---|
