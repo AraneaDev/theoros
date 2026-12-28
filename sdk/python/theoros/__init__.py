@@ -9,7 +9,7 @@ Quick start::
 
     tracker = Theoros.init(
         api_key="ut_abc123",
-        endpoint="https://tracker.example.com/api/v1/events",
+        endpoint="https://analytics.example.com",
     )
     tracker.setup_excepthook()
 
@@ -85,7 +85,7 @@ class Theoros:
 
     Parameters:
         api_key: Project API key.
-        endpoint: Full URL of the ``POST /api/v1/events`` endpoint.
+        endpoint: Address of your Theoros server.
         batch_size: Events to buffer before auto-flush (default 50).
         flush_interval: Seconds between periodic flushes (default 30).
         max_retries: Max retry attempts on 429/503 (default 3).

@@ -18,6 +18,12 @@ export interface TransportOptions {
   maxRetries?: number;
 }
 
+/** The address of the server is enough; a URL with a path is used as it is. */
+function eventsUrl(endpoint: string): string {
+  const url = endpoint.replace(/\/$/, '');
+  return /^https?:\/\/[^/]+$/i.test(url) ? `${url}/api/v1/events` : url;
+}
+
 /**
  * Transport handles queuing, batching, and HTTP delivery of error events.
  *
@@ -37,7 +43,7 @@ export class Transport {
 
   constructor(options: TransportOptions) {
     this.apiKey = options.apiKey;
-    this.endpoint = options.endpoint;
+    this.endpoint = eventsUrl(options.endpoint);
     this.batchSize = options.batchSize ?? DEFAULT_BATCH_SIZE;
     this.maxRetries = options.maxRetries ?? DEFAULT_MAX_RETRIES;
     this.sessionId = randomUUID();

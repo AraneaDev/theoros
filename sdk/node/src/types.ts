@@ -5,7 +5,7 @@ export type Severity = 'fatal' | 'error' | 'warning';
 export interface Config {
   /** Project API key (required). */
   apiKey: string;
-  /** Full URL of the ingest endpoint, e.g. 'https://analytics.example.com/api/v1/events'. */
+  /** Address of your Theoros server, e.g. 'https://analytics.example.com'. */
   endpoint: string;
   /** Max events in queue before an automatic flush (default: 50). */
   batchSize?: number;

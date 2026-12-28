@@ -34,6 +34,7 @@ if $UT_BUNDLED_DB; then
 fi
 
 chown app:app "$WAL_DIR"
+ut-geoip || echo "Country database not downloaded, continuing without it" >&2
 cd /app
 gosu app node dist/server/src/index.js &
 app_pid=$!

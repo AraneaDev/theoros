@@ -82,7 +82,7 @@ final class Transport
             return;
         }
 
-        $url = $this->config->endpoint . '/api/v1/events';
+        $url = $this->config->endpoint;
 
         $body = json_encode([
             'events' => array_map(
