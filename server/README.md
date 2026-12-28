@@ -5,7 +5,7 @@ Fastify REST API and WebSocket server for event ingestion and analytics.
 ## Tech Stack
 
 - **Fastify** for HTTP server
-- **PostgreSQL 15** for data storage
+- **PostgreSQL 18** for data storage
 - **TypeScript** for type safety
 - **WebSocket** for real-time updates
 - **JWT** for authentication

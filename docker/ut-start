@@ -4,10 +4,11 @@
 set -euo pipefail
 . ut-env
 
-pg_pid='' app_pid='' backup_pid=''
+pg_pid='' app_pid='' backup_pid='' upgrade_pid=''
 
 stop() {
   trap '' TERM INT
+  if [ -n "$upgrade_pid" ]; then kill -TERM "$upgrade_pid" 2>/dev/null || true; wait "$upgrade_pid" || true; fi
   [ -z "$backup_pid" ] || kill "$backup_pid" 2>/dev/null || true
   # The server first: it flushes buffered events to the database on SIGTERM
   if [ -n "$app_pid" ]; then kill -TERM "$app_pid" 2>/dev/null || true; wait "$app_pid" || true; fi
@@ -17,6 +18,12 @@ stop() {
 trap 'stop; exit 0' TERM INT
 
 if $UT_BUNDLED_DB; then
+  # In the background, so a stop signal is handled while it runs
+  ut-upgrade-db &
+  upgrade_pid=$!
+  wait "$upgrade_pid" || exit 1
+  upgrade_pid=''
+
   docker-entrypoint.sh postgres &
   pg_pid=$!
   # First-run initialisation only listens on a socket, so probing TCP waits for the real server

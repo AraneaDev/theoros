@@ -1,9 +1,20 @@
 # Theoros: everything in one container, on one port.
 #
-# The base image is the same postgres:15-alpine that earlier multi-container
-# setups used, so an existing data directory can be mounted unchanged.
+# An existing PostgreSQL 15 data directory can be mounted as it is: the first
+# start converts it to 18, see docker/ut-upgrade-db.
 
-FROM node:22-alpine AS build
+# Only the server program of PostgreSQL 15, to read such a directory
+FROM postgres:15-alpine AS pg15
+RUN mkdir -p /opt/pg15/bin /opt/pg15/lib/postgresql /opt/pg15/share /opt/pg15/deps \
+ && cp /usr/local/bin/postgres /opt/pg15/bin/ \
+ && cp /usr/local/lib/postgresql/*.so /opt/pg15/lib/postgresql/ \
+ && rm -f /opt/pg15/lib/postgresql/llvmjit.so \
+ && cp -r /usr/local/share/postgresql /opt/pg15/share/ \
+ && ldd /opt/pg15/bin/postgres /opt/pg15/lib/postgresql/*.so 2>/dev/null \
+    | awk '$3 ~ /^\// && $3 !~ /ld-musl/ {print $3}' | sort -u | xargs -I{} cp -L {} /opt/pg15/deps/
+
+
+FROM node:26-alpine AS build
 RUN apk add --no-cache bash zip imagemagick libwebp-tools openssl
 WORKDIR /build
 
@@ -44,15 +55,16 @@ RUN mkdir -p /geoip && if [ -n "$MAXMIND_LICENSE_KEY" ]; then \
     fi
 
 
-FROM postgres:15-alpine
+FROM postgres:18-alpine
 
-RUN apk add --no-cache libstdc++ tini \
+RUN apk add --no-cache libatomic libstdc++ tini \
  && addgroup -g 1001 -S app \
  && adduser -S -u 1001 -G app app \
  && mkdir -p /data/wal /data/geoip /backups \
  && chown app:app /data/wal /data/geoip
 
 COPY --from=build /usr/local/bin/node /usr/local/bin/node
+COPY --from=pg15 /opt/pg15 /opt/pg15
 
 WORKDIR /app
 COPY --from=build /build/server/package.json ./
@@ -67,6 +79,7 @@ COPY LICENSE ./
 COPY docker/ /usr/local/bin/
 
 ENV NODE_ENV=production \
+    PGDATA=/var/lib/postgresql/data/18 \
     PORT=3000 \
     POSTGRES_USER=tracker \
     POSTGRES_DB=tracker \
