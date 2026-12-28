@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    commit-message: { prefix: ci }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directories: [/server, /dashboard, /sdk/browser, /sdk/node, /e2e, /website]
+    schedule: { interval: monthly }
+    commit-message: { prefix: build }
+    groups:
+      npm: { patterns: ["*"] }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    commit-message: { prefix: build }
+    ignore:
+      # A new major version needs its own conversion, see docker/ut-upgrade-db
+      - { dependency-name: postgres, update-types: ["version-update:semver-major"] }

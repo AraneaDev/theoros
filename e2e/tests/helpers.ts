@@ -52,9 +52,10 @@ export async function loginAsDemo(page: Page) {
  * Persists the TOTP secret to disk so subsequent spec files can use it.
  * @param page - Playwright page
  * @param knownSecret - If provided, used for 2FA verification instead of env/file
+ * @param onSetup - Called while the 2FA setup page is open
  * @returns The TOTP secret (empty string if unavailable)
  */
-export async function loginAsAdmin(page: Page, knownSecret?: string): Promise<string> {
+export async function loginAsAdmin(page: Page, knownSecret?: string, onSetup?: () => Promise<void>): Promise<string> {
   await page.goto('/login');
 
   // Wait for the demo auto-fill to finish (Login.vue prefills demo creds on localhost)
@@ -72,6 +73,7 @@ export async function loginAsAdmin(page: Page, knownSecret?: string): Promise<st
     // Fresh seed: 2FA not yet configured
     await page.waitForSelector('.select-all', { timeout: 30000 });
     const secret = (await page.locator('.select-all').textContent())!.trim();
+    await onSetup?.();
 
     const code = generateSync({ secret });
     await page.locator('input[maxlength="6"]').fill(code);

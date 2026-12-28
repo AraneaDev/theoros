@@ -86,7 +86,7 @@ Runs as the admin user — requires 2FA backup/restore (handled by `scripts/scre
 
 ## Screenshot output
 
-Screenshots are written to `docs/public/screenshots/`.
+Screenshots are written to `docs/images/dashboard/`.
 
 ## Debugging
 

@@ -8,5 +8,5 @@ Only the latest version gets fixes.
 
 - Use HTTPS and give every secret in `.env` its own random value
 - Do not load the demo data in production: its demo account has a public password
-- If your reverse proxy is on the same machine, bind the port to `127.0.0.1`
+- If your web server is on the same machine, let the port listen on `127.0.0.1` only. The installer does this with `--url https://…`
 - Store backups on another machine

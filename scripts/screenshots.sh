@@ -80,5 +80,4 @@ if needs_admin; then
   cd "$ROOT_DIR/e2e" && npx playwright test tests/screenshots-admin.spec.ts "${PW_ARGS[@]+"${PW_ARGS[@]}"}"
 fi
 
-echo "==> Screenshots saved to docs/public/screenshots/"
-echo "    Run 'npm run docs:build' to update the VitePress build."
+echo "==> Screenshots saved to docs/images/dashboard/"

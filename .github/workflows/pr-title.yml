@@ -1,0 +1,39 @@
+name: PR Title
+
+# pull_request_target runs the version of this file and the script on main, so a
+# pull request cannot weaken its own check. The job therefore never runs
+# anything from the pull request; it only reads its title and commit subjects.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      # Through the environment, because the text can be anything
+      - name: Check the title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: bash scripts/check-commit-style.sh "$PR_TITLE"
+      - name: Check every commit
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --quiet origin "refs/pull/$PR_NUMBER/head"
+          base=$(git merge-base HEAD FETCH_HEAD)
+          status=0
+          while IFS= read -r subject; do
+            [ -n "$subject" ] || continue
+            bash scripts/check-commit-style.sh "$subject" || status=1
+          done < <(git log --format='%s' "$base..FETCH_HEAD")
+          exit "$status"

@@ -242,7 +242,7 @@ cmd_install() {
   cd "$ROOT_DIR/dashboard"  && npm install
   cd "$ROOT_DIR/sdk/browser" && npm install
   cd "$ROOT_DIR/sdk/node"   && npm install
-  cd "$ROOT_DIR/docs"       && npm install
+  cd "$ROOT_DIR/website"    && npm install
 }
 
 cmd_setup_hooks() {

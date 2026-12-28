@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -10,16 +10,18 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   node:
+    name: ${{ matrix.dir }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { dir: server, check: npm run lint && npm run typecheck }
+          - { dir: server, check: npm run lint && npm run typecheck && npm run test:integration }
           - { dir: dashboard, check: npm run lint && npx vue-tsc -b --noEmit }
           - { dir: sdk/browser, check: npm run lint && npm run build }
           - { dir: sdk/node, check: npm run typecheck }
@@ -27,29 +29,100 @@ jobs:
       run:
         working-directory: ${{ matrix.dir }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
           cache: npm
           cache-dependency-path: ${{ matrix.dir }}/package-lock.json
       - run: npm ci
       - run: ${{ matrix.check }}
       - run: npm test
 
-  app:
+  # The oldest version each SDK promises to support, and the newest
+  sdk:
+    name: sdk/${{ matrix.sdk }} on ${{ matrix.image }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sdk: python, image: 'python:3.8-alpine', run: pip install -q pytest && python -m pytest -q }
+          - { sdk: python, image: 'python:3.14-alpine', run: pip install -q pytest && python -m pytest -q }
+          - { sdk: php, image: 'php:8.1-cli-alpine', run: php composer.phar install -q && vendor/bin/phpunit tests }
+          - { sdk: php, image: 'php:8.5-cli-alpine', run: php composer.phar install -q && vendor/bin/phpunit tests }
+          - { sdk: dotnet, image: 'mcr.microsoft.com/dotnet/sdk:10.0-alpine', run: dotnet build -warnaserror }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.sdk == 'php'
+        run: docker run --rm -v "$PWD/sdk/php:/out" composer:2 cp /usr/bin/composer /out/composer.phar
+      - run: docker run --rm -v "$PWD/sdk/${{ matrix.sdk }}:/sdk" -w /sdk "${{ matrix.image }}" sh -c "$RUN"
+        env:
+          RUN: ${{ matrix.run }}
+
+  texts:
+    name: documentation and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: README, kit and writing rules
+        run: node scripts/check-doc-kit.mjs
+      - name: Build the documentation site
+        run: npm --prefix website ci --ignore-scripts && npm --prefix website run build
+      - name: Shell scripts
+        run: |
+          shellcheck -s sh deploy/install/*.sh
+          shellcheck -x -e SC1091 -S warning scripts/*.sh scripts/hooks/* docker/*
+
+  app:
+    name: container
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       ADMIN_PASSWORD: ci-Admin-Password-1
       BASE_URL: http://localhost:9000
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
           cache: npm
-          cache-dependency-path: e2e/package-lock.json
-      - name: Start the container
+          cache-dependency-path: |
+            e2e/package-lock.json
+            sdk/browser/package-lock.json
+            sdk/node/package-lock.json
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          load: true
+          tags: theoros
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Convert a PostgreSQL 15 database
+        run: scripts/test-db-upgrade.sh theoros
+      - name: Package a release and try the installers
+        run: |
+          npm ci --prefix sdk/browser
+          npm ci --prefix sdk/node
+          scripts/test-installers.sh theoros
+      - name: Start the app
         run: |
           {
             echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"
@@ -58,7 +131,7 @@ jobs:
             echo "ADMIN_PASSWORD=$ADMIN_PASSWORD"
             echo "DISABLE_RATE_LIMIT=true"
           } > .env
-          docker compose up -d --build --wait --wait-timeout 180
+          docker compose up -d --no-build --wait --wait-timeout 180
           docker compose exec -T app ut seed-demo
       - name: End-to-end tests
         working-directory: e2e
@@ -68,3 +141,16 @@ jobs:
           npx playwright test auth a11y admin analytics errors ingestion
       - if: failure()
         run: docker compose logs
+
+  # The one check that branch protection asks for, so jobs can change freely
+  quality:
+    if: always()
+    needs: [node, sdk, texts, app]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do test "$result" = success; done
