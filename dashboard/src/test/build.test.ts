@@ -26,7 +26,8 @@ describe('Build Configuration', () => {
       throw new Error(
         `Build failed with exit code ${error.code || 'unknown'}\n` +
         `Stdout: ${error.stdout || '(none)'}\n` +
-        `Stderr: ${error.stderr || '(none)'}`
+        `Stderr: ${error.stderr || '(none)'}`,
+        { cause: error }
       );
     }
   }, 310000);
