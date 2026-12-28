@@ -93,6 +93,8 @@ ENV
   )
 fi
 
+# Compose lets these win over .env and compose.yaml
+unset THEOROS_VERSION THEOROS_LISTEN COMPOSE_FILE COMPOSE_PROJECT_NAME COMPOSE_ENV_FILES
 docker compose pull --quiet
 docker compose up -d --wait --wait-timeout 600 || die "it did not start. See: cd $dir && docker compose logs"
 
