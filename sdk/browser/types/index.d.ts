@@ -203,6 +203,8 @@ declare global {
     Theoros: {
       /** Create and initialise a new tracker instance. */
       init(config: TrackerConfig): Tracker;
+      /** Send an event of your own. Works with the plain script tag too. */
+      track(event: string, payload?: Record<string, unknown>): void;
     };
     /** @deprecated Renamed to `Theoros`. Removed in 2.0. */
     UsageTracker: Window['Theoros'];
