@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Pre-commit hook: lint --fix and typecheck
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT_DIR"
+
+# Check which component directories have staged changes
+SERVER_STAGED=$(git diff --cached --name-only -- server/)
+DASHBOARD_STAGED=$(git diff --cached --name-only -- dashboard/)
+SHARED_STAGED=$(git diff --cached --name-only -- shared/)
+
+# Nothing staged in source dirs — skip everything
+if [ -z "$SERVER_STAGED$DASHBOARD_STAGED$SHARED_STAGED" ]; then
+  exit 0
+fi
+
+# ── Lint fix ──────────────────────────────────────────────────────────
+
+if [ -n "$SERVER_STAGED" ]; then
+  echo "==> Lint-fixing server..."
+  STAGED_TS=$(echo "$SERVER_STAGED" | grep '\.ts$' || true)
+  if [ -n "$STAGED_TS" ]; then
+    cd "$ROOT_DIR/server"
+    # Run eslint --fix on staged .ts files (relative to server/)
+    echo "$STAGED_TS" | sed 's|^server/||' | xargs npx eslint --fix 2>/dev/null || true
+    cd "$ROOT_DIR"
+    # Re-stage any files modified by lint --fix
+    echo "$STAGED_TS" | xargs git add
+  fi
+fi
+
+if [ -n "$DASHBOARD_STAGED" ]; then
+  echo "==> Lint-fixing dashboard..."
+  STAGED_TS_VUE=$(echo "$DASHBOARD_STAGED" | grep -E '\.(ts|vue)$' || true)
+  if [ -n "$STAGED_TS_VUE" ]; then
+    cd "$ROOT_DIR/dashboard"
+    echo "$STAGED_TS_VUE" | sed 's|^dashboard/||' | xargs npx eslint --fix 2>/dev/null || true
+    cd "$ROOT_DIR"
+    echo "$STAGED_TS_VUE" | xargs git add
+  fi
+fi
+
+# ── Typecheck ─────────────────────────────────────────────────────────
+# Shared types affect both server and dashboard
+
+if [ -n "$SERVER_STAGED" ] || [ -n "$SHARED_STAGED" ]; then
+  echo "==> Typechecking server..."
+  cd "$ROOT_DIR/server" && npx tsc --noEmit
+  cd "$ROOT_DIR"
+fi
+
+if [ -n "$DASHBOARD_STAGED" ] || [ -n "$SHARED_STAGED" ]; then
+  echo "==> Typechecking dashboard..."
+  cd "$ROOT_DIR/dashboard" && npx vue-tsc -b --noEmit
+  cd "$ROOT_DIR"
+fi

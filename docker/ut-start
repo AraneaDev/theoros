@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Container entrypoint: start PostgreSQL, wait for it, start the server.
+# If either process dies the container stops, so Docker can restart it.
+set -euo pipefail
+. ut-env
+
+pg_pid='' app_pid='' backup_pid=''
+
+stop() {
+  trap '' TERM INT
+  [ -z "$backup_pid" ] || kill "$backup_pid" 2>/dev/null || true
+  # The server first: it flushes buffered events to the database on SIGTERM
+  if [ -n "$app_pid" ]; then kill -TERM "$app_pid" 2>/dev/null || true; wait "$app_pid" || true; fi
+  # SIGINT is PostgreSQL's fast, clean shutdown
+  if [ -n "$pg_pid" ]; then kill -INT "$pg_pid" 2>/dev/null || true; wait "$pg_pid" || true; fi
+}
+trap 'stop; exit 0' TERM INT
+
+if $UT_BUNDLED_DB; then
+  docker-entrypoint.sh postgres &
+  pg_pid=$!
+  # First-run initialisation only listens on a socket, so probing TCP waits for the real server
+  until pg_isready -q -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"; do
+    kill -0 "$pg_pid" 2>/dev/null || { echo "PostgreSQL failed to start" >&2; exit 1; }
+    sleep 0.5
+  done
+fi
+
+chown app:app "$WAL_DIR"
+cd /app
+gosu app node dist/server/src/index.js &
+app_pid=$!
+
+if [ "${BACKUP_ENABLED:-false}" = true ]; then
+  while true; do
+    PGDATABASE="$DATABASE_URL" ut-backup || echo "[backup] FAILED" >&2
+    sleep 86400
+  done &
+  backup_pid=$!
+fi
+
+status=0
+wait -n ${pg_pid:+"$pg_pid"} "$app_pid" || status=$?
+echo "A process exited unexpectedly (status $status), stopping" >&2
+stop
+exit 1

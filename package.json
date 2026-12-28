@@ -1,0 +1,48 @@
+{
+  "name": "usage-tracker",
+  "version": "1.0.0",
+  "description": "Self-hosted web analytics platform with real-time tracking and privacy-first design",
+  "private": true,
+  "scripts": {
+    "dev": "docker compose up --build",
+    "stop": "docker compose down",
+    "logs": "docker compose logs -f",
+    "dev:server": "cd server && npm run dev",
+    "dev:dashboard": "cd dashboard && npm run dev",
+    "staging": "bash scripts/manage.sh up --env=staging",
+    "staging:build": "bash scripts/manage.sh build --env=staging",
+    "staging:stop": "bash scripts/manage.sh stop --env=staging",
+    "prod": "bash scripts/manage.sh up --env=prod",
+    "prod:build": "bash scripts/manage.sh build --env=prod",
+    "prod:stop": "bash scripts/manage.sh stop --env=prod",
+    "test": "bash scripts/test-all.sh",
+    "test:server": "cd server && npm test",
+    "test:dashboard": "cd dashboard && npm test",
+    "test:sdk": "cd sdk/browser && npm test",
+    "test:sdk:node": "cd sdk/node && npm test",
+    "test:e2e": "cd e2e && npx playwright test",
+    "install:all": "bash scripts/manage.sh install",
+    "sdk:build": "cd sdk/browser && npm run build",
+    "sdk:zips": "bash scripts/build-sdk-zips.sh",
+    "build:all": "cd sdk/browser && npm run build && cd ../../server && npm run build && cd ../dashboard && npm run build && cd ../docs && npm run build && cd .. && bash scripts/build-sdk-zips.sh",
+    "setup-hooks": "git config core.hooksPath scripts/hooks",
+    "docs:dev": "cd docs && npm run dev",
+    "docs:build": "cd docs && npm run build",
+    "docs:preview": "cd docs && npm run preview"
+  },
+  "keywords": [
+    "analytics",
+    "web-analytics",
+    "self-hosted",
+    "privacy",
+    "error-tracking"
+  ],
+  "author": "Tim Schipper (https://aranea.dev)",
+  "license": "MIT",
+  "homepage": "https://github.com/AraneaDev/usage-tracker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AraneaDev/usage-tracker.git"
+  },
+  "bugs": "https://github.com/AraneaDev/usage-tracker/issues"
+}
