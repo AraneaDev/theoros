@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.0](https://github.com/AraneaDev/theoros/compare/v1.0.0...v1.1.0) (2026-12-28)
+
+
+### Features
+
+* one-line installers for the server and the SDKs ([bf23bbd](https://github.com/AraneaDev/theoros/commit/bf23bbd175a821e9b1a2d0b07fbab725671e66cd))
+* PostgreSQL 18, with automatic conversion from 15 ([02201ad](https://github.com/AraneaDev/theoros/commit/02201ad2a24ce6b5ea6f971990b62d380178a7e8))
+* rename Usage Tracker to Theoros ([1114343](https://github.com/AraneaDev/theoros/commit/1114343f20b7f3f0411b38eb02ddb3db8a6433bc))
+* **sdk:** send events with Theoros.track() ([6ca7ef2](https://github.com/AraneaDev/theoros/commit/6ca7ef2579bc80be4823d345fbf22a595ffdd4b1))
+
+
+### Dependencies
+
+* update all packages to their newest versions ([baba6d4](https://github.com/AraneaDev/theoros/commit/baba6d4b52628a26e9e19cd5d5817bf019be4bd5))
+
 ## 1.0.0
 
 First public release.
