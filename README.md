@@ -50,7 +50,7 @@ Create a project in the dashboard and put its key in your pages:
 Page views, clicks, scroll depth, forms, errors and Web Vitals are collected from then on, also in single-page apps. Your own events:
 
 ```js
-window.tracker.track('signup', { plan: 'pro' });
+Theoros.track('signup', { plan: 'pro' });
 ```
 
 All options are in the [SDK documentation](docs/en/manual/sdk-integration.md). For servers, see [Node.js](sdk/node), [PHP](sdk/php), [Python](sdk/python) and [.NET](sdk/dotnet).
@@ -62,7 +62,7 @@ flowchart LR
     Site["Your website + t.js"] -->|"POST /ingest"| Server
     Dashboard["Dashboard in the browser"] <-->|"/api, /api/ws"| Server
     subgraph Container["One container, port 9000"]
-        Server["Fastify server"] --> Buffer["Write buffer"] --> DB[("PostgreSQL 15")]
+        Server["Fastify server"] --> Buffer["Write buffer"] --> DB[("PostgreSQL 18")]
         Server --> DB
     end
 ```

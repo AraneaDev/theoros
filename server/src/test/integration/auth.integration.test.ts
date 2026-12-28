@@ -53,7 +53,7 @@ describe('Auth Integration', () => {
     const hash = await bcrypt.hash('password123!', 4);
 
     const result = await testQuery(
-      'INSERT INTO users (email, password_hash, role) RETURNING id, token_valid_after',
+      'INSERT INTO users (email, password_hash, role) VALUES ($1, $2, $3) RETURNING id, token_valid_after',
       ['revoke@example.com', hash, 'user']
     );
 
@@ -77,7 +77,7 @@ describe('Auth Integration', () => {
     const hash = await bcrypt.hash('password123!', 4);
 
     const result = await testQuery(
-      'INSERT INTO users (email, password_hash, role) RETURNING id',
+      'INSERT INTO users (email, password_hash, role) VALUES ($1, $2, $3) RETURNING id',
       ['disable@example.com', hash, 'user']
     );
     const userId = result.rows[0].id;
@@ -98,11 +98,11 @@ describe('Auth Integration', () => {
 
     // Create two users
     const owner = await testQuery(
-      'INSERT INTO users (email, password_hash, role) RETURNING id',
+      'INSERT INTO users (email, password_hash, role) VALUES ($1, $2, $3) RETURNING id',
       ['owner@example.com', hash, 'user']
     );
     const member = await testQuery(
-      'INSERT INTO users (email, password_hash, role) RETURNING id',
+      'INSERT INTO users (email, password_hash, role) VALUES ($1, $2, $3) RETURNING id',
       ['member@example.com', hash, 'user']
     );
 
@@ -111,7 +111,7 @@ describe('Auth Integration', () => {
 
     // Create project
     const project = await testQuery(
-      'INSERT INTO projects (name, api_key, owner_id) RETURNING id',
+      'INSERT INTO projects (name, api_key, owner_id) VALUES ($1, $2, $3) RETURNING id',
       ['Shared Project', 'api-key-shared', ownerId]
     );
     const projectId = project.rows[0].id;

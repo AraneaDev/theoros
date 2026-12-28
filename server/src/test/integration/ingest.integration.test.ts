@@ -124,10 +124,13 @@ describe('Ingest Integration', () => {
   });
 
   it('should support data retention cleanup queries', async () => {
-    // Insert an old event (30 days ago)
+    // Insert an old event. Migrations only create partitions for this month and the next.
+    await testQuery(
+      `CREATE TABLE events_2000 PARTITION OF events FOR VALUES FROM ('2000-01-01') TO ('2001-01-01')`
+    );
     await testQuery(
       `INSERT INTO events (project_id, session_id, event_type, payload, created_at)
-       VALUES ($1, $2, $3, $4, NOW() - INTERVAL '30 days')`,
+       VALUES ($1, $2, $3, $4, '2000-06-01')`,
       [projectId, 's-old', 'pageview', JSON.stringify({ url: 'https://example.com/old' })]
     );
 

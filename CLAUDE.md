@@ -81,8 +81,8 @@ Default environment is `dev`. Use `--env=staging` or `--env=prod` to target othe
 
 ## Key Architecture Decisions
 
-- **One container, one port**: The root `Dockerfile` builds an image with PostgreSQL 15 and the Node server, which also serves the dashboard, SDK and docs (`server/src/static.ts`). Compose publishes it on 9000. Setting `DATABASE_URL` skips the bundled database.
-- **Data directory is sacred**: The image stays on `postgres:15-alpine` because it reuses existing data directories. Never run two containers on one data directory.
+- **One container, one port**: The root `Dockerfile` builds an image with PostgreSQL 18 and the Node server, which also serves the dashboard, SDK and docs (`server/src/static.ts`). Compose publishes it on 9000. Setting `DATABASE_URL` skips the bundled database.
+- **Data directory is sacred**: PostgreSQL 18 lives in `18/` below the mounted directory. `docker/ut-upgrade-db` converts a version 15 directory on first start and keeps it in `15/`. Never run two containers on one data directory.
 - **State in memory**: Query cache, ingest buffer and session tracking live in the server, with a WAL in `/data/wal` for crash recovery. Redis is optional (`REDIS_HOST`).
 - **CORS**: `/ingest` and `/t.js` are open to every origin, the rest only to `CORS_ORIGINS` (`server/src/cors.ts`).
 - **Strict CSP**: No inline scripts in the dashboard.
