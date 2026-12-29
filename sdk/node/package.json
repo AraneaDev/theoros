@@ -1,6 +1,6 @@
 {
   "name": "@araneadev/theoros-node",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Node.js server-side error tracking SDK for Theoros",
   "type": "module",
   "main": "dist/index.js",
