@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/AraneaDev/theoros/compare/v1.1.1...v1.1.2) (2026-12-29)
+
+
+### Fixes
+
+* **install:** open the port only to this machine by default ([#10](https://github.com/AraneaDev/theoros/issues/10)) ([85c891e](https://github.com/AraneaDev/theoros/commit/85c891e485911c6f04a19bfb732d5681c39ca47f))
+
 ## [1.1.1](https://github.com/AraneaDev/theoros/compare/v1.1.0...v1.1.1) (2026-12-28)
 
 
