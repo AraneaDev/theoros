@@ -29,13 +29,15 @@ curl -fsSL https://github.com/AraneaDev/theoros/releases/latest/download/install
 
 | Option | Default | What it does |
 |---|---|---|
-| `--url` | `http://localhost:9000` | The address you open the dashboard on. With `https://`, the port only listens on the machine itself, for the web server in front of it. |
+| `--url` | `http://localhost:9000` | The address you open the dashboard on. Without it, or with `https://`, the port only listens on the machine itself. With another `http://` address it is open to your network. |
 | `--email` | `admin@example.com` | Login of the first account |
 | `--port` | `9000` | Port on this machine |
 | `--dir` | `theoros`, in the folder you are in | Where to install, such as `/srv/theoros` |
 | `--dry-run` | | Says what would happen and changes nothing |
 
 With a public address, [put HTTPS in front of it](../operate/server.md#https) next.
+
+Version 1.1.1 and older opened the port to the network without `--url` too. An update keeps that setting: [limit it yourself](../operate/server.md#who-can-reach-the-port).
 
 ## Read the script first
 

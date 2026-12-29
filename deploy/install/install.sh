@@ -6,6 +6,7 @@
 # Options go after "sh -s --":
 #   --dir <folder>     where to install (default: theoros, in the folder you are in)
 #   --url <address>    the public address, such as https://stats.example.com
+#                      (default: http://localhost:9000, only for this machine)
 #   --email <address>  login of the first account (default: admin@example.com)
 #   --port <number>    port on this machine (default: 9000)
 #   --dry-run          say what would happen, change nothing
@@ -59,9 +60,17 @@ if [ -n "$other" ] && [ "$other" != "$dir" ]; then
   die "Theoros is already installed in $other. To update it, add: --dir $other"
 fi
 
+# Docker opens a port without an address to the whole network. Only a plain http
+# address of another name needs that: a proxy with HTTPS runs on this machine.
+url=${url:-http://localhost:$port}
+case "$url" in
+  https://*|http://localhost|http://localhost[:/]*|http://127.0.0.1|http://127.0.0.1[:/]*) listen=127.0.0.1:$port ;;
+  *) listen=$port ;;
+esac
+
 if $dry_run; then
   if $is_update; then say "Would update the Theoros in $dir to $version and restart it."
-  else say "Would install Theoros $version in $dir, listening on port $port."; fi
+  else say "Would install Theoros $version in $dir, listening on $listen."; fi
   exit 0
 fi
 
@@ -87,12 +96,6 @@ if $is_update; then
 else
   random() { od -An -N"$1" -tx1 /dev/urandom | tr -d ' \n'; }
   cp "$work/compose.yaml" compose.yaml
-  # Behind a proxy with HTTPS only this machine needs to reach the port
-  case "$url" in
-    https://*) listen=127.0.0.1:$port ;;
-    '') listen=$port; url=http://localhost:$port ;;
-    *) listen=$port ;;
-  esac
   (
     umask 077
     cat > .env <<ENV
@@ -116,6 +119,11 @@ docker compose up -d --wait --wait-timeout 600 || die "it did not start. See: cd
 say ""
 if $is_update; then
   say "Theoros is now version $version: $(setting CORS_ORIGINS)"
+  # Installed before the port was limited to this machine
+  case "$(setting THEOROS_LISTEN) $(setting CORS_ORIGINS)" in
+    *:*' '*) ;;
+    *' http://localhost'*) say "Its port is open to your network. To limit it to this machine, set THEOROS_LISTEN=127.0.0.1:$(setting THEOROS_LISTEN) in $dir/.env and run: docker compose up -d" ;;
+  esac
 else
   say "Theoros $version is running."
   say ""
@@ -125,4 +133,8 @@ else
   say ""
   say "Everything is in $dir. Keep its .env safe: it holds the keys to your data."
   case "$url" in https://*) say "Next, point your web server at port $port: https://theoros.aranea.dev/operate/server#https" ;; esac
+  case "$listen" in
+    127.0.0.1:*) ;;
+    *) say "Port $port is open to your network, without HTTPS. See: https://theoros.aranea.dev/operate/server#who-can-reach-the-port" ;;
+  esac
 fi

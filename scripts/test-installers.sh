@@ -42,6 +42,9 @@ test_server() {
   mkdir "$work/place" && cd "$work/place"
   install_server --email me@example.com --dir ../server
   log_in
+  # Without --url only this machine may reach the port
+  grep -qx 'THEOROS_LISTEN=127.0.0.1:9077' "$work/server/.env"
+  test "$(docker port "$(docker ps -q --filter label=com.docker.compose.project=theoros)" 3000)" = 127.0.0.1:9077
   test "$(stat -c %a "$work/server/.env")" = 600
   cp "$work/server/.env" "$work/env"
   echo '# changed by hand' >> "$work/server/compose.yaml"

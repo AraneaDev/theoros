@@ -45,6 +45,23 @@ THEOROS_LISTEN=127.0.0.1:9000
 
 Theoros believes `X-Forwarded-For` only from a private or local address. A web server elsewhere on the internet does not count.
 
+## Who can reach the port
+
+`THEOROS_LISTEN` in `.env` decides that, not the address you open the dashboard on:
+
+| Value | Who can reach it |
+|---|---|
+| `127.0.0.1:9000` | Only the machine itself |
+| `9000` | Everyone who can reach the machine, on all its addresses. [Docker goes past firewalls such as ufw](https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw). |
+
+The installer picks the first one, unless `--url` is an `http://` address other than `localhost`. Version 1.1.1 and older also picked the second one without `--url`, and an update keeps your value. Run `docker compose up -d` after a change, and check it with:
+
+```sh
+docker compose port app 3000
+```
+
+It has to print `127.0.0.1:9000`, and not `0.0.0.0:9000`.
+
 ## Settings
 
 They are in `.env`. Run `docker compose up -d` after a change.
@@ -52,7 +69,7 @@ They are in `.env`. Run `docker compose up -d` after a change.
 | Setting | Default | What it does |
 |---|---|---|
 | `CORS_ORIGINS` | | Addresses the dashboard is opened on, separated by commas. Websites you track do not belong here. |
-| `THEOROS_LISTEN` | `9000` | Port, or address and port, on this machine |
+| `THEOROS_LISTEN` | `127.0.0.1:9000` | Address and port on this machine. A port alone is [open to the network](#who-can-reach-the-port). |
 | `THEOROS_VERSION` | | Version of the image. The installer changes it. |
 | `DATA_RETENTION_DAYS` | `90` | Days until events are deleted. The value in [System settings](users.md#system-settings) goes first. |
 | `BACKUP_RETENTION_DAYS` | `30` | Days until backups are deleted |
